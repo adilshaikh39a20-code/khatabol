@@ -830,3 +830,42 @@ body:has(.new-entry-overlay){overflow:hidden!important;overscroll-behavior:none}
  .new-entry-screen .entry-kind-toggle button{font-size:10px;padding:6px}
  .new-entry-screen .entry-reason-chips .category-chip{font-size:9px;padding:4px 6px}
 }
+
+
+/* v40: portal-mounted quick-entry screens must cover the entire viewport */
+.quick-customer-overlay,
+.new-entry-overlay{
+  position:fixed!important;
+  inset:0!important;
+  width:100vw!important;
+  height:100vh!important;
+  height:100dvh!important;
+  min-height:100dvh!important;
+  max-height:100dvh!important;
+  z-index:2147483000!important;
+  display:flex!important;
+  overflow:hidden!important;
+  background:#fff!important;
+  opacity:1!important;
+  isolation:isolate;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+.quick-customer-overlay>.quick-customer-screen,
+.new-entry-overlay>.new-entry-screen{
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:100%!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:#fff!important;
+}
+.quick-customer-overlay .quick-customer-screen>.section,
+.new-entry-overlay .new-entry-screen>.entry-modal-head{
+  border-radius:0!important;
+  box-shadow:none!important;
+}
