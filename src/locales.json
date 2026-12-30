@@ -310,7 +310,10 @@
     "No ads · Clean KhataPro experience": "No ads · Clean KhataPro experience",
     "Backup contains": "Backup contains",
     "AdMob": "AdMob",
-    "Real AdMob needs a native Android app; this PWA only shows a demo preview.": "Real AdMob needs a native Android app; this PWA only shows a demo preview."
+    "Real AdMob needs a native Android app; this PWA only shows a demo preview.": "Real AdMob needs a native Android app; this PWA only shows a demo preview.",
+    "Last used": "Last used",
+    "to": "to",
+    "Statement QR": "Statement QR"
   },
   "ur": {
     "0": "0",
@@ -623,6 +626,9 @@
     "No ads · Clean KhataPro experience": "کوئی اشتہار نہیں · صاف KhataPro تجربہ",
     "Backup contains": "بیک اپ میں",
     "AdMob": "AdMob",
-    "Real AdMob needs a native Android app; this PWA only shows a demo preview.": "حقیقی AdMob کے لیے مقامی Android ایپ درکار ہے؛ یہ PWA صرف ڈیمو دکھاتی ہے۔"
+    "Real AdMob needs a native Android app; this PWA only shows a demo preview.": "حقیقی AdMob کے لیے مقامی Android ایپ درکار ہے؛ یہ PWA صرف ڈیمو دکھاتی ہے۔",
+    "Last used": "آخری استعمال",
+    "to": "تک",
+    "Statement QR": "اسٹیٹمنٹ کیو آر"
   }
 }
