@@ -543,3 +543,25 @@
 .install-app-card .install-app-cta{min-height:36px;margin:0;padding:7px 18px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.04em;white-space:nowrap;opacity:1}
 .install-app-status{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:30px;padding:6px 12px;border-radius:999px;background:#edf5eb;color:#28652c;font-size:11px;font-weight:700}
 @media(max-width:380px){.install-app-bottom{padding:9px 0 5px}.install-app-card{gap:6px;padding:8px}.install-app-logo{width:39px;height:39px}.install-app-card .install-app-cta{min-height:34px}}
+
+
+/* v35: normalize the Home install button border on every edge */
+.install-app-card .install-app-cta{
+  appearance:none;
+  -webkit-appearance:none;
+  border:1px solid #1b5e20;
+  border-top:1px solid #1b5e20;
+  border-right:1px solid #1b5e20;
+  border-bottom:1px solid #1b5e20;
+  border-left:1px solid #1b5e20;
+  outline:0;
+  box-shadow:none;
+  background:#2e7d32;
+  color:#fff;
+}
+.install-app-card .install-app-cta:focus,
+.install-app-card .install-app-cta:focus-visible,
+.install-app-card .install-app-cta:active{
+  outline:0;
+  box-shadow:none;
+}
