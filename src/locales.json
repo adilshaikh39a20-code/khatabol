@@ -404,7 +404,8 @@
     "Copy as Text": "Copy as Text",
     "Popup allow karke dobara try karein.": "Allow pop-ups and try again.",
     "Report copy ho gayi.": "Report copied.",
-    "Created with KhataPro": "Created with KhataPro"
+    "Created with KhataPro": "Created with KhataPro",
+    "Total Kharcha": "Total Expense"
   },
   "ur": {
     "0": "0",
@@ -907,7 +908,8 @@
     "Copy as Text": "متن کاپی کریں",
     "Popup allow karke dobara try karein.": "پاپ اپ کی اجازت دے کر دوبارہ کوشش کریں۔",
     "Report copy ho gayi.": "رپورٹ کاپی ہو گئی۔",
-    "Created with KhataPro": "KhataPro کے ساتھ بنایا گیا"
+    "Created with KhataPro": "KhataPro کے ساتھ بنایا گیا",
+    "Total Kharcha": "کل خرچ"
   },
   "hi": {
     "0": "०",
@@ -1417,6 +1419,7 @@
     "Copy as Text": "टेक्स्ट कॉपी करें",
     "Popup allow karke dobara try karein.": "पॉप-अप की अनुमति देकर फिर कोशिश करें।",
     "Report copy ho gayi.": "रिपोर्ट कॉपी हो गई।",
-    "Created with KhataPro": "KhataPro के साथ बनाया गया"
+    "Created with KhataPro": "KhataPro के साथ बनाया गया",
+    "Total Kharcha": "कुल खर्च"
   }
 }
