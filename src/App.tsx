@@ -91,7 +91,8 @@ export default function App(){
  const save=(p:Person[])=>{try{localStorage.setItem('khatapro-data',JSON.stringify(p));setPeople(p)}catch{alert(tr('Device storage full ho sakti hai. Photo chhoti karke ya backup bana kar try karein.'))}};
  const all=people.filter(p=>!p.deletedAt).flatMap(p=>p.entries.filter(e=>!e.deletedAt)),inc=all.filter(e=>e.kind==='received'&&e.date===today()).reduce((s,e)=>s+e.amount,0),out=all.filter(e=>e.kind==='given'&&e.date===today()).reduce((s,e)=>s+e.amount,0),due=all.reduce((s,e)=>s+(e.kind==='given'?e.amount:-e.amount),0);
  const manualCashTxns=cash.transactions.filter(t=>! / · (Liya|Diya)$/.test(t.note||''));
- const cashBalance=all.filter(e=>e.kind==='received').reduce((n,e)=>n+e.amount,0)-all.filter(e=>e.kind==='given').reduce((n,e)=>n+e.amount,0)+manualCashTxns.reduce((n,t)=>n+(t.kind==='in'?t.amount:-t.amount),0)-expenses.reduce((n,e)=>n+e.amount,0);
+ const cashEntries=all.filter(e=>!e.paymentMode||e.paymentMode==='Cash');
+ const cashBalance=cashEntries.filter(e=>e.kind==='received').reduce((n,e)=>n+e.amount,0)-cashEntries.filter(e=>e.kind==='given').reduce((n,e)=>n+e.amount,0)+manualCashTxns.reduce((n,t)=>n+(t.kind==='in'?t.amount:-t.amount),0)-expenses.reduce((n,e)=>n+e.amount,0);
  const inRange=(d:string)=>{if(reportPeriod==='All Time')return true;const current=today();if(reportPeriod==='Custom')return d>=customFrom&&d<=customTo;if(reportPeriod==='Aaj')return d===current;if(reportPeriod==='Hafte'){const start=new Date(current+'T00:00:00Z');start.setUTCDate(start.getUTCDate()-6);return d>=start.toISOString().slice(0,10)&&d<=current}if(reportPeriod==='Mahine')return d.slice(0,7)===current.slice(0,7);return d.slice(0,4)===current.slice(0,4)};
  const reportEntries=all.filter(e=>inRange(e.date)),reportExpenses=expenses.filter(e=>inRange(e.date)),reportCashTxns=cash.transactions.filter(t=>inRange(t.date)&&! / · (Liya|Diya)$/.test(t.note||''));
  const reportManualCashTxns=reportCashTxns;
@@ -142,7 +143,7 @@ export default function App(){
  const startQuick=(k:'given'|'received')=>{setQuickKind(k);setKind(k);setAmount('');setNote('');setDate(today())};
  const lastEntry=(p:Person)=>[...p.entries.filter(e=>!e.deletedAt)].sort((a,b)=>b.date.localeCompare(a.date))[0];
  const lastUpdatedDays=(p:Person)=>{const e=lastEntry(p);if(!e)return 0;const [y,m,d]=today().split('-').map(Number),[ey,em,ed]=e.date.split('-').map(Number);return Math.max(0,Math.floor((Date.UTC(y,m-1,d)-Date.UTC(ey,em-1,ed))/86400000))};
- const reminderDue=(p:Person)=>bal(p)>0&&!p.reminder_paused&&(!p.snooze_until||new Date(p.snooze_until).getTime()<=Date.now())&&(!p.last_reminder_at||Date.now()-new Date(p.last_reminder_at).getTime()>=7*86400000)&&lastUpdatedDays(p)>=7;
+ const reminderDue=(p:Person)=>{const dueDateReached=p.entries.some(e=>!e.deletedAt&&e.kind==='given'&&!!e.dueDate&&e.dueDate<=today());return bal(p)>0&&!p.reminder_paused&&(!p.snooze_until||new Date(p.snooze_until).getTime()<=Date.now())&&(!p.last_reminder_at||Date.now()-new Date(p.last_reminder_at).getTime()>=7*86400000)&&(dueDateReached||lastUpdatedDays(p)>=7)};
  const autoReminderShown=useRef(false);
  useEffect(()=>{if(!autoReminderEnabled||autoReminderShown.current)return;const dueList=people.filter(p=>!p.deletedAt&&reminderDue(p));if(dueList.length){autoReminderShown.current=true;if(dueList.length===1){setPerson(dueList[0].id);setReminderOpen(true)}else setBatchReminderOpen(true)}},[people,autoReminderEnabled]);
  const moveEntryToBin=(entryId:string)=>{if(!active)return;save(people.map(p=>p.id===active.id?{...p,entries:p.entries.map(e=>e.id===entryId?{...e,deletedAt:new Date().toISOString()}:e)}:p))};
