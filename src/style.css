@@ -1145,3 +1145,35 @@ body>.new-entry-overlay>.new-entry-screen>.entry-modal-head{
 .my-ledger-entries .report-detail-row small{overflow-wrap:anywhere}
 @media(max-width:370px){.simple-add-grid{gap:8px}.simple-add-card{padding:11px;min-height:122px}.simple-add-card b{font-size:12px}.main-bottom-nav button small{font-size:8px}.main-bottom-nav .nav-add-button{flex-basis:56px}}
 @media(min-width:600px){.simple-add-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+
+/* v50 — true edge-to-edge Share Report and Report Preview */
+.report-share-overlay{
+ position:fixed!important;inset:0!important;z-index:1000!important;
+ display:flex!important;align-items:stretch!important;justify-content:stretch!important;
+ width:100vw!important;height:100vh!important;height:100dvh!important;max-height:100dvh!important;
+ margin:0!important;padding:0!important;overflow:hidden!important;
+ background:#fff!important;overscroll-behavior:contain;
+}
+.report-share-modal{
+ display:flex!important;flex-direction:column!important;gap:0!important;
+ width:100%!important;max-width:none!important;height:100vh!important;height:100dvh!important;
+ min-height:0!important;max-height:100dvh!important;margin:0!important;
+ padding:calc(14px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom))!important;
+ overflow:hidden!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+ background:#fff!important;box-sizing:border-box!important;
+}
+.report-share-head{flex:0 0 auto;min-height:44px;padding-bottom:10px}
+.report-share-period{flex:0 0 auto}
+.report-share-checks{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:4px 0}
+.report-share-select{flex:0 0 auto;margin:8px 0}
+.report-share-modal>.primary.full{flex:0 0 auto;margin:0;min-height:46px}
+.report-receipt-modal .report-receipt-paper{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-radius:0;box-shadow:none}
+.report-receipt-actions{flex:0 0 auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-top:8px;background:#fff}
+.report-receipt-actions button{min-width:0;min-height:44px;white-space:normal}
+.report-receipt-actions .report-preview-close{grid-column:1/-1}
+@media(max-width:380px){
+ .report-share-modal{padding-left:11px!important;padding-right:11px!important}
+ .report-receipt-actions{gap:6px}
+ .report-receipt-actions button{font-size:10px;padding:8px 5px}
+}
