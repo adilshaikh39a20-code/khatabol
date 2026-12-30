@@ -668,3 +668,117 @@ body:has(.reminder-overlay) {
 .customer-profile-history-list .entry strong{font-size:11px;white-space:nowrap}
 .customer-profile-history-list .entry .text-button{font-size:10px;white-space:nowrap}
 @media(max-width:380px){.customer-profile-sheet{padding-left:10px;padding-right:10px;gap:5px}.customer-profile-sheet .profile-details{padding:5px 7px}.customer-profile-actions{gap:4px}.customer-profile-actions .secondary{font-size:9px;padding:5px;min-height:32px}.customer-profile-balance{padding:6px 9px}.customer-profile-history-list .entry{gap:5px;padding:6px 0}}
+
+
+/* v38: Customer Profile edge-to-edge viewport and tighter first-screen layout */
+.customer-profile-overlay{
+  width:100vw;
+  max-width:none;
+  padding:0 !important;
+  margin:0;
+  align-items:stretch;
+  justify-content:stretch;
+  background:#fff;
+}
+.customer-profile-overlay>.customer-profile-sheet{
+  width:100%;
+  max-width:none;
+  min-width:0;
+  height:100%;
+  min-height:100%;
+  max-height:100%;
+  flex:1 1 100%;
+  align-self:stretch;
+  margin:0;
+  border:0;
+  border-radius:0 !important;
+  box-shadow:none;
+  padding:calc(4px + env(safe-area-inset-top)) 9px calc(7px + env(safe-area-inset-bottom));
+  gap:4px;
+}
+.customer-profile-sheet .contact-actions{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:5px;
+  margin:0;
+}
+.customer-profile-sheet .contact-actions a{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-width:0;
+  min-height:32px;
+  height:32px;
+  padding:3px 5px;
+  line-height:1.1;
+  text-align:center;
+}
+.customer-profile-sheet .contact-actions a b{
+  min-width:0;
+  font-size:10px;
+  line-height:1.1;
+  text-align:center;
+}
+.customer-profile-sheet .contact-actions a svg,
+.customer-profile-sheet .contact-actions a .wa-mark{
+  display:block;
+  flex:0 0 15px;
+  width:15px;
+  height:15px;
+  margin:0;
+}
+.customer-profile-sheet .customer-profile-actions{
+  gap:4px;
+}
+.customer-profile-sheet .customer-profile-actions .secondary{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  min-height:30px;
+  padding:4px 6px;
+  font-size:9.5px;
+  line-height:1.15;
+}
+.customer-profile-sheet .customer-profile-balance{
+  min-height:42px;
+  padding:5px 9px;
+}
+.customer-profile-sheet .customer-profile-balance h2{
+  font-size:16px;
+  margin:1px 0 0;
+}
+.customer-profile-sheet .customer-profile-add{
+  min-height:31px;
+  padding:4px 8px;
+}
+.customer-profile-sheet .customer-profile-history-head{
+  min-height:27px;
+}
+.customer-profile-sheet .customer-profile-history-head .secondary{
+  min-height:26px;
+  padding:4px 8px;
+}
+.customer-profile-sheet .customer-profile-history-list{
+  min-height:42px;
+  padding-bottom:calc(7px + env(safe-area-inset-bottom));
+}
+.customer-profile-sheet .customer-profile-history-list .entry{
+  min-height:38px;
+  padding:5px 0;
+}
+@media(max-width:380px){
+  .customer-profile-overlay>.customer-profile-sheet{
+    padding-left:7px;
+    padding-right:7px;
+    gap:3px;
+  }
+  .customer-profile-sheet .contact-actions{gap:4px}
+  .customer-profile-sheet .contact-actions a{gap:5px;padding-left:2px;padding-right:2px}
+  .customer-profile-sheet .customer-profile-actions .secondary{
+    min-height:29px;
+    padding:4px;
+    font-size:9px;
+  }
+}
