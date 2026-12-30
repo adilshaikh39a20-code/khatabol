@@ -341,7 +341,8 @@
     "Backup Share on WhatsApp": "Share Backup on WhatsApp",
     "1 tap JSON backup download": "Download a JSON backup in one tap",
     "WhatsApp share sheet se apne chat me bhejein": "Choose WhatsApp, then send it to your own chat",
-    "Backup sirf phone badalne, app uninstall ya browser data clear karne se pehle zaruri hai. Normal update me data safe rehta hai.": "A backup is only needed before changing phones, uninstalling the app, or clearing browser data. Your data stays safe during normal updates."
+    "Backup sirf phone badalne, app uninstall ya browser data clear karne se pehle zaruri hai. Normal update me data safe rehta hai.": "A backup is only needed before changing phones, uninstalling the app, or clearing browser data. Your data stays safe during normal updates.",
+    "Auto Reminder": "Automatic reminder"
   },
   "ur": {
     "0": "0",
@@ -1129,7 +1130,7 @@
     "Auto-lock: 60 seconds": "ऑटो-लॉक: 60 सेकंड",
     "Biometric": "बायोमेट्रिक",
     "Fingerprint / face unlock is not available in this PWA yet.": "इस PWA में फ़िंगरप्रिंट / फेस अनलॉक अभी उपलब्ध नहीं है।",
-    "Auto Reminder": "ऑटो रिमाइंडर",
+    "Auto Reminder": "स्वचालित रिमाइंडर",
     "Reminder after: 7 days": "रिमाइंडर: 7 दिन बाद",
     "When app opens, a full reminder screen appears for pending customers older than 7 days. 3/15/30-day options are not available yet.": "ऐप खुलने पर 7 दिन से पुराने बकाया ग्राहकों का पूरा रिमाइंडर दिखता है। 3/15/30 दिन के विकल्प अभी उपलब्ध नहीं हैं।",
     "Backup Export": "बैकअप एक्सपोर्ट",
