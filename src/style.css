@@ -9,3 +9,108 @@
 
 .setting-row{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e8e9e2;border-radius:12px;padding:13px 15px;margin-top:10px;flex-wrap:wrap}.setting-row label{font-size:12px;font-weight:700;flex:1}.setting-row input[type=checkbox]{width:20px;height:20px;accent-color:#2e7d32}.setting-row small{font-size:10px;color:#85897f;width:100%}.setting-row select{border:1px solid #dce5d8;border-radius:8px;padding:8px;background:#f7f8f4;color:#20251f}.setting-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.setting-actions button{font-size:11px;padding:11px 6px}.app[dir=rtl]{text-align:right}.app[dir=rtl] .brand,.app[dir=rtl] .person,.app[dir=rtl] .section,.app[dir=rtl] .profile-heading,.app[dir=rtl] .entry{direction:rtl}.app[dir=rtl] .balance{text-align:left}.app[dir=rtl] .setting{direction:rtl}
 .photo-actions{display:flex;gap:8px;flex-wrap:wrap}.photo-actions button{min-width:112px}.contact-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0 16px}.contact-actions a{min-height:78px;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-decoration:none;font-size:12px;font-weight:700}.contact-call{background:#e9f2ff;color:#1762b5}.contact-wa{background:#e9f7ed;color:#168b48}.contact-sms{background:#eef0f2;color:#49515b}.wa-mark{font-size:25px;line-height:25px}.app[dir=rtl] .photo-picker,.app[dir=rtl] .photo-actions{direction:rtl}
+
+/* Mobile sizing and proportion pass — preserve the approved palette and visual design */
+@media (max-width: 480px) {
+  .app { padding-bottom: 72px; }
+  header { height: 60px; padding: 8px 16px; }
+  .logo { width: 38px; height: 38px; border-radius: 11px; }
+  .brand { gap: 8px; }
+  .brand strong { font-size: 18px; }
+  main { padding: 16px; }
+  h1 { font-size: 21px; line-height: 1.35; font-weight: 600; }
+  .eyebrow { font-size: 10px; letter-spacing: 1px; margin: 0 0 5px; }
+  .muted { font-size: 12px; line-height: 1.45; }
+  .totals { gap: 7px; margin: 16px 0 18px; }
+  .totals div { min-height: 72px; padding: 10px 8px; border-radius: 11px; }
+  .totals small { font-size: 9px; margin-bottom: 6px; line-height: 1.25; }
+  .totals b { font-size: clamp(13px, 3.5vw, 16px); overflow-wrap: anywhere; }
+  .section h2 { font-size: 16px; }
+  .primary { min-height: 44px; padding: 0 13px; border-radius: 9px; font-size: 14px; font-weight: 600; }
+  .secondary { min-height: 40px; padding: 0 11px; border-radius: 9px; font-size: 13px; font-weight: 500; }
+  .search { height: 40px; margin: 12px 0; border-radius: 9px; }
+  .search input { font-size: 14px; }
+  .person { min-height: 62px; padding: 9px 1px; gap: 9px; }
+  .avatar { width: 42px; height: 42px; }
+  .pname b { font-size: 14px; }
+  .pname small, .balance small { font-size: 10px; line-height: 1.3; }
+  .balance b { font-size: 14px; }
+  .empty { gap: 8px; padding: 28px 12px; }
+  .app nav { height: 60px; }
+  nav button { min-width: 64px; gap: 2px; }
+  nav button svg { width: 22px; height: 22px; }
+  nav button small { font-size: 11px; }
+  .sheet, .dialog { padding: 16px; }
+  .sheet { max-height: 90vh; border-radius: 16px 16px 0 0; }
+  .dialog { width: calc(100% - 24px); max-height: 88vh; border-radius: 16px; }
+  .close { width: 36px; height: 36px; flex:none; }
+  .profile-heading { gap: 10px; }
+  .profile-heading h2 { font-size: 19px; line-height: 1.3; }
+  .profile-avatar { width: 68px; height: 68px; }
+  .profile-details { margin: 12px 0; padding: 10px; }
+  .profile-details p { font-size: 13px; margin: 6px 0; }
+  .contact-actions { gap: 8px; margin: 10px 0 12px; }
+  .contact-actions a { height: 44px; min-height: 44px; border-radius: 9px; flex-direction: row; gap: 5px; font-size: 12px; }
+  .contact-actions a svg, .wa-mark { width: 17px; height: 17px; font-size: 17px; line-height: 17px; }
+  .balancebox { padding: 12px; margin: 12px 0; border-radius: 11px; }
+  .balancebox h2 { font-size: 25px; margin: 3px 0; }
+  .full { margin: 8px 0; }
+  .sheet h3 { margin-top: 14px; }
+  .entry { gap: 9px; padding: 8px 0; }
+  .entry b { font-size: 13px; }
+  .entry small { font-size: 11px; line-height: 1.35; }
+  .entry strong { font-size: 14px; }
+  .dialog label { font-size: 13px; margin: 11px 0 5px; }
+  .dialog input, .dialog textarea { min-height: 44px; padding: 10px 11px; font-size: 14px; border-radius: 9px; }
+  .dialog textarea { min-height: 54px; }
+  .photo-picker { gap: 10px; margin: 12px 0; }
+  .photo-large { width: 64px; height: 64px; }
+  .photo-actions { flex-wrap: nowrap; gap: 8px; }
+  .photo-actions button { min-width: 0; flex: 1; min-height: 44px; padding: 0 9px; font-size: 13px; }
+  .field-hint, .photo-picker small { font-size: 11px; line-height: 1.35; }
+  .setting { min-height: 50px; padding: 11px 12px; margin-top: 14px; border-radius: 10px; }
+  .setting b { font-size: 14px; }
+  .setting small { font-size: 11px; }
+  .setting-row { min-height: 48px; padding: 10px 12px; gap: 8px; margin-top: 8px; }
+  .setting-row label { font-size: 13px; }
+  .setting-row input[type=checkbox] { width: 18px; height: 18px; }
+  .setting-row select { font-size: 13px; padding: 6px 8px; }
+  .setting-actions { gap: 8px; margin-top: 10px; }
+  .setting-actions button { min-height: 40px; padding: 7px 8px; font-size: 12px; line-height: 1.3; }
+  .feature-area { margin-top: 18px; }
+  .feature-working { margin-top: 8px; padding: 10px 11px; font-size: 11px; line-height: 1.7; border-radius: 10px; }
+  .coming-title { font-size: 14px; margin: 15px 0 8px; }
+  .demo-card { padding: 10px 11px; margin: 7px 0; border-radius: 10px; }
+  .demo-top { gap: 7px; }
+  .demo-top b { font-size: 12px; }
+  .demo-badge { padding: 3px 7px; font-size: 9px; }
+  .demo-name { font-size: 12px; margin-top: 7px; }
+  .demo-mock { margin: 8px 0 6px; padding: 9px 10px; font-size: 11px; line-height: 1.4; }
+  .demo-card p, .demo-dialog p { font-size: 11px; margin: 6px 0; line-height: 1.4; }
+  .demo-link { font-size: 10px; }
+  .about { padding: 22px 8px; }
+  .about h2 { font-size: 19px; }
+  .reminder-screen { padding: 12px 14px 18px; }
+  .reminder-head { margin-bottom: 12px; }
+  .reminder-head h2 { font-size: 19px; }
+  .reminder-person { gap: 10px; padding: 10px; border-radius: 11px; }
+  .reminder-avatar { width: 44px; height: 44px; }
+  .reminder-person b { font-size: 15px; }
+  .reminder-person small { font-size: 11px; }
+  .reminder-balance { margin: 10px 0; padding: 12px; gap: 4px; border-radius: 11px; }
+  .reminder-balance strong { font-size: 24px; }
+  .reminder-screen h3 { margin: 13px 0 7px; }
+  .reminder-last { padding: 10px; gap: 4px; }
+  .reminder-last strong { font-size: 17px; }
+  .reminder-meta { gap: 6px; margin: 10px 0; }
+  .reminder-meta > div { padding: 8px 7px; }
+  .reminder-meta small { font-size: 9px; }
+  .reminder-meta b { font-size: 10px; }
+  .reminder-whatsapp { min-height: 44px; padding: 0 12px; border-radius: 9px; margin: 10px 0 8px; font-size: 14px; }
+  .snooze-options { gap: 6px; margin-bottom: 8px; }
+  .snooze-options button { min-height: 36px; padding: 7px 3px; font-size: 12px; }
+  .payment-inline { padding: 10px; margin: 9px 0; }
+  .payment-inline input { min-height: 44px; padding: 9px 10px; font-size: 14px; }
+  .pause-reminder { min-height: 40px; padding: 0 10px; font-size: 13px; }
+  footer { padding: 10px 12px; font-size: 10px; }
+}
