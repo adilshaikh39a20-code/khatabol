@@ -1,5 +1,6 @@
 {
   "en": {
+    "0": "0",
     "Apna hisaab, aasaan.": "Your accounts, simplified.",
     "Aaj ka len-den ek jagah.": "All of today’s transactions in one place.",
     "App Settings": "App Settings",
@@ -224,9 +225,20 @@
     "Move Customer to Recycle Bin": "Move Customer to Recycle Bin",
     "Move customer to Recycle Bin?": "Move this customer to Recycle Bin?",
     "Restore Customer": "Restore Customer",
-    "Customer": "Customer"
+    "Customer": "Customer",
+    "Weekly backup reminder": "Weekly backup reminder",
+    "It has been 7 days since your last backup.": "It has been 7 days since your last backup.",
+    "7 days since last backup. Download a backup now?": "It has been 7 days since your last backup. Download a backup now?",
+    "Local referral count": "Local referral count",
+    "Global referral leaderboard is coming soon.": "Global referral leaderboard is coming soon.",
+    "Share Statement on WhatsApp": "Share Statement on WhatsApp",
+    "days since last entry": "days since last entry",
+    "9876543210": "9876543210",
+    "Optional": "Optional",
+    "Created by Md Salik Shaikh": "Created by Md Salik Shaikh"
   },
   "ur": {
+    "0": "0",
     "Apna hisaab, aasaan.": "اپنا حساب، آسان۔",
     "Aaj ka len-den ek jagah.": "آج کے تمام لین دین ایک جگہ۔",
     "App Settings": "ایپ کی ترتیبات",
@@ -451,6 +463,16 @@
     "Move Customer to Recycle Bin": "گاہک کو ری سائیکل بن میں منتقل کریں",
     "Move customer to Recycle Bin?": "کیا اس گاہک کو ری سائیکل بن میں منتقل کرنا ہے؟",
     "Restore Customer": "گاہک بحال کریں",
-    "Customer": "گاہک"
+    "Customer": "گاہک",
+    "Weekly backup reminder": "ہفتہ وار بیک اپ یاد دہانی",
+    "It has been 7 days since your last backup.": "آپ کے آخری بیک اپ کو 7 دن ہو چکے ہیں۔",
+    "7 days since last backup. Download a backup now?": "آخری بیک اپ کو 7 دن ہو چکے ہیں۔ کیا ابھی بیک اپ ڈاؤن لوڈ کرنا ہے؟",
+    "Local referral count": "مقامی ریفرل تعداد",
+    "Global referral leaderboard is coming soon.": "عالمی ریفرل درجہ بندی جلد دستیاب ہوگی۔",
+    "Share Statement on WhatsApp": "اسٹیٹمنٹ واٹس ایپ پر شیئر کریں",
+    "days since last entry": "دن سے آخری اندراج ہوا",
+    "9876543210": "9876543210",
+    "Optional": "اختیاری",
+    "Created by Md Salik Shaikh": "از جانب ایم ڈی سالک شیخ"
   }
 }
