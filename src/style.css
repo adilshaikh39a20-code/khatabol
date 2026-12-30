@@ -1318,3 +1318,8 @@ body>.new-entry-overlay>.new-entry-screen>.entry-modal-head{
  .report-pending-head{gap:6px}
  .report-pending-entries{padding-left:38px}
 }
+
+
+/* v55 — Share Report overlays must escape the animated main stacking/containing block */
+.app main:has(.report-share-overlay){animation:none!important;transform:none!important}
+.report-share-overlay{position:fixed!important;inset:0!important;z-index:10000!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-height:100dvh!important}
