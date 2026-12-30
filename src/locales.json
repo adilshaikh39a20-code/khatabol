@@ -408,7 +408,14 @@
     "Total Kharcha": "Total Expense",
     "Print": "Print",
     "Open location in Google Maps": "Open location in Google Maps",
-    "Import a KhataPro JSON backup · Merge only": "Import a KhataPro JSON backup · Merge only"
+    "Import a KhataPro JSON backup · Merge only": "Import a KhataPro JSON backup · Merge only",
+    "Bus / Auto": "Bus / Auto",
+    "Petrol / Diesel": "Petrol / Diesel",
+    "Khana / Chai": "Khana / Chai",
+    "Saman / Kirana": "Saman / Kirana",
+    "Recharge": "Recharge",
+    "Dawa / Medical": "Dawa / Medical",
+    "Ghar ka kharcha": "Ghar ka kharcha"
   },
   "ur": {
     "0": "0",
@@ -936,7 +943,14 @@
     "Please wait...": "براہ کرم انتظار کریں...",
     "ON": "آن",
     "OFF": "بند",
-    "ADD": "شامل کریں"
+    "ADD": "شامل کریں",
+    "Bus / Auto": "بس / آٹو",
+    "Petrol / Diesel": "پیٹرول / ڈیزل",
+    "Khana / Chai": "کھانا / چائے",
+    "Saman / Kirana": "سامان / کریانہ",
+    "Recharge": "ریچارج",
+    "Dawa / Medical": "دوا / میڈیکل",
+    "Ghar ka kharcha": "گھر کا خرچ"
   },
   "hi": {
     "0": "०",
@@ -1469,6 +1483,13 @@
     "Please wait...": "कृपया प्रतीक्षा करें...",
     "ON": "चालू",
     "OFF": "बंद",
-    "ADD": "जोड़ें"
+    "ADD": "जोड़ें",
+    "Bus / Auto": "बस / ऑटो",
+    "Petrol / Diesel": "पेट्रोल / डीज़ल",
+    "Khana / Chai": "खाना / चाय",
+    "Saman / Kirana": "सामान / किराना",
+    "Recharge": "रिचार्ज",
+    "Dawa / Medical": "दवा / मेडिकल",
+    "Ghar ka kharcha": "घर का खर्च"
   }
 }
