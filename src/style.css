@@ -1053,3 +1053,50 @@ body>.new-entry-overlay>.new-entry-screen>.entry-modal-head{
 .new-hisaab{margin-bottom:8px}
 .self-home-summary{margin:6px 0}
 .self-home-summary+.section{margin-top:7px}
+
+
+/* v48: clear, compact Reports page hierarchy */
+.reports-page{display:grid;gap:10px;padding-bottom:14px}
+.reports-page-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:0}
+.reports-page-head h1{margin:0;font-size:23px}
+.reports-page-head .eyebrow{margin:0 0 2px}
+.reports-page-head .report-share-trigger{flex:0 0 auto;margin:0;min-height:36px;padding:8px 12px;font-size:11px}
+.reports-period{margin:0!important;padding:10px 11px!important;border-radius:11px!important}
+.reports-period .period-tabs{gap:5px;margin-top:7px}
+.reports-period .period-tabs button{min-height:32px;padding:6px 9px;font-size:10px}
+.reports-period .expense-grid{margin-top:8px}
+.report-card{min-width:0;margin:0;padding:12px;border:1px solid #e3e9e1;border-radius:12px;background:#fff;box-shadow:0 1px 4px rgba(20,50,20,.035)}
+.report-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.report-card-head .eyebrow{margin:0 0 2px;font-size:9px;letter-spacing:.06em;color:#6b7869;font-weight:800}
+.report-card-head h2{margin:0;font-size:15px;line-height:1.25}
+.report-card .report-summary{margin:0;gap:6px}
+.report-card .report-summary>div{padding:8px;border-radius:9px}
+.report-card .report-summary small{margin-bottom:3px;font-size:10px;line-height:1.25}
+.report-card .report-summary b{font-size:14px}
+.report-chart-block{margin-top:10px;padding-top:9px;border-top:1px solid #edf0eb}
+.report-chart-block h3,.report-card-subsection h3{margin:0 0 7px;font-size:12px}
+.report-chart-block .bar-chart{gap:8px;margin-top:7px}
+.report-chart-block .bar-chart>div{grid-template-columns:40px minmax(0,1fr) auto;gap:6px;font-size:10px}
+.report-chart-block .bar-track{height:8px}
+.report-card-subsection{margin-top:10px;padding-top:9px;border-top:1px solid #edf0eb}
+.report-card-subsection>.top-customer:last-child,.report-card-subsection>.report-detail-row:last-child{border-bottom:0}
+.self-report-summary{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.category-report-total{font-size:14px;color:#b77908;white-space:nowrap}
+.category-report-row,.report-detail-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #eef1ec}
+.category-report-row>span,.report-detail-row>span{display:flex;align-items:center;gap:7px;min-width:0}
+.category-report-row>span i{font-style:normal}
+.category-report-row b,.report-detail-row b{font-size:11px;overflow-wrap:anywhere}
+.category-report-row strong,.report-detail-row strong{font-size:11px;white-space:nowrap}
+.report-detail-row>span{display:grid;gap:2px;flex:1}
+.report-detail-row small{font-size:9px;line-height:1.35;color:#758071;overflow-wrap:anywhere}
+.report-details-card .report-detail-row{align-items:flex-start}
+.report-manage-details{margin:0;padding:0 11px;border:1px solid #e3e9e1;border-radius:11px;background:#f9fbf8}
+.report-manage-details>summary{padding:11px 0;color:#345b35;font-size:12px;font-weight:750;cursor:pointer}
+.report-manage-details[open]{padding-bottom:10px}
+.report-manage-details>.report-cash,.report-manage-details>.self-ledger-panel,.report-manage-details>.expense-panel,.report-manage-details>.cash-panel{margin:8px 0;padding:10px;border:1px solid #e5ebe3;border-radius:10px;background:#fff}
+.report-manage-details .self-ledger-summary,.report-manage-details .self-ledger-filters,.report-manage-details .simple-money-help{display:none}
+.report-manage-details .self-ledger-panel h2{font-size:14px}
+.report-manage-details .self-entry-form{margin-top:8px}
+.report-manage-details .expense-category-chips{gap:5px}
+.report-manage-details .expense-category-chips button{font-size:10px;min-height:29px;padding:5px 7px}
+@media(max-width:380px){.reports-page{gap:8px}.report-card{padding:10px}.reports-page-head h1{font-size:21px}.reports-page-head .report-share-trigger{padding:7px 9px}.report-card .report-summary>div{padding:7px}.report-card .report-summary b{font-size:13px}}
