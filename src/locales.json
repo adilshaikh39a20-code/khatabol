@@ -197,7 +197,14 @@
     "These customers have a pending balance and no recent entry for 7+ days.": "These customers have a pending balance and no recent entry for 7+ days.",
     "Thank you for supporting KhataPro!": "Thank you for supporting KhataPro!",
     "Your support means a lot.": "Your support means a lot.",
-    "Local": "Local"
+    "Local": "Local",
+    "PIN reset. Set a new PIN.": "PIN reset. Set a new PIN.",
+    "Allow pop-ups to create the statement PDF.": "Allow pop-ups to create the statement PDF.",
+    "GPS available nahi. Address manually likh sakte hain.": "GPS is unavailable. You can enter the address manually.",
+    "Location permission nahi mili. Address manually likh sakte hain.": "Location permission was not granted. You can enter the address manually.",
+    "Photo compress nahi hui.": "Photo could not be compressed.",
+    "Backup restore confirmation": "Backup contains",
+    "customers. Current customer data will be replaced. Continue?": "customers. Current customer data will be replaced. Continue?"
   },
   "ur": {
     "Apna hisaab, aasaan.": "اپنا حساب، آسان۔",
@@ -397,6 +404,13 @@
     "These customers have a pending balance and no recent entry for 7+ days.": "ان گاہکوں کا بقایا ہے اور 7 یا زیادہ دن سے نیا اندراج نہیں ہوا۔",
     "Thank you for supporting KhataPro!": "KhataPro کی مدد کرنے کا شکریہ!",
     "Your support means a lot.": "آپ کا تعاون ہمارے لیے بہت اہم ہے۔",
-    "Local": "مقامی"
+    "Local": "مقامی",
+    "PIN reset. Set a new PIN.": "PIN ری سیٹ ہوگیا۔ نیا PIN سیٹ کریں۔",
+    "Allow pop-ups to create the statement PDF.": "اسٹیٹمنٹ PDF بنانے کے لیے پاپ اپ کی اجازت دیں۔",
+    "GPS available nahi. Address manually likh sakte hain.": "GPS دستیاب نہیں۔ آپ پتہ خود درج کر سکتے ہیں۔",
+    "Location permission nahi mili. Address manually likh sakte hain.": "مقام کی اجازت نہیں ملی۔ آپ پتہ خود درج کر سکتے ہیں۔",
+    "Photo compress nahi hui.": "تصویر کمپریس نہیں ہو سکی۔",
+    "Backup restore confirmation": "بیک اپ میں",
+    "customers. Current customer data will be replaced. Continue?": "گاہک ہیں۔ موجودہ گاہکوں کا ڈیٹا تبدیل ہوگا۔ جاری رکھیں؟"
   }
 }
