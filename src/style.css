@@ -1241,3 +1241,49 @@ body>.new-entry-overlay>.new-entry-screen>.entry-modal-head{
 .my-ledger-entry-actions .danger-text{color:#b3261e!important}
 .simple-add-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(min-width:600px){.simple-add-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+
+/* v53 — reliable full-page report scrolling with fixed header/actions */
+.report-share-overlay{
+ position:fixed!important;inset:0!important;height:100dvh!important;max-height:100dvh!important;
+ display:flex!important;flex-direction:column!important;overflow:hidden!important;
+}
+.report-share-modal{
+ position:relative!important;display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+ min-height:0!important;height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;
+ padding-top:calc(12px + env(safe-area-inset-top))!important;
+ padding-bottom:calc(10px + env(safe-area-inset-bottom))!important;
+}
+.report-share-head{position:relative!important;z-index:3;flex:0 0 auto!important;background:#fff!important}
+.report-share-body{
+ display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+ min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;
+ -webkit-overflow-scrolling:touch!important;overscroll-behavior-y:contain!important;
+ padding:4px 0 calc(12px + env(safe-area-inset-bottom))!important;
+}
+.report-share-period,.report-share-checks,.report-share-select{
+ flex:0 0 auto!important;min-height:max-content!important;overflow:visible!important;
+}
+.report-share-checks{padding:5px 0!important}
+.report-share-select{display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin:10px 0 4px!important}
+.report-share-generate{
+ position:relative!important;z-index:3;flex:0 0 auto!important;align-self:stretch!important;
+ margin:0!important;padding-bottom:max(11px,env(safe-area-inset-bottom))!important;
+ background:#2e7d32!important;
+}
+.report-receipt-modal{display:flex!important;flex-direction:column!important;min-height:0!important;overflow:hidden!important}
+.report-receipt-modal .report-receipt-paper{
+ flex:1 1 0!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;
+ overflow-x:hidden!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior-y:contain!important;
+ padding-bottom:calc(16px + env(safe-area-inset-bottom))!important;
+}
+.report-receipt-actions{
+ position:relative!important;z-index:3;flex:0 0 auto!important;
+ padding:8px 0 calc(8px + env(safe-area-inset-bottom))!important;margin:0!important;
+ background:#fff!important;
+}
+.report-receipt-actions button{min-height:44px!important}
+@media(max-width:380px){
+ .report-share-select button{flex:1 1 calc(50% - 8px);min-width:0}
+ .report-receipt-actions{padding-bottom:calc(8px + env(safe-area-inset-bottom))!important}
+}
