@@ -3,14 +3,10 @@ import react from '@vitejs/plugin-react';
 import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig({
-  // Keep the production bundle unminified and unsplit to preserve deterministic
-  // module initialization order while investigating the historical TDZ startup error.
+  // Vite 5 uses the stable Rollup-based production bundler.
   build: {
     minify: false,
-    cssMinify: false,
-    rolldownOptions: {
-      output: { codeSplitting: false }
-    }
+    cssMinify: false
   },
   plugins: [react(), VitePWA({
     registerType: 'autoUpdate',
@@ -39,9 +35,11 @@ export default defineConfig({
       ]
     },
     workbox: {
-      cacheId: 'khatapro-v27',
+      cacheId: 'khatapro-v28',
       navigateFallback: '/index.html',
-      cleanupOutdatedCaches: true
+      cleanupOutdatedCaches: true,
+      skipWaiting: true,
+      clientsClaim: true
     }
   })]
 });
