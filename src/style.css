@@ -142,3 +142,12 @@
   object-fit: cover;
   object-position: center center;
 }
+
+
+/* Batch 1: cash ledger and expense category UI */
+.cash-top{margin-left:auto;display:grid;gap:2px;text-align:right;padding:5px 10px;border-radius:10px;background:#eaf3e8;color:#1b5e20}.cash-top small{font-size:9px;color:#60745e}.cash-top b{font:700 14px Poppins}
+.cash-panel,.expense-panel{background:#fff;border:1px solid #e8e9e2;border-radius:14px;padding:14px;margin:16px 0}
+.cash-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.cash-heading>div:first-child{display:grid;gap:4px}.cash-heading small{font-size:9px;color:#687665;letter-spacing:.5px}.cash-heading strong{font:700 22px Poppins;color:#1b5e20}
+.cash-opening{display:grid;grid-template-columns:1fr auto;gap:5px;align-items:center;max-width:180px}.cash-opening label{grid-column:1/-1;font-size:10px;font-weight:700}.cash-opening input,.cash-entry-grid input,.cash-entry-grid select,.cash-note,.expense-grid input,.expense-panel select,.custom-category input,.expense-note{width:100%;min-width:0;border:1px solid #e0e5dc;border-radius:9px;padding:10px;font:inherit;font-size:12px;background:#fff;color:#20251f}
+.cash-entry-grid,.expense-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.cash-entry-grid label,.expense-panel label{display:block;font-size:11px;font-weight:700;margin:0 0 5px}.cash-note,.expense-note{margin:0 0 9px}.cash-panel>.secondary{min-height:38px}.expense-panel>.section{margin-bottom:12px}.expense-panel>select{margin-bottom:9px}.custom-category{display:flex;gap:8px;margin:0 0 9px}.custom-category input{flex:1}.expense-list{margin-top:10px}.expense-list>div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #eef0eb}.expense-list span{display:grid;gap:3px}.expense-list b,.expense-list strong{font-size:12px}.expense-list small{font-size:10px;color:#85897f}
+@media(max-width:480px){.cash-panel,.expense-panel{padding:11px;margin:12px 0;border-radius:11px}.cash-heading strong{font-size:19px}.cash-opening{max-width:155px}.cash-opening input{padding:8px}.cash-entry-grid,.expense-grid{gap:7px}.cash-entry-grid input,.cash-entry-grid select,.expense-grid input,.expense-panel select,.custom-category input{padding:9px 7px;font-size:12px}.cash-top{padding:4px 7px}.cash-top small{font-size:8px}.cash-top b{font-size:12px}}
