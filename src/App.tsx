@@ -47,6 +47,7 @@ export default function App(){
  const cashBalance=cash.opening+cash.transactions.reduce((n,t)=>n+(t.kind==='in'?t.amount:-t.amount),0)-expenses.reduce((n,e)=>n+e.amount,0);
  const inRange=(d:string)=>{if(reportPeriod==='All Time')return true;const x=new Date(d+'T00:00:00');const now=new Date();if(reportPeriod==='Custom')return d>=customFrom&&d<=customTo;if(reportPeriod==='Aaj')return d===today();if(reportPeriod==='Hafte'){const start=new Date(now);start.setDate(now.getDate()-6);start.setHours(0,0,0,0);return x>=start&&x<=now}if(reportPeriod==='Mahine')return x.getFullYear()===now.getFullYear()&&x.getMonth()===now.getMonth();return x.getFullYear()===now.getFullYear()};
  const reportEntries=all.filter(e=>inRange(e.date)),reportExpenses=expenses.filter(e=>inRange(e.date)),reportCashTxns=cash.transactions.filter(t=>inRange(t.date));
+ const reportManualCashTxns=reportCashTxns.filter(t=>! / · (Liya|Diya)$/.test(t.note||''));
  const reportIn=reportEntries.filter(e=>e.kind==='received').reduce((n,e)=>n+e.amount,0)+reportManualCashTxns.filter(t=>t.kind==='in').reduce((n,t)=>n+t.amount,0);
  const reportOut=reportEntries.filter(e=>e.kind==='given').reduce((n,e)=>n+e.amount,0)+reportManualCashTxns.filter(t=>t.kind==='out').reduce((n,t)=>n+t.amount,0)+reportExpenses.reduce((n,e)=>n+e.amount,0);
  const reportNet=reportIn-reportOut;
