@@ -14,7 +14,7 @@
     "Language / زبان": "Language",
     "Share Daily Summary": "Share Daily Summary",
     "Share Status · Mera Box": "Share Status · My Box",
-    "Simple Hisaab, Har Roz": "Simple Accounts, Every Day",
+    "Simple Hisaab, Har Roz": "Simple Hisaab, Har Roz",
     "Naya Hisaab": "New Entry",
     " customers": " customers",
     "Phone not added": "Phone not added",
@@ -331,7 +331,8 @@
     "Phone ka fingerprint, face ya screen lock use karke unlock karein.": "Unlock with your phone fingerprint, face or screen lock.",
     "Unlock with your phone fingerprint, face or screen lock.": "Unlock with your phone fingerprint, face or screen lock.",
     "Unlock with Phone": "Unlock with Phone",
-    "Verifying...": "Verifying..."
+    "Verifying...": "Verifying...",
+    "100% Offline · Free · Bina Login": "100% Offline · Free · No Login"
   },
   "ur": {
     "0": "0",
@@ -348,7 +349,7 @@
     "Language / زبان": "زبان",
     "Share Daily Summary": "روزانہ خلاصہ شیئر کریں",
     "Share Status · Mera Box": "اسٹیٹس شیئر کریں · میرا باکس",
-    "Simple Hisaab, Har Roz": "آسان حساب، ہر روز",
+    "Simple Hisaab, Har Roz": "سادہ حساب، ہر روز",
     "Naya Hisaab": "نیا حساب",
     " customers": " گاہک",
     "Phone not added": "فون درج نہیں",
@@ -762,7 +763,8 @@
     "Phone ka fingerprint, face ya screen lock use karke unlock karein.": "فون کے فنگر پرنٹ، چہرے یا اسکرین لاک سے کھولیں۔",
     "Unlock with your phone fingerprint, face or screen lock.": "فون کے فنگر پرنٹ، چہرے یا اسکرین لاک سے کھولیں۔",
     "Unlock with Phone": "فون سے ان لاک کریں",
-    "Verifying...": "تصدیق ہو رہی ہے..."
+    "Verifying...": "تصدیق ہو رہی ہے...",
+    "100% Offline · Free · Bina Login": "100% آف لائن · مفت · بغیر لاگ اِن"
   },
   "hi": {
     "0": "०",
@@ -779,7 +781,7 @@
     "Language / زبان": "भाषा",
     "Share Daily Summary": "दैनिक सारांश साझा करें",
     "Share Status · Mera Box": "स्टेटस साझा करें · मेरा बॉक्स",
-    "Simple Hisaab, Har Roz": "हर दिन आसान हिसाब",
+    "Simple Hisaab, Har Roz": "Simple Hisaab, Har Roz",
     "Naya Hisaab": "नया हिसाब",
     " customers": " ग्राहक",
     "Phone not added": "फ़ोन नंबर नहीं जोड़ा",
@@ -1200,6 +1202,7 @@
     "Phone ka fingerprint, face ya screen lock use karke unlock karein.": "फ़ोन के फ़िंगरप्रिंट, चेहरे या स्क्रीन लॉक से खोलें।",
     "Unlock with your phone fingerprint, face or screen lock.": "फ़ोन के फ़िंगरप्रिंट, चेहरे या स्क्रीन लॉक से खोलें।",
     "Unlock with Phone": "फ़ोन से अनलॉक करें",
-    "Verifying...": "जाँच हो रही है..."
+    "Verifying...": "जाँच हो रही है...",
+    "100% Offline · Free · Bina Login": "100% Offline · Free · Bina Login"
   }
 }
