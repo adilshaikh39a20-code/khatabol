@@ -19,3 +19,11 @@ The statement uses the browser print dialog. Choose "Save as PDF" to download a 
 ## Testing
 
 Code has been written and pushed to GitHub. Build, browser, PWA, offline, Android-device, payment, PDF and security testing are pending a Render deployment and device verification.
+
+## Remaining limitations before calling the feature set complete
+
+- Full UI translation still needs a complete screen-by-screen pass. The locale dictionary and many visible strings have been expanded, but not every dynamic message and label is translated yet.
+- Web/PWA biometric unlock is not implemented. PIN, recovery-code reset, visibility lock and idle timeout are present in code.
+- The support QR is a visual placeholder because the owner's real UPI ID was not supplied. The current UPI ID is not valid for accepting support.
+- Referral counts and badge indicators are local to one device. There is no global leaderboard or cross-device referral attribution because the app has no backend.
+- Background reminders cannot reliably fire while the PWA is closed without a push-notification service/worker subscription and a backend. Current automatic reminders run when the app is opened.
