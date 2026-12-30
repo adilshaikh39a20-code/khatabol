@@ -421,3 +421,86 @@
 .install-help-modal ol{padding-left:22px;margin:8px 0 16px;line-height:1.65}
 .install-help-modal .primary{width:100%;min-height:44px;margin-top:12px}
 .install-help-close{position:absolute;right:12px;top:10px;border:0;background:transparent;color:#536254;font-size:28px;line-height:1;padding:6px 10px}
+
+
+/* A-to-Z compact layout pass v31 — reduce forced whitespace, preserve readable controls */
+.app main{min-height:0;padding:14px 14px 16px}
+.app header{height:60px;padding:8px 14px}
+.home-totals{margin:8px 0 12px}
+.home-totals>div{min-height:62px;padding:9px 7px}
+.home-totals small{margin-bottom:4px}
+.new-hisaab{min-height:48px;font-size:15px;margin-bottom:14px;border-radius:11px}
+.app .search{height:42px;margin:10px 0}
+.app .person{gap:9px;padding:10px 2px}
+.app .person .avatar{width:36px;height:36px}
+.app .pname small,.app .balance small{margin-top:2px;line-height:1.3}
+.app .empty{padding:22px 12px;gap:7px}
+.report-period{margin:9px 0;padding:9px}
+.period-tabs{gap:5px;margin-top:7px}
+.period-tabs button{min-height:36px;padding:6px 8px}
+.report-summary{gap:7px;margin:8px 0}
+.report-summary>div{padding:9px}
+.cash-panel,.expense-panel{padding:10px;margin:10px 0;border-radius:11px}
+.my-expense-report{margin:10px 0;padding:11px}
+.my-expense-report>.section{margin-bottom:8px;gap:8px}
+.my-expense-summary{gap:6px;margin:8px 0}
+.my-expense-summary>div{padding:8px 6px}
+.expense-report-table-wrap,.expense-report-entries,.expense-report-cash{margin-top:11px}
+.expense-report-table-wrap h3,.expense-report-entries h3,.expense-report-cash h3{margin-bottom:7px}
+.expense-report-table td,.expense-report-table th{padding:7px 6px}
+.expense-report-entry{padding:8px}
+.expense-report-filters{gap:7px;margin-bottom:8px}
+.expense-report-filters select{min-height:40px;padding:7px}
+.add-page>.eyebrow{margin:0 0 2px}
+.add-page>h1{margin:0 0 4px}
+.add-page>.muted{margin:4px 0 8px;line-height:1.4}
+.add-priority-grid{margin:10px 0 8px;gap:8px}
+.add-priority-grid .add-action-preview{height:148px;min-height:148px;padding:8px;gap:5px;border-radius:12px}
+.add-priority-grid .add-action-preview>.mini-preview{height:74px;min-height:74px;flex-basis:74px;padding:6px}
+.add-priority-grid .add-action-preview>b{font-size:12px;min-height:24px}
+.add-priority-grid .add-action-preview>small{font-size:10px;min-height:18px}
+.add-core-grid{margin:8px 0 12px;gap:8px}
+.add-core-grid .add-action-preview{height:164px;min-height:164px;padding:9px;gap:6px}
+.add-core-grid .add-action-preview>.mini-preview{height:82px;min-height:82px;flex-basis:82px;padding:7px}
+.add-core-grid .add-action-preview>b{min-height:24px}
+.add-core-grid .add-action-preview>small{min-height:18px}
+.add-guide{margin-top:10px;padding:12px;border-radius:12px}
+.add-guide h2{font-size:16px}
+.add-guide h3{margin:12px 0 7px}
+.benefit-grid{gap:7px}
+.benefit-grid>div{padding:8px;min-height:50px}
+.howto-list{gap:6px}
+.howto-list li{padding-top:8px;padding-bottom:8px}
+.guide-footnote{margin-top:9px;padding:8px}
+.sheet,.dialog{padding:14px}
+.sheet{max-height:92dvh}
+.dialog{max-height:90dvh}
+.profile-details{margin:9px 0;padding:9px}
+.profile-details p{margin:5px 0;line-height:1.4}
+.contact-actions{gap:7px;margin:9px 0 12px}
+.contact-actions a{min-height:66px;gap:5px}
+.reminder-screen{padding:14px 14px 22px}
+.reminder-head{margin-bottom:14px}
+.reminder-balance{margin:10px 0;padding:13px}
+.reminder-meta{gap:6px;margin:10px 0}
+.reminder-whatsapp{padding:12px;margin:10px 0 8px}
+.report-share-modal{padding:13px}
+.report-share-head{margin-bottom:8px}
+.report-share-checks{margin:8px 0}
+.report-share-checks label{min-height:36px}
+.report-receipt-paper{padding:12px;margin:8px 0 10px}
+.report-receipt-actions{gap:7px}
+.install-app-bottom{padding:9px 0 4px;margin-top:4px}
+.install-app-cta{min-height:34px;padding:7px 13px}
+@media(max-width:380px){
+ .app main{padding:11px 10px 14px}
+ .home-totals{gap:5px}
+ .home-totals>div{min-height:58px;padding:8px 5px}
+ .home-totals small{font-size:8px}
+ .new-hisaab{min-height:46px;margin-bottom:12px}
+ .add-priority-grid .add-action-preview{height:140px;min-height:140px;padding:7px}
+ .add-priority-grid .add-action-preview>.mini-preview{height:68px;min-height:68px;flex-basis:68px}
+ .add-core-grid .add-action-preview{height:154px;min-height:154px;padding:7px}
+ .add-core-grid .add-action-preview>.mini-preview{height:74px;min-height:74px;flex-basis:74px}
+ .contact-actions a{font-size:11px}
+}
