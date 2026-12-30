@@ -333,7 +333,15 @@
     "Unlock with Phone": "Unlock with Phone",
     "Verifying...": "Verifying...",
     "100% Offline · Free · Bina Login": "100% Offline · Free · No Login",
-    "Reminder 7 din baad automatically due hota hai.": "Reminder automatically becomes due after 7 days."
+    "Reminder 7 din baad automatically due hota hai.": "Reminder automatically becomes due after 7 days.",
+    "Backup Reminder": "Backup Reminder",
+    "Apna hisaab safe karne ke liye backup lo": "Apna hisaab safe karne ke liye backup lo",
+    "Backup": "Backup",
+    "Baad me": "Later",
+    "Backup Share on WhatsApp": "Share Backup on WhatsApp",
+    "1 tap JSON backup download": "Download a JSON backup in one tap",
+    "WhatsApp share sheet se apne chat me bhejein": "Choose WhatsApp, then send it to your own chat",
+    "Backup sirf phone badalne, app uninstall ya browser data clear karne se pehle zaruri hai. Normal update me data safe rehta hai.": "A backup is only needed before changing phones, uninstalling the app, or clearing browser data. Your data stays safe during normal updates."
   },
   "ur": {
     "0": "0",
@@ -766,7 +774,15 @@
     "Unlock with Phone": "فون سے ان لاک کریں",
     "Verifying...": "تصدیق ہو رہی ہے...",
     "100% Offline · Free · Bina Login": "100% آف لائن · مفت · بغیر لاگ اِن",
-    "Reminder 7 din baad automatically due hota hai.": "یاد دہانی 7 دن بعد خود بخود واجب ہو جاتی ہے۔"
+    "Reminder 7 din baad automatically due hota hai.": "یاد دہانی 7 دن بعد خود بخود واجب ہو جاتی ہے۔",
+    "Backup Reminder": "بیک اپ یاد دہانی",
+    "Apna hisaab safe karne ke liye backup lo": "اپنا حساب محفوظ رکھنے کے لیے بیک اپ بنائیں",
+    "Backup": "بیک اپ",
+    "Baad me": "بعد میں",
+    "Backup Share on WhatsApp": "واٹس ایپ پر بیک اپ شیئر کریں",
+    "1 tap JSON backup download": "ایک ٹیپ میں JSON بیک اپ ڈاؤن لوڈ کریں",
+    "WhatsApp share sheet se apne chat me bhejein": "واٹس ایپ منتخب کرکے اپنی چیٹ میں بھیجیں",
+    "Backup sirf phone badalne, app uninstall ya browser data clear karne se pehle zaruri hai. Normal update me data safe rehta hai.": "بیک اپ صرف فون تبدیل کرنے، ایپ اَن انسٹال کرنے یا براؤزر ڈیٹا صاف کرنے سے پہلے ضروری ہے۔ عام اپ ڈیٹ میں آپ کا ڈیٹا محفوظ رہتا ہے۔"
   },
   "hi": {
     "0": "०",
@@ -1206,6 +1222,14 @@
     "Unlock with Phone": "फ़ोन से अनलॉक करें",
     "Verifying...": "जाँच हो रही है...",
     "100% Offline · Free · Bina Login": "100% Offline · Free · Bina Login",
-    "Reminder 7 din baad automatically due hota hai.": "रिमाइंडर 7 दिन बाद अपने आप देय हो जाता है।"
+    "Reminder 7 din baad automatically due hota hai.": "रिमाइंडर 7 दिन बाद अपने आप देय हो जाता है।",
+    "Backup Reminder": "बैकअप रिमाइंडर",
+    "Apna hisaab safe karne ke liye backup lo": "अपना हिसाब सुरक्षित रखने के लिए बैकअप लें",
+    "Backup": "बैकअप",
+    "Baad me": "बाद में",
+    "Backup Share on WhatsApp": "व्हाट्सऐप पर बैकअप साझा करें",
+    "1 tap JSON backup download": "एक टैप में JSON बैकअप डाउनलोड करें",
+    "WhatsApp share sheet se apne chat me bhejein": "व्हाट्सऐप चुनें और अपनी चैट में भेजें",
+    "Backup sirf phone badalne, app uninstall ya browser data clear karne se pehle zaruri hai. Normal update me data safe rehta hai.": "बैकअप केवल फ़ोन बदलने, ऐप अनइंस्टॉल करने या ब्राउज़र डेटा साफ़ करने से पहले ज़रूरी है। सामान्य अपडेट में आपका डेटा सुरक्षित रहता है।"
   }
 }
