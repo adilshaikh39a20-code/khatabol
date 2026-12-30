@@ -20,10 +20,11 @@ permissions:
 
 concurrency:
   group: khatapro-android-apk
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build-debug-apk:
+    timeout-minutes: 45
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
