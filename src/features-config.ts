@@ -61,6 +61,11 @@ export const featureRegistry: Record<string, FeatureConfig> = {
     { title: "Helpful tips", description: "Hisaab manage karne ke practical tips.", preview: "Daily tip · Keep your entries up to date" },
     { title: "Optional offers", description: "Relevant optional offers ko clearly label karke dikhayein.", preview: "Special offer · Details · Dismiss" }
   ]},
+  "global-referral": { implemented: false, title: "Global Referral Leaderboard", previews: [
+    { title: "Global invite ranking", description: "Cross-device invite ranking needs a shared service; not available in local-only mode.", preview: "Global leaderboard · Coming soon" },
+    { title: "Verified joined users", description: "Joined-user attribution requires online referral tracking.", preview: "Invited · Joined · Verified" },
+    { title: "Referral rewards", description: "Reward tracking is not enabled; KhataPro remains free.", preview: "No paid plan · No reward claims" }
+  ]},
   "admob": { implemented: false, title: "AdMob", previews: [
     { title: "Banner placement", description: "App ke layout mein banner ad position ka mock.", preview: "Ad preview · Not active" },
     { title: "Native ad card", description: "Content ke beech native ad ka sample layout.", preview: "Sponsored · Sample card · Not active" },
