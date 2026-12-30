@@ -153,8 +153,8 @@
 @media(max-width:480px){.cash-panel,.expense-panel{padding:11px;margin:12px 0;border-radius:11px}.cash-heading strong{font-size:19px}.cash-opening{max-width:155px}.cash-opening input{padding:8px}.cash-entry-grid,.expense-grid{gap:7px}.cash-entry-grid input,.cash-entry-grid select,.expense-grid input,.expense-panel select,.custom-category input{padding:9px 7px;font-size:12px}.cash-top{padding:4px 7px}.cash-top small{font-size:8px}.cash-top b{font-size:12px}}
 
 /* Simplified home: customer-first dashboard */
-.home-totals{margin:12px 0 18px}.home-totals>div:last-child b,.amber{color:#b77908}.new-hisaab{width:100%;min-height:58px;justify-content:center;border-radius:14px;font-size:18px;margin:0 0 25px;box-shadow:0 4px 12px #2e7d3224}.report-cash>small{display:block;color:#687665;font-size:10px;letter-spacing:1px;font-weight:700}.report-cash>strong{display:block;color:#1b5e20;font:700 28px Poppins;margin:5px 0 12px}
-@media(max-width:480px){.new-hisaab{min-height:54px;font-size:17px;margin-bottom:20px}.home-totals{margin:10px 0 15px}.report-cash>strong{font-size:25px}}
+.home-totals{margin:10px 0 12px}.home-totals>div:last-child b,.amber{color:#b77908}.new-hisaab{width:100%;min-height:54px;justify-content:center;border-radius:14px;font-size:17px;margin:0 0 12px;box-shadow:0 4px 12px #2e7d3224}.report-cash>small{display:block;color:#687665;font-size:10px;letter-spacing:1px;font-weight:700}.report-cash>strong{display:block;color:#1b5e20;font:700 28px Poppins;margin:5px 0 12px}
+@media(max-width:480px){.new-hisaab{min-height:52px;font-size:16px;margin-bottom:10px}.home-totals{margin:9px 0 10px}.report-cash>strong{font-size:25px}}
 
 /* Reports period, summaries and visual comparison */
 .report-period{background:#fff;border:1px solid #e8e9e2;border-radius:13px;padding:13px;margin:14px 0}
