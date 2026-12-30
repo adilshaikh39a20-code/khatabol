@@ -30,7 +30,7 @@ export default defineConfig({
       ]
     },
     workbox: {
-      cacheId: 'khatapro-v23',
+      cacheId: 'khatapro-v24',
       navigateFallback: '/index.html',
       cleanupOutdatedCaches: true
     }
