@@ -46,7 +46,7 @@ export const featureRegistry: Record<string, FeatureConfig> = {
     { title: "Repeat reminder", description: "Weekly ya monthly repeat reminder ka preview.", preview: "Repeat · Weekly / Monthly · Enabled preview" },
     { title: "Reminder history", description: "Scheduled aur sent reminders ka record dekhein.", preview: "Upcoming · Sent · Reminder history" }
   ]},
-  "tip-jar": { implemented: true, title: "Tip Jar", previews: [
+  "tip-jar": { implemented: false, title: "Tip Jar", previews: [
     { title: "Support KhataPro", description: "Optional support information ka preview.", preview: "Support KhataPro · Thank you!" },
     { title: "One-time tip", description: "Ek baar ka voluntary contribution flow.", preview: "One-time support · Optional · Preview only" },
     { title: "Thank-you note", description: "Support ke baad thank-you message ka preview.", preview: "Aapke support ke liye shukriya!" }
