@@ -11,7 +11,7 @@ export const featureRegistry: Record<string, FeatureConfig> = {
     { title: "Daily summary reminder", description: "Roz ka aaya, gaya aur baaki ka summary message.", preview: "Aaj aaya ₹2,500 · Gaya ₹1,200 · Total baaki ₹1,300" },
     { title: "Bulk reminder", description: "Kai logon ke pending balance ke reminders ek jagah review karein.", preview: "3 people selected · 3 message previews · Send later" }
   ]},
-  "pin-lock": { implemented: false, title: "PIN Lock + Recovery", previews: [
+  "pin-lock": { implemented: true, title: "PIN Lock + Recovery", previews: [
     { title: "Set 4-digit PIN", description: "App kholne ke liye apna private PIN set karein.", preview: "Enter new PIN · • • • • · Confirm PIN" },
     { title: "Biometric lock", description: "Supported phones par fingerprint ya face unlock ka preview.", preview: "Fingerprint unlock · Device support check · Locked" },
     { title: "Recovery code", description: "PIN bhoolne par recovery code se access wapas paane ka flow.", preview: "Recovery code · XXXX-XXXX · Keep it private" }
@@ -31,32 +31,32 @@ export const featureRegistry: Record<string, FeatureConfig> = {
     { title: "Restore entry", description: "Galti se delete hui entry ko wapas laane ka preview.", preview: "₹500 · Restore entry · No permanent delete" },
     { title: "Review deleted items", description: "Restore se pehle deleted details aur date check karein.", preview: "Person · Amount · Date · Review" }
   ]},
-  "person-statement": { implemented: false, title: "Person Statement", previews: [
+  "person-statement": { implemented: true, title: "Person Statement", previews: [
     { title: "Balance statement", description: "Person ka total diya, liya aur current balance.", preview: "Rahim · Diya ₹2,000 · Liya ₹500 · Baaki ₹1,500" },
     { title: "Date-wise history", description: "Selected date range ki saari entries ek list mein.", preview: "01–30 Dec · 8 entries · Date-wise" },
     { title: "Share statement", description: "Person ka readable hisaab statement share karne ka preview.", preview: "KhataPro statement · PDF / Share preview" }
   ]},
-  "daily-summary": { implemented: false, title: "Daily Summary", previews: [
+  "daily-summary": { implemented: true, title: "Daily Summary", previews: [
     { title: "Today overview", description: "Aaj ke total incoming, outgoing aur balance.", preview: "Aaj aaya ₹2,500 · Gaya ₹1,200 · Net ₹1,300" },
     { title: "Weekly snapshot", description: "Pichhle 7 din ka short hisaab summary.", preview: "7 days · 12 entries · Weekly trend" },
     { title: "Monthly report", description: "Mahine ka total len-den aur pending balance.", preview: "December · Aaya · Gaya · Baaki" }
   ]},
-  "auto-reminder": { implemented: false, title: "Auto Reminder", previews: [
+  "auto-reminder": { implemented: true, title: "Auto Reminder", previews: [
     { title: "Due-date schedule", description: "Due date par reminder ka schedule set karein.", preview: "Reminder date · 5th of every month" },
     { title: "Repeat reminder", description: "Weekly ya monthly repeat reminder ka preview.", preview: "Repeat · Weekly / Monthly · Enabled preview" },
     { title: "Reminder history", description: "Scheduled aur sent reminders ka record dekhein.", preview: "Upcoming · Sent · Reminder history" }
   ]},
-  "tip-jar": { implemented: false, title: "Tip Jar", previews: [
+  "tip-jar": { implemented: true, title: "Tip Jar", previews: [
     { title: "Support KhataPro", description: "Optional support information ka preview.", preview: "Support KhataPro · Thank you!" },
     { title: "One-time tip", description: "Ek baar ka voluntary contribution flow.", preview: "One-time support · Optional · Preview only" },
     { title: "Thank-you note", description: "Support ke baad thank-you message ka preview.", preview: "Aapke support ke liye shukriya!" }
   ]},
-  "referral": { implemented: false, title: "Referral", previews: [
+  "referral": { implemented: true, title: "Referral", previews: [
     { title: "Invite link", description: "Doston ke saath app invite link share karein.", preview: "Your invite link · Copy / Share" },
     { title: "Referral status", description: "Invited friends aur joined status ka preview.", preview: "Invited 3 · Joined 1 · Pending 2" },
     { title: "Invite message", description: "KhataPro ke liye ready-to-share invite message.", preview: "Simple hisaab ke liye KhataPro try karein." }
   ]},
-  "hidden-promotion": { implemented: false, title: "Special Offers", previews: [
+  "hidden-promotion": { implemented: true, title: "Special Offers", previews: [
     { title: "New feature update", description: "App ke useful feature updates ka preview.", preview: "New update · What’s new in KhataPro" },
     { title: "Helpful tips", description: "Hisaab manage karne ke practical tips.", preview: "Daily tip · Keep your entries up to date" },
     { title: "Optional offers", description: "Relevant optional offers ko clearly label karke dikhayein.", preview: "Special offer · Details · Dismiss" }
