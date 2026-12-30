@@ -3,6 +3,15 @@ import react from '@vitejs/plugin-react';
 import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig({
+  // Keep the Android WebView bundle unminified: avoids minifier-induced TDZ
+  // regressions in generated short identifiers and keeps one ordered entry bundle.
+  build: {
+    minify: false,
+    cssMinify: false,
+    rollupOptions: {
+      output: { inlineDynamicImports: true }
+    }
+  },
   plugins: [react(), VitePWA({
     registerType: 'autoUpdate',
     includeAssets: [
