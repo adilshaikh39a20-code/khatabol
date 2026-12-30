@@ -362,7 +362,8 @@
     "UPI details remove karein?": "Remove UPI details?",
     "QR generate nahi hua. Dobara try karein.": "Could not generate QR. Please try again.",
     "Share nahi ho saka. QR download karke WhatsApp par bhejein.": "Sharing failed. Download the QR and send it on WhatsApp.",
-    "WhatsApp mein QR image attach karne ke liye pehle Download QR karein.": "Download the QR first, then attach the image in WhatsApp."
+    "WhatsApp mein QR image attach karne ke liye pehle Download QR karein.": "Download the QR first, then attach the image in WhatsApp.",
+    "Pehle phone me fingerprint ya screen lock set karein.": "Set up fingerprint or a screen lock on your phone first."
   },
   "ur": {
     "0": "0",
@@ -823,7 +824,8 @@
     "UPI details remove karein?": "UPI تفصیلات ہٹائیں؟",
     "QR generate nahi hua. Dobara try karein.": "QR نہیں بن سکا، دوبارہ کوشش کریں۔",
     "Share nahi ho saka. QR ڈاؤن لوڈ کرکے واٹس ایپ پر بھیجیں۔": "شیئر نہیں ہو سکا، QR ڈاؤن لوڈ کرکے واٹس ایپ پر بھیجیں۔",
-    "WhatsApp mein QR image attach karne ke liye pehle Download QR karein.": "واٹس ایپ میں QR تصویر لگانے کے لیے پہلے QR ڈاؤن لوڈ کریں۔"
+    "WhatsApp mein QR image attach karne ke liye pehle Download QR karein.": "واٹس ایپ میں QR تصویر لگانے کے لیے پہلے QR ڈاؤن لوڈ کریں۔",
+    "Pehle phone me fingerprint ya screen lock set karein.": "پہلے فون میں فنگر پرنٹ یا اسکرین لاک سیٹ کریں۔"
   },
   "hi": {
     "0": "०",
@@ -1291,6 +1293,7 @@
     "UPI details remove karein?": "UPI जानकारी हटाएं?",
     "QR generate nahi hua. Dobara try karein.": "QR नहीं बना। दोबारा कोशिश करें।",
     "Share nahi ho saka. QR download karke WhatsApp par bhejein.": "शेयर नहीं हुआ। QR डाउनलोड करके WhatsApp पर भेजें।",
-    "WhatsApp mein QR image attach karne ke liye pehle Download QR karein.": "WhatsApp में QR इमेज जोड़ने के लिए पहले डाउनलोड करें।"
+    "WhatsApp mein QR image attach karne ke liye pehle Download QR karein.": "WhatsApp में QR इमेज जोड़ने के लिए पहले डाउनलोड करें।",
+    "Pehle phone me fingerprint ya screen lock set karein.": "पहले फोन में फिंगरप्रिंट या स्क्रीन लॉक सेट करें।"
   }
 }
