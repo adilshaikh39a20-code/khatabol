@@ -16,6 +16,8 @@ PIN and recovery values are stored as SHA-256 hashes in localStorage. The 12-dig
 
 The statement uses the browser print dialog. Choose "Save as PDF" to download a PDF. The QR encodes a short statement identity/balance string, not a public hosted document URL.
 
+- Calendar dates for entries, reports and reminder-age calculations use the `Asia/Kolkata` timezone, including around midnight.
+
 ## Testing
 
 Code has been written and pushed to GitHub. Build, browser, PWA, offline, Android-device, payment, PDF and security testing are pending a Render deployment and device verification.
