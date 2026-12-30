@@ -205,3 +205,5 @@
 .setting-note small{font-size:11px;color:#85897f;line-height:1.5;margin-top:5px}
 .recycle-settings{margin-top:18px}
 @media(max-width:480px){.add-action{min-height:132px;padding:14px 11px}.settings-group{padding:13px;margin:12px 0}.app nav{justify-content:space-around}.app nav button{min-width:58px}}
+
+.profile-location-link{color:inherit;text-decoration:underline;text-decoration-color:rgba(22,132,59,.55);text-underline-offset:3px;cursor:pointer}.profile-location-link span{color:#16843b;font-size:.9em;margin-left:3px}
