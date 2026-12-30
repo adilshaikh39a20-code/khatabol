@@ -309,7 +309,8 @@
     "Ads na hone par screen ka clean layout.": "Clean screen layout without ads.",
     "No ads · Clean KhataPro experience": "No ads · Clean KhataPro experience",
     "Backup contains": "Backup contains",
-    "AdMob": "AdMob"
+    "AdMob": "AdMob",
+    "Real AdMob needs a native Android app; this PWA only shows a demo preview.": "Real AdMob needs a native Android app; this PWA only shows a demo preview."
   },
   "ur": {
     "0": "0",
@@ -621,6 +622,7 @@
     "Ads na hone par screen ka clean layout.": "اشتہارات کے بغیر صاف اسکرین لے آؤٹ۔",
     "No ads · Clean KhataPro experience": "کوئی اشتہار نہیں · صاف KhataPro تجربہ",
     "Backup contains": "بیک اپ میں",
-    "AdMob": "AdMob"
+    "AdMob": "AdMob",
+    "Real AdMob needs a native Android app; this PWA only shows a demo preview.": "حقیقی AdMob کے لیے مقامی Android ایپ درکار ہے؛ یہ PWA صرف ڈیمو دکھاتی ہے۔"
   }
 }
