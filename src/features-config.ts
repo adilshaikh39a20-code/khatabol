@@ -1,7 +1,7 @@
 export type FeaturePreview = { title: string; description: string; preview: string };
 export type FeatureConfig = { implemented: boolean; title: string; previews: [FeaturePreview, FeaturePreview, FeaturePreview] };
 export const featureRegistry: Record<string, FeatureConfig> = {
-  "whatsapp-reminder": { implemented: false, title: "WhatsApp Reminder", previews: [
+  "whatsapp-reminder": { implemented: true, title: "WhatsApp Reminder", previews: [
     { title: "Person reminder", description: "Ek person ko uske pending balance ka polite reminder.", preview: "Rahim bhai · ₹1,500 baaki · WhatsApp message preview" },
     { title: "Daily summary reminder", description: "Roz ka aaya, gaya aur baaki ka summary message.", preview: "Aaj aaya ₹2,500 · Gaya ₹1,200 · Total baaki ₹1,300" },
     { title: "Bulk reminder", description: "Kai logon ke pending balance ke reminders ek jagah review karein.", preview: "3 people selected · 3 message previews · Send later" }
