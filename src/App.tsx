@@ -50,8 +50,8 @@ export default function App(){
  const manualCashTxns=cash.transactions.filter(t=>! / · (Liya|Diya)$/.test(t.note||''));
  const cashBalance=all.filter(e=>e.kind==='received').reduce((n,e)=>n+e.amount,0)-all.filter(e=>e.kind==='given').reduce((n,e)=>n+e.amount,0)+manualCashTxns.reduce((n,t)=>n+(t.kind==='in'?t.amount:-t.amount),0)-expenses.reduce((n,e)=>n+e.amount,0);
  const inRange=(d:string)=>{if(reportPeriod==='All Time')return true;const current=today();if(reportPeriod==='Custom')return d>=customFrom&&d<=customTo;if(reportPeriod==='Aaj')return d===current;if(reportPeriod==='Hafte'){const start=new Date(current+'T00:00:00Z');start.setUTCDate(start.getUTCDate()-6);return d>=start.toISOString().slice(0,10)&&d<=current}if(reportPeriod==='Mahine')return d.slice(0,7)===current.slice(0,7);return d.slice(0,4)===current.slice(0,4)};
- const reportEntries=all.filter(e=>inRange(e.date)),reportExpenses=expenses.filter(e=>inRange(e.date)),reportCashTxns=cash.transactions.filter(t=>inRange(t.date));
- const reportManualCashTxns=reportCashTxns.filter(t=>! / · (Liya|Diya)$/.test(t.note||''));
+ const reportEntries=all.filter(e=>inRange(e.date)),reportExpenses=expenses.filter(e=>inRange(e.date)),reportCashTxns=cash.transactions.filter(t=>inRange(t.date)&&! / · (Liya|Diya)$/.test(t.note||''));
+ const reportManualCashTxns=reportCashTxns;
  const reportIn=reportEntries.filter(e=>e.kind==='received').reduce((n,e)=>n+e.amount,0)+reportManualCashTxns.filter(t=>t.kind==='in').reduce((n,t)=>n+t.amount,0);
  const reportOut=reportEntries.filter(e=>e.kind==='given').reduce((n,e)=>n+e.amount,0)+reportManualCashTxns.filter(t=>t.kind==='out').reduce((n,t)=>n+t.amount,0)+reportExpenses.reduce((n,e)=>n+e.amount,0);
  const reportNet=reportIn-reportOut;
