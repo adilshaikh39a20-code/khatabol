@@ -1,4 +1,5 @@
 import {useEffect,useMemo,useRef,useState} from 'react';
+import QRCode from 'qrcode';
 import {featureRegistry} from './features-config';
 import locales from './locales.json';
 import {BookOpen,Plus,Search,Home,Settings,ArrowDownLeft,ArrowUpRight,Download,Upload,UserRound,X,Check,Camera,MapPin,Phone,FileText,Edit3,MessageCircle,Copy} from 'lucide-react';
