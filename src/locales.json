@@ -261,7 +261,16 @@
     "Referral rewards": "Referral rewards",
     "Reward tracking is not enabled; KhataPro remains free.": "Reward tracking is not enabled; KhataPro remains free.",
     "No paid plan · No reward claims": "No paid plan · No reward claims",
-    "Print / Save Statement as PDF": "Print / Save Statement as PDF"
+    "Print / Save Statement as PDF": "Print / Save Statement as PDF",
+    "Same name ka customer pehle se hai": "A customer with the same name already exists",
+    "phone nahi diya": "no phone provided",
+    "Naya separate customer banana hai?": "Create a separate customer?",
+    "Namaste": "Hello",
+    "your pending balance is": "your pending balance is",
+    "Please clear it.": "Please clear it.",
+    "Made with KhataPro": "Made with KhataPro",
+    "— Sent via KhataPro": "— Sent via KhataPro",
+    "balance": "balance"
   },
   "ur": {
     "0": "0",
@@ -525,6 +534,15 @@
     "Referral rewards": "ریفرل انعامات",
     "Reward tracking is not enabled; KhataPro remains free.": "انعامات کی ٹریکنگ فعال نہیں؛ KhataPro مفت رہے گا۔",
     "No paid plan · No reward claims": "کوئی ادا شدہ پلان نہیں · انعام کا دعویٰ نہیں",
-    "Print / Save Statement as PDF": "اسٹیٹمنٹ پرنٹ کریں / پی ڈی ایف محفوظ کریں"
+    "Print / Save Statement as PDF": "اسٹیٹمنٹ پرنٹ کریں / پی ڈی ایف محفوظ کریں",
+    "Same name ka customer pehle se hai": "اسی نام کا گاہک پہلے سے موجود ہے",
+    "phone nahi diya": "فون نمبر درج نہیں",
+    "Naya separate customer banana hai?": "کیا الگ گاہک بنانا ہے؟",
+    "Namaste": "السلام علیکم",
+    "your pending balance is": "آپ کا بقایا ہے",
+    "Please clear it.": "براہ کرم ادائیگی کریں۔",
+    "Made with KhataPro": "KhataPro کے ذریعے تیار کردہ",
+    "— Sent via KhataPro": "— KhataPro کے ذریعے بھیجا گیا",
+    "balance": "بقایا"
   }
 }
