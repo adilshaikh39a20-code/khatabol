@@ -100,3 +100,4 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
+# Queue reset: harmless workflow-file change to trigger a fresh APK build.
