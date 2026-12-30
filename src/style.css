@@ -340,3 +340,41 @@
 .payment-qr-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.payment-qr-actions button{min-height:42px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px}.payment-qr-actions .text-button{grid-column:span 1}
 .payment-qr-reminder{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0;padding:11px;border:1px solid rgba(27,94,32,.25);border-radius:10px;background:#fff;color:#1b5e20;font-weight:700}
 @media(max-width:380px){.payment-qr-card{gap:7px;padding:9px}.payment-qr-copy b{font-size:13px}.payment-qr-copy small{font-size:10px}.payment-qr-thumb{width:42px;height:42px}.payment-qr-card>strong{font-size:10px}}
+
+/* Mera Kharcha: compact category and period report */
+.my-expense-report{margin:14px 0;padding:14px;background:#fff;border:1px solid rgba(27,94,32,.16);border-radius:15px;box-shadow:0 3px 12px rgba(20,60,30,.045)}
+.my-expense-report>.section{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.my-expense-report .eyebrow{margin:0 0 3px;color:#1b5e20;font-size:10px;font-weight:800;letter-spacing:.07em}
+.my-expense-report h2{margin:0;font-size:19px}
+.my-expense-report .section small{display:block;margin-top:4px;color:#68746a;font-size:11px;line-height:1.4}
+.my-expense-total{color:#b47b19;font-size:20px;white-space:nowrap}
+.my-expense-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.my-expense-summary>div{min-width:0;padding:10px 8px;border:1px solid #e8eee8;border-radius:11px;background:#fbfcfa}
+.my-expense-summary small{display:block;min-height:28px;color:#667267;font-size:10px;line-height:1.35}
+.my-expense-summary b{display:block;margin-top:5px;color:#b94a42;font-size:clamp(13px,3.6vw,17px);overflow-wrap:anywhere}
+.expense-report-table-wrap,.expense-report-entries,.expense-report-cash{margin-top:16px}
+.expense-report-table-wrap h3,.expense-report-entries h3,.expense-report-cash h3{margin:0 0 9px;font-size:14px}
+.expense-report-table-scroll{overflow-x:auto;border:1px solid #e7ece7;border-radius:10px}
+.expense-report-table{width:100%;min-width:480px;border-collapse:collapse;font-size:11px}
+.expense-report-table th{padding:9px 7px;background:#f2f6f1;color:#536354;text-align:right;font-size:10px;white-space:nowrap}
+.expense-report-table th:first-child,.expense-report-table td:first-child{text-align:left}
+.expense-report-table td{padding:9px 7px;border-top:1px solid #edf0ed;text-align:right;white-space:nowrap}
+.expense-category-name{display:flex;align-items:center;gap:6px;max-width:150px;white-space:normal}
+.expense-category-name>span{font-size:15px}.expense-category-name b{font-size:11px;line-height:1.25}
+.expense-report-empty{padding:14px!important;color:#718071;text-align:center!important}
+.expense-report-cash{padding:12px;border:1px solid #e8eee8;border-radius:11px;background:#fbfcfa}
+.expense-report-cash>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #e9eee9;font-size:12px}
+.expense-report-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.expense-report-filters label{display:flex;flex-direction:column;gap:5px;color:#667267;font-size:10px}
+.expense-report-filters select{width:100%;min-width:0;padding:9px;border:1px solid #dfe6df;border-radius:9px;background:#fff;color:inherit;font-size:12px}
+.expense-report-entry-list{border:1px solid #e8eee8;border-radius:11px;overflow:hidden}
+.expense-report-entry{display:flex;align-items:center;gap:9px;padding:10px;border-top:1px solid #edf0ed}
+.expense-report-entry:first-child{border-top:0}
+.expense-report-entry-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:9px;background:#f1f5ef;font-size:17px}
+.expense-report-entry-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.expense-report-entry-copy b{font-size:12px;overflow-wrap:anywhere}
+.expense-report-entry-copy small,.expense-report-entry>span:last-child small{color:#748074;font-size:10px;line-height:1.35;overflow-wrap:anywhere}
+.expense-report-entry>span:last-child{display:flex;flex-direction:column;align-items:flex-end;gap:3px;white-space:nowrap;font-size:12px}
+@media(max-width:390px){.my-expense-report{padding:11px}.my-expense-summary{gap:5px}.my-expense-summary>div{padding:8px 5px}.my-expense-summary small{font-size:9px}.my-expense-total{font-size:17px}.expense-report-entry{gap:7px;padding:9px}.expense-report-entry-icon{flex-basis:30px;width:30px;height:30px}}
+[dir="rtl"] .expense-report-table th:first-child,[dir="rtl"] .expense-report-table td:first-child{text-align:right}
+[dir="rtl"] .expense-report-cash>div{flex-direction:row-reverse}
