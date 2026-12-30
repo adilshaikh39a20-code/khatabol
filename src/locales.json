@@ -945,6 +945,12 @@
     "Real AdMob needs a native Android app; this PWA only shows a demo preview.": "असली AdMob के लिए नेटिव Android ऐप चाहिए; यह PWA केवल डेमो प्रीव्यू दिखाता है।",
     "Last used": "आख़िरी बार इस्तेमाल",
     "to": "तक",
-    "Statement QR": "स्टेटमेंट QR"
+    "Statement QR": "स्टेटमेंट QR",
+    "KhataPro doston ke saath share karein": "खाताप्रो दोस्तों के साथ साझा करें",
+    "Free hisaab app · Offline · Bina login": "मुफ़्त हिसाब ऐप · ऑफ़लाइन · बिना लॉगिन",
+    "WhatsApp par share karein": "व्हाट्सऐप पर साझा करें",
+    "Dusre apps par share karein": "दूसरे ऐप्स पर साझा करें",
+    "App link copy karein": "ऐप लिंक कॉपी करें",
+    "QR image save karein": "QR इमेज सेव करें"
   }
 }
