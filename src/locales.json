@@ -219,7 +219,12 @@
     "Cash Out": "Cash Out",
     "Local invite count: ": "Local invite count: ",
     "This leaderboard is only on this device; it is not a global ranking.": "This leaderboard is only on this device; it is not a global ranking.",
-    "Support ₹": "Support ₹"
+    "Support ₹": "Support ₹",
+    "Download Statement PDF": "Download Statement PDF",
+    "Move Customer to Recycle Bin": "Move Customer to Recycle Bin",
+    "Move customer to Recycle Bin?": "Move this customer to Recycle Bin?",
+    "Restore Customer": "Restore Customer",
+    "Customer": "Customer"
   },
   "ur": {
     "Apna hisaab, aasaan.": "اپنا حساب، آسان۔",
@@ -427,7 +432,7 @@
     "Photo compress nahi hui.": "تصویر کمپریس نہیں ہو سکی۔",
     "Backup restore confirmation": "بیک اپ میں",
     "customers. Current customer data will be replaced. Continue?": "گاہک ہیں۔ موجودہ گاہکوں کا ڈیٹا تبدیل ہوگا۔ جاری رکھیں؟",
-    "No phone": "فون نہیں",
+    "No phone": "فون نمبر نہیں",
     "Due": "بقایا",
     "No note": "کوئی نوٹ نہیں",
     "Never": "کبھی نہیں",
@@ -441,6 +446,11 @@
     "Cash Out": "نقد خرچ",
     "Local invite count: ": "مقامی دعوتوں کی تعداد: ",
     "This leaderboard is only on this device; it is not a global ranking.": "یہ درجہ بندی صرف اسی ڈیوائس پر ہے، عالمی نہیں۔",
-    "Support ₹": "مدد کریں ₹"
+    "Support ₹": "مدد کریں ₹",
+    "Download Statement PDF": "اسٹیٹمنٹ پی ڈی ایف ڈاؤن لوڈ کریں",
+    "Move Customer to Recycle Bin": "گاہک کو ری سائیکل بن میں منتقل کریں",
+    "Move customer to Recycle Bin?": "کیا اس گاہک کو ری سائیکل بن میں منتقل کرنا ہے؟",
+    "Restore Customer": "گاہک بحال کریں",
+    "Customer": "گاہک"
   }
 }
