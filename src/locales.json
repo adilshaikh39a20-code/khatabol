@@ -280,7 +280,12 @@
     "Aapke support ke liye shukriya!": "Thank you for your support!",
     "Incorrect PIN. Try again.": "Incorrect PIN. Try again.",
     "Recovery code is incorrect.": "Recovery code is incorrect.",
-    "Photo 500KB se chhoti nahi ho saki. Doosri photo try karein.": "Could not reduce the photo below 500 KB. Try another photo."
+    "Photo 500KB se chhoti nahi ho saki. Doosri photo try karein.": "Could not reduce the photo below 500 KB. Try another photo.",
+    "Optional support information ka preview.": "Preview of optional support information.",
+    "Support KhataPro · Thank you!": "Support KhataPro · Thank you!",
+    "Ek baar ka voluntary contribution flow.": "One-time voluntary contribution flow.",
+    "One-time support · Optional · Preview only": "One-time support · Optional · Preview only",
+    "Support ke baad thank-you message ka preview.": "Preview of the thank-you message after support."
   },
   "ur": {
     "0": "0",
@@ -563,6 +568,11 @@
     "Aapke support ke liye shukriya!": "آپ کے تعاون کا شکریہ!",
     "Incorrect PIN. Try again.": "غلط PIN۔ دوبارہ کوشش کریں۔",
     "Recovery code is incorrect.": "ریکوری کوڈ غلط ہے۔",
-    "Photo 500KB se chhoti nahi ho saki. Doosri photo try karein.": "تصویر 500KB سے کم نہیں ہو سکی۔ دوسری تصویر آزمائیں۔"
+    "Photo 500KB se chhoti nahi ho saki. Doosri photo try karein.": "تصویر 500KB سے کم نہیں ہو سکی۔ دوسری تصویر آزمائیں۔",
+    "Optional support information ka preview.": "اختیاری تعاون کی معلومات کا پیش نظارہ۔",
+    "Support KhataPro · Thank you!": "KhataPro کی مدد کریں · شکریہ!",
+    "Ek baar ka voluntary contribution flow.": "ایک بار رضاکارانہ تعاون کا طریقہ۔",
+    "One-time support · Optional · Preview only": "ایک بار تعاون · اختیاری · صرف پیش نظارہ",
+    "Support ke baad thank-you message ka preview.": "تعاون کے بعد شکریہ کے پیغام کا پیش نظارہ۔"
   }
 }
