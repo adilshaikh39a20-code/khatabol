@@ -72,6 +72,27 @@ jobs:
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon
 
+      - name: Launch APK in Android emulator and check startup
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_6
+          script: |
+            adb logcat -c
+            adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+            adb shell monkey -p com.salikworks.khatabol 1
+            sleep 25
+            adb logcat -d > /tmp/khatapro-logcat.txt
+            if grep -F "Cannot access 'ms' before initialization" /tmp/khatapro-logcat.txt; then
+              echo "KhataPro startup TDZ error detected"
+              exit 1
+            fi
+            if grep -E "FATAL EXCEPTION|Process: com\\.salikworks\\.khatabol" /tmp/khatapro-logcat.txt; then
+              echo "KhataPro process crashed during startup"
+              exit 1
+            fi
+
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
