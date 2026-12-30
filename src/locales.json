@@ -537,7 +537,9 @@
     "Delete this self-accounting entry?": "Delete this self-accounting entry?",
     "Valid amount, date and category required.": "Enter a valid amount, date and category.",
     "Today income": "Today income",
-    "Today expense": "Today expense"
+    "Today expense": "Today expense",
+    "Cash vs Online": "Cash vs Online",
+    "Delete this expense?": "Delete this expense?"
   },
   "ur": {
     "0": "0",
@@ -1126,7 +1128,9 @@
     "Delete this self-accounting entry?": "یہ ذاتی اندراج حذف کریں؟",
     "Valid amount, date and category required.": "درست رقم، تاریخ اور زمرہ درج کریں۔",
     "Today income": "آج کی آمدنی",
-    "Today expense": "آج کا خرچ"
+    "Today expense": "آج کا خرچ",
+    "Cash vs Online": "نقد بمقابلہ آن لائن",
+    "Delete this expense?": "یہ خرچ حذف کریں؟"
   },
   "hi": {
     "0": "०",
@@ -1720,6 +1724,8 @@
     "Delete this self-accounting entry?": "यह निजी हिसाब एंट्री हटाएं?",
     "Valid amount, date and category required.": "सही रकम, तारीख और कैटेगरी डालें।",
     "Today income": "आज की कमाई",
-    "Today expense": "आज का खर्च"
+    "Today expense": "आज का खर्च",
+    "Cash vs Online": "नकद बनाम ऑनलाइन",
+    "Delete this expense?": "यह खर्च हटाएं?"
   }
 }
