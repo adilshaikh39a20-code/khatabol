@@ -405,3 +405,4 @@
 .report-receipt-actions button{min-height:42px;padding:9px;font-size:11px}
 [dir="rtl"] .report-share-head{flex-direction:row-reverse}
 @media(max-width:390px){.report-share-modal{padding:12px}.report-share-checks{grid-template-columns:1fr 1fr;gap:0 5px}.report-share-checks label{font-size:11px}.report-receipt-actions{grid-template-columns:1fr 1fr}}
+.report-receipt-logo{display:block;width:54px;height:54px;object-fit:contain;margin-bottom:5px}
