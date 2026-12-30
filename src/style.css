@@ -994,3 +994,51 @@ body>.new-entry-overlay>.new-entry-screen>.entry-modal-head{
  }
  .selected-customer-strip{min-height:44px;gap:7px;padding:4px 7px}
 }
+
+
+/* v43: readable category chips and opening-cash setting */
+.expense-category-chips .category-chip,
+.quick-entry-dialog .expense-category-chips .category-chip,
+.new-entry-screen .entry-reason-chips .category-chip,
+.new-entry-screen .amount-chips .category-chip,
+.new-entry-screen .date-shortcuts .category-chip {
+  font-size: 12px !important;
+  line-height: 1.25;
+  min-height: 34px;
+  padding: 7px 10px;
+}
+.opening-cash-setting {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(96px,132px);
+  align-items: center;
+  gap: 5px 10px;
+}
+.opening-cash-setting label { font-weight: 700; }
+.opening-cash-setting input {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  border: 1px solid #dce5dc;
+  border-radius: 9px;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 14px;
+  background: #fff;
+  color: #20251f;
+}
+.opening-cash-setting small {
+  grid-column: 1 / -1;
+  color: #687665;
+  font-size: 11px;
+}
+@media(max-width:380px) {
+  .expense-category-chips .category-chip,
+  .quick-entry-dialog .expense-category-chips .category-chip,
+  .new-entry-screen .entry-reason-chips .category-chip,
+  .new-entry-screen .amount-chips .category-chip,
+  .new-entry-screen .date-shortcuts .category-chip {
+    font-size: 12px !important;
+    min-height: 34px;
+    padding: 7px 9px;
+  }
+}
