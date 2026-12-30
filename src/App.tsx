@@ -60,8 +60,8 @@ export default function App(){
  const chartMax=Math.max(reportIn,reportOut,1);
  const saveCash=(v:{opening:number;transactions:CashTxn[]})=>{localStorage.setItem('khatapro-cash-ledger',JSON.stringify(v));setCash(v)};
  const saveExpenses=(v:Expense[])=>{localStorage.setItem('khatapro-expenses',JSON.stringify(v));setExpenses(v)};
- const addCashTxn=()=>{const n=Number(cashAmount);if(n<=0)return;saveCash({...cash,transactions:[...cash.transactions,{id:crypto.randomUUID(),kind:cashKind,amount:n,date:cashDate,note:cashNote.trim()}]});setCashAmount('');setCashNote('');setCashDate(today())};
- const addExpense=()=>{const n=Number(expenseAmount);if(n<=0)return;saveExpenses([...expenses,{id:crypto.randomUUID(),amount:n,date:expenseDate,category:expenseCategory,note:expenseNote.trim()}]);setExpenseAmount('');setExpenseNote('')};
+ const addCashTxn=()=>{if(submitGuard.current)return;submitGuard.current=true;window.setTimeout(()=>{submitGuard.current=false},900);const n=Number(cashAmount);if(n<=0)return;saveCash({...cash,transactions:[...cash.transactions,{id:crypto.randomUUID(),kind:cashKind,amount:n,date:cashDate,note:cashNote.trim()}]});setCashAmount('');setCashNote('');setCashDate(today())};
+ const addExpense=()=>{if(submitGuard.current)return;submitGuard.current=true;window.setTimeout(()=>{submitGuard.current=false},900);const n=Number(expenseAmount);if(n<=0)return;saveExpenses([...expenses,{id:crypto.randomUUID(),amount:n,date:expenseDate,category:expenseCategory,note:expenseNote.trim()}]);setExpenseAmount('');setExpenseNote('')};
  const addCategory=()=>{const v=customCategory.trim();if(!v||categories.some(c=>c.toLowerCase()===v.toLowerCase()))return;const next=[...categories,v];setCategories(next);localStorage.setItem('khatapro-expense-categories',JSON.stringify(next));setExpenseCategory(v);setCustomCategory('')};
  const active=people.find(p=>p.id===person&&!p.deletedAt),bal=(p:Person)=>p.entries.filter(e=>!e.deletedAt).reduce((s,e)=>s+(e.kind==='given'?e.amount:-e.amount),0);
  const resetForm=()=>{setName('');setPhone('');setAddress('');setNotes('');setPhoto('');setPhotoError('');setEditing(null)};
