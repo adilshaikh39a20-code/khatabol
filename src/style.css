@@ -291,3 +291,6 @@
 .app button,.app a{touch-action:manipulation}
 .overlay,.reminder-overlay{overscroll-behavior:contain}
 @media(prefers-reduced-motion:reduce){.app main{animation:none}}
+
+/* Backup UX: optional weekly soft reminder and WhatsApp file sharing */
+.backup-reminder-card{margin:12px 0;padding:12px;border:1px solid #e8d9a8;border-radius:12px;background:#fbf8eb;display:grid;gap:10px}.backup-reminder-card>b{font-size:12px;color:#67531d;line-height:1.45}.backup-reminder-card>div{display:flex;gap:8px}.backup-reminder-card button{min-height:40px;flex:1}.backup-safety-note{margin:12px 0;padding:10px 11px;border-radius:9px;background:#f4f7f1;color:#5f6d5c;font-size:11px;line-height:1.5}
