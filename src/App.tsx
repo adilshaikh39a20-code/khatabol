@@ -28,7 +28,7 @@ export default function App(){
  const cameraRef=useRef<HTMLInputElement>(null),galleryRef=useRef<HTMLInputElement>(null),entryPhotoRef=useRef<HTMLInputElement>(null);
  const [appLockEnabled,setAppLockEnabled]=useState(()=>localStorage.getItem('khatapro-phone-lock')==='true'),[appLocked,setAppLocked]=useState(()=>localStorage.getItem('khatapro-phone-lock')==='true'),[appLockSupported,setAppLockSupported]=useState(false),[appLockBusy,setAppLockBusy]=useState(false),[appLockMessage,setAppLockMessage]=useState('');
  const appShareUrl='https://khatabol-zfvx.onrender.com';
- const appShareMessage='KhataPro — Simple Hisaab, Har Roz\\n100% Offline · Free · Bina Login\\n'+appShareUrl;
+ const appShareMessage='KhataPro — Simple Hisaab, Har Roz\n100% Offline · Free · Bina Login\n'+appShareUrl;
 
 
  const phoneLockSupported=()=>window.isSecureContext&&!!window.PublicKeyCredential&&!!navigator.credentials?.create&&!!navigator.credentials?.get;
