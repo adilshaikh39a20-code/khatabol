@@ -2,18 +2,6 @@ name: Build KhataPro Android APK
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'src/**'
-      - 'src/locales.json'
-      - 'public/**'
-      - 'assets/**'
-      - 'package.json'
-      - 'capacitor.config.ts'
-      - 'vite.config.ts'
-      - 'scripts/**'
-      - '.github/workflows/android-apk.yml'
 
 permissions:
   contents: read
