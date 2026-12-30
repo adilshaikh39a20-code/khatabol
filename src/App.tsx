@@ -124,7 +124,7 @@ export default function App(){
   <div>✍️ <span><b>{tr("Voice-free, simple entry","Simple text entry","آسان تحریری اندراج")}</b><small>{tr("Seedha likhkar hisaab rakhein","Record accounts by typing","لکھ کر حساب رکھیں")}</small></span></div>
   <div>💬 <span><b>{tr("WhatsApp Reminder","WhatsApp reminders","واٹس ایپ یاد دہانی")}</b><small>{tr("1-tap reminder bhejein","Send a reminder in one tap","ایک ٹیپ میں یاد دہانی بھیجیں")}</small></span></div>
   <div>📷 <span><b>{tr("Photo Slip Attach","Attach photo slips","تصویر والی رسید لگائیں")}</b><small>{tr("Entry ke saath photo rakhein","Keep a photo with an entry","اندراج کے ساتھ تصویر رکھیں")}</small></span></div>
-  <div>🗂️ <span><b>{tr("Backup + Recycle Bin","Backup + Recycle Bin","بیک اپ + ری سائیکل بن")}</b><small>{tr("Recycle Bin se 7 din tak restore","Restore from Recycle Bin for 7 days","ری سائیکل بن سے 7 دن تک بحال کریں")}</small></span></div>
+  <div>🗂️ <span><b>{tr("Backup + Recycle Bin","Backup + Recycle Bin","بیک اپ + ری سائیکل بن")}</b><small>{tr("Recycle Bin se deleted items restore karein","Restore deleted items from Recycle Bin","ری سائیکل بن سے حذف شدہ چیزیں بحال کریں")}</small></span></div>
   <div>📊 <span><b>{tr("Cash + Kharcha + Reports","Cash + Expenses + Reports","کیش + خرچ + رپورٹس")}</b><small>{tr("Alag-alag hisaab aur reports","Separate ledgers and reports","الگ حساب اور رپورٹس")}</small></span></div>
  </div>
  <h3>{tr("Kaise Use Karein","How to Use","استعمال کیسے کریں")}</h3><ol className="howto-list">
