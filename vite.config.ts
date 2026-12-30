@@ -5,7 +5,14 @@ import {VitePWA} from 'vite-plugin-pwa';
 export default defineConfig({
   plugins: [react(), VitePWA({
     registerType: 'autoUpdate',
-    includeAssets: ['icon.svg', 'icon-maskable.svg'],
+    includeAssets: [
+      'icon-192x192.png',
+      'icon-512x512.png',
+      'icon-512x512-maskable.png',
+      'apple-touch-icon.png',
+      'favicon.png',
+      'favicon.ico'
+    ],
     manifest: {
       name: 'KhataPro',
       short_name: 'KhataPro',
@@ -17,12 +24,13 @@ export default defineConfig({
       theme_color: '#1B5E20',
       orientation: 'portrait',
       icons: [
-        { src: '/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
-        { src: '/icon-maskable.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'maskable' }
+        { src: '/icon-192x192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+        { src: '/icon-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+        { src: '/icon-512x512-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
       ]
     },
     workbox: {
-      cacheId: 'khatapro-v2',
+      cacheId: 'khatapro-v3',
       navigateFallback: '/index.html',
       cleanupOutdatedCaches: true
     }
