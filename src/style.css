@@ -283,3 +283,13 @@
 .add-core-grid{margin:12px 0 22px}
 .add-core-grid .add-action-preview{min-height:244px}
 @media(max-width:380px){.add-priority-grid{gap:8px}.add-priority-grid .add-action-preview{height:178px;min-height:178px;padding:8px}.add-priority-grid .add-action-preview>.mini-preview{height:94px;min-height:94px;flex-basis:94px;padding:7px}.add-priority-grid .wa-preview-head img{width:30px;height:30px;flex-basis:30px}.add-priority-grid .wa-preview-head b{font-size:11px}.add-priority-grid .wa-preview-head small{font-size:8px}.add-priority-grid .wa-link-preview{padding:5px}.add-priority-grid .wa-link-preview b{font-size:8px}.add-priority-grid .wa-link-preview small{font-size:7px}}
+
+/* Navigation polish: stable screen transitions and accessible back control */
+.app main{animation:khata-screen-in .16s ease-out both;min-height:calc(100vh - 150px)}
+@keyframes khata-screen-in{from{opacity:.94;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+.global-back{position:fixed;z-index:1200;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;min-height:44px;min-width:76px;padding:0 13px;border:1px solid #dce7da;border-radius:12px;background:#fff;color:#1b5e20;font:600 13px Poppins,sans-serif;box-shadow:0 3px 12px rgba(27,94,32,.12);cursor:pointer}
+[dir="rtl"] .global-back{left:auto;right:12px}
+.app nav button{min-height:52px;min-width:44px;touch-action:manipulation}
+.app button,.app a{touch-action:manipulation}
+.overlay,.reminder-overlay{overscroll-behavior:contain}
+@media(prefers-reduced-motion:reduce){.app main{animation:none}}
