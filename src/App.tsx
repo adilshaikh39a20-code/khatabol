@@ -58,7 +58,7 @@ export default function App(){
  const reportOut=reportEntries.filter(e=>e.kind==='given').reduce((n,e)=>n+e.amount,0)+reportManualCashTxns.filter(t=>t.kind==='out').reduce((n,t)=>n+t.amount,0)+reportExpenses.reduce((n,e)=>n+e.amount,0);
  const reportNet=reportIn-reportOut;
  const categoryTotals=categories.map(category=>({category,total:reportExpenses.filter(e=>e.category===category).reduce((n,e)=>n+e.amount,0)})).filter(x=>x.total>0).sort((a,b)=>b.total-a.total);
- const topCustomers=people.filter(p=>!p.deletedAt).map(p=>({p,b:bal(p)})).filter(x=>x.b>0).sort((a,b)=>b.b-a.b).slice(0,5);
+ const topCustomers=people.filter(p=>!p.deletedAt).map(p=>({p,b:p.entries.filter(e=>!e.deletedAt).reduce((s,e)=>s+(e.kind==='given'?e.amount:-e.amount),0)})).filter(x=>x.b>0).sort((a,b)=>b.b-a.b).slice(0,5);
  const chartMax=Math.max(reportIn,reportOut,1);
  const saveCash=(v:{opening:number;transactions:CashTxn[]})=>{localStorage.setItem('khatapro-cash-ledger',JSON.stringify(v));setCash(v)};
  const saveExpenses=(v:Expense[])=>{localStorage.setItem('khatapro-expenses',JSON.stringify(v));setExpenses(v)};
