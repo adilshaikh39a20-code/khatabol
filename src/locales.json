@@ -332,7 +332,8 @@
     "Unlock with your phone fingerprint, face or screen lock.": "Unlock with your phone fingerprint, face or screen lock.",
     "Unlock with Phone": "Unlock with Phone",
     "Verifying...": "Verifying...",
-    "100% Offline · Free · Bina Login": "100% Offline · Free · No Login"
+    "100% Offline · Free · Bina Login": "100% Offline · Free · No Login",
+    "Reminder 7 din baad automatically due hota hai.": "Reminder automatically becomes due after 7 days."
   },
   "ur": {
     "0": "0",
@@ -764,7 +765,8 @@
     "Unlock with your phone fingerprint, face or screen lock.": "فون کے فنگر پرنٹ، چہرے یا اسکرین لاک سے کھولیں۔",
     "Unlock with Phone": "فون سے ان لاک کریں",
     "Verifying...": "تصدیق ہو رہی ہے...",
-    "100% Offline · Free · Bina Login": "100% آف لائن · مفت · بغیر لاگ اِن"
+    "100% Offline · Free · Bina Login": "100% آف لائن · مفت · بغیر لاگ اِن",
+    "Reminder 7 din baad automatically due hota hai.": "یاد دہانی 7 دن بعد خود بخود واجب ہو جاتی ہے۔"
   },
   "hi": {
     "0": "०",
@@ -1203,6 +1205,7 @@
     "Unlock with your phone fingerprint, face or screen lock.": "फ़ोन के फ़िंगरप्रिंट, चेहरे या स्क्रीन लॉक से खोलें।",
     "Unlock with Phone": "फ़ोन से अनलॉक करें",
     "Verifying...": "जाँच हो रही है...",
-    "100% Offline · Free · Bina Login": "100% Offline · Free · Bina Login"
+    "100% Offline · Free · Bina Login": "100% Offline · Free · Bina Login",
+    "Reminder 7 din baad automatically due hota hai.": "रिमाइंडर 7 दिन बाद अपने आप देय हो जाता है।"
   }
 }
