@@ -20,7 +20,7 @@ permissions:
 
 concurrency:
   group: khatapro-android-apk
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build-debug-apk:
