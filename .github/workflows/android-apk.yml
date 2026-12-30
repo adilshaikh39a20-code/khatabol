@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - 'src/**'
+      - 'src/locales.json'
       - 'public/**'
       - 'assets/**'
       - 'package.json'
