@@ -504,3 +504,22 @@
  .add-core-grid .add-action-preview>.mini-preview{height:74px;min-height:74px;flex-basis:74px}
  .contact-actions a{font-size:11px}
 }
+
+
+/* ADD tab and quick-entry upgrade */
+.quick-entry-dialog{gap:8px;padding:14px;max-height:88dvh;overflow-y:auto}
+.quick-entry-dialog>label{margin:3px 0 0;font-size:12px;font-weight:650}
+.quick-entry-dialog>input,.quick-entry-dialog>select{min-height:42px;margin:0}
+.quick-entry-dialog .seg{gap:6px;margin:3px 0 6px}
+.quick-entry-dialog .seg button{min-height:42px;padding:8px 10px}
+.amount-chips,.date-shortcuts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:1px 0 5px}
+.amount-chips .category-chip,.date-shortcuts .category-chip{min-height:36px;padding:7px 11px;border-radius:9px}
+.date-shortcuts input[type=date]{flex:1 1 145px;min-width:125px;min-height:40px}
+.quick-entry-dialog .expense-category-chips{gap:6px;margin:2px 0 5px}
+.quick-entry-dialog .expense-category-chips .category-chip{min-height:36px;padding:7px 9px}
+.quick-entry-dialog .inline-check{display:flex;align-items:center;gap:9px;min-height:42px;padding:7px 9px;border:1px solid var(--line,#dce5dc);border-radius:9px}
+.quick-entry-dialog .inline-check input{width:19px;height:19px;accent-color:#1b5e20}
+.quick-entry-dialog .primary.full,.quick-entry-dialog .secondary.full{min-height:44px;margin-top:4px}
+.quick-entry-dialog .person{min-height:54px;padding:7px 2px}
+.quick-entry-dialog .search{min-height:42px;margin:3px 0}
+@media(max-width:380px){.quick-entry-dialog{padding:11px;gap:7px}.amount-chips,.date-shortcuts{gap:5px}.amount-chips .category-chip,.date-shortcuts .category-chip{padding:6px 9px}.quick-entry-dialog .expense-category-chips .category-chip{font-size:11px;padding:6px 7px}}
