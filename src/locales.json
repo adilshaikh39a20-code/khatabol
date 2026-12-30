@@ -285,7 +285,9 @@
     "Support KhataPro · Thank you!": "Support KhataPro · Thank you!",
     "Ek baar ka voluntary contribution flow.": "One-time voluntary contribution flow.",
     "One-time support · Optional · Preview only": "One-time support · Optional · Preview only",
-    "Support ke baad thank-you message ka preview.": "Preview of the thank-you message after support."
+    "Support ke baad thank-you message ka preview.": "Preview of the thank-you message after support.",
+    "customers. Imported records will be merged without deleting current data. Continue?": "customers. Imported records will be merged without deleting current data. Continue?",
+    "Backup merged without deleting current data.": "Backup merged without deleting current data."
   },
   "ur": {
     "0": "0",
@@ -573,6 +575,8 @@
     "Support KhataPro · Thank you!": "KhataPro کی مدد کریں · شکریہ!",
     "Ek baar ka voluntary contribution flow.": "ایک بار رضاکارانہ تعاون کا طریقہ۔",
     "One-time support · Optional · Preview only": "ایک بار تعاون · اختیاری · صرف پیش نظارہ",
-    "Support ke baad thank-you message ka preview.": "تعاون کے بعد شکریہ کے پیغام کا پیش نظارہ۔"
+    "Support ke baad thank-you message ka preview.": "تعاون کے بعد شکریہ کے پیغام کا پیش نظارہ۔",
+    "customers. Imported records will be merged without deleting current data. Continue?": "گاہک ہیں۔ درآمد شدہ ریکارڈ موجودہ ڈیٹا حذف کیے بغیر شامل ہوں گے۔ جاری رکھیں؟",
+    "Backup merged without deleting current data.": "بیک اپ موجودہ ڈیٹا حذف کیے بغیر شامل ہوگیا۔"
   }
 }
