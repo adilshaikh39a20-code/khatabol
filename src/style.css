@@ -294,3 +294,35 @@
 
 /* Backup UX: optional weekly soft reminder and WhatsApp file sharing */
 .backup-reminder-card{margin:12px 0;padding:12px;border:1px solid #e8d9a8;border-radius:12px;background:#fbf8eb;display:grid;gap:10px}.backup-reminder-card>b{font-size:12px;color:#67531d;line-height:1.45}.backup-reminder-card>div{display:flex;gap:8px}.backup-reminder-card button{min-height:40px;flex:1}.backup-safety-note{margin:12px 0;padding:10px 11px;border-radius:9px;background:#f4f7f1;color:#5f6d5c;font-size:11px;line-height:1.5}
+
+/* Compact Settings layout — spacing only; preserve approved palette */
+.settings-page{padding:10px 12px 12px;gap:0}
+.settings-page>.eyebrow{margin:0 0 2px;font-size:9px;line-height:1.2}
+.settings-page>h1{font-size:clamp(21px,5vw,25px);line-height:1.2;margin:0 0 6px}
+.settings-page .settings-group{padding:10px 12px;margin:6px 0;border-radius:12px}
+.settings-page .settings-group>h2{font-size:14px;line-height:1.25;margin:0 0 6px;padding:0 0 5px}
+.settings-page .setting-row{min-height:48px;padding:7px 10px;gap:8px;margin-top:5px;flex-wrap:nowrap}
+.settings-page .setting-row label{font-size:14px;line-height:1.25;font-weight:600}
+.settings-page .setting-row small{width:auto;font-size:10px;white-space:nowrap}
+.settings-page .setting-row input[type=checkbox]{width:20px;height:20px;flex:0 0 20px}
+.settings-page .setting-row select{font-size:12px;padding:5px 7px;max-width:125px}
+.settings-page .setting{min-height:48px;padding:8px 10px;margin-top:6px;border-radius:10px;gap:8px}
+.settings-page .setting b{font-size:13px;line-height:1.25}
+.settings-page .setting small{font-size:10px;line-height:1.3;margin-top:2px}
+.settings-page .setting svg,.settings-page .setting-row svg{width:20px;height:20px;flex:0 0 20px}
+.settings-page .setting-note{padding:5px 0;margin:0}
+.settings-page .setting-note b{font-size:12px}
+.settings-page .setting-note small{font-size:10px;line-height:1.35;margin-top:2px}
+.settings-page .backup-reminder-card{margin:6px 0;padding:8px 10px;gap:6px}
+.settings-page .backup-reminder-card button{min-height:36px}
+.settings-page .backup-safety-note{margin:6px 0;padding:7px 8px;font-size:10px;line-height:1.35}
+.settings-page .recycle-settings{margin-top:8px}
+.settings-page .recycle-settings .section h2{font-size:13px}
+.settings-page .recycle-settings .expense-list{padding:6px 0;gap:6px}
+.settings-page .recycle-settings .expense-list button{padding:6px 8px;font-size:11px}
+.settings-page .about{padding:8px 4px 2px}
+.settings-page .about .logo.big{width:34px;height:34px;margin:0 auto 4px}
+.settings-page .about h2{font-size:15px;margin:0}
+.settings-page .about p{font-size:10px;margin:3px 0}
+.settings-page .about .muted{font-size:9px}
+@media(max-width:380px){.settings-page{padding:8px 9px 10px}.settings-page .settings-group{padding:8px 10px;margin:5px 0}.settings-page .settings-group>h2{font-size:13px;margin-bottom:5px}.settings-page .setting-row{min-height:46px;padding:6px 8px}.settings-page .setting-row label{font-size:13px}.settings-page .setting{min-height:46px;padding:7px 8px}.settings-page .setting b{font-size:12px}.settings-page .setting small{font-size:9px}}
