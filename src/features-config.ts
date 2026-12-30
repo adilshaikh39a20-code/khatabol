@@ -1,15 +1,64 @@
-export type FeatureConfig = { implemented: boolean; title: string; description: string; preview: string; action: string };
+export type FeaturePreview = { title: string; description: string; preview: string };
+export type FeatureConfig = { implemented: boolean; title: string; previews: [FeaturePreview, FeaturePreview, FeaturePreview] };
 export const featureRegistry: Record<string, FeatureConfig> = {
-  "whatsapp-reminder": { implemented: false, title: "WhatsApp Reminder", description: "Person ko WhatsApp par reminder bhejein — 1 tap mein.", preview: "Reminder preview · Rahim bhai · ₹1,500 baaki", action: "Reminder bhejo" },
-  "pin-lock": { implemented: false, title: "PIN Lock + Recovery", description: "App ko 4-digit PIN aur recovery option se secure karein.", preview: "••••  ·  Forgot PIN? · Recovery", action: "PIN set karein" },
-  "backup-restore": { implemented: false, title: "Backup Restore", description: "Pehle banaya hua JSON backup wapas import karein.", preview: "khatapro-backup.json · Ready to restore", action: "Backup restore karein" },
-  "photo-slip": { implemented: false, title: "Photo Slip", description: "Len-den ki photo ya receipt ko entry ke saath rakhein.", preview: "📷  Receipt photo · ₹850 · Aaj", action: "Photo jodein" },
-  "recycle-bin": { implemented: false, title: "Recycle Bin", description: "Delete ki hui entries ko dekh kar restore karein.", preview: "Deleted entry · ₹500 · Restore", action: "Recycle Bin kholein" },
-  "person-statement": { implemented: false, title: "Person Statement", description: "Har person ka poora hisaab ek statement mein dekhein.", preview: "Rahim · Diya ₹2,000 · Liya ₹500 · Baaki ₹1,500", action: "Statement dekhein" },
-  "daily-summary": { implemented: false, title: "Daily Summary", description: "Roz ke len-den ka saaf summary report paayein.", preview: "Aaj aaya ₹2,500 · Gaya ₹1,200 · Net ₹1,300", action: "Summary dekhein" },
-  "auto-reminder": { implemented: false, title: "Auto Reminder", description: "Due date par automatic reminder schedule karein.", preview: "Reminder schedule · Har mahine ki 5 tareekh", action: "Schedule karein" },
-  "tip-jar": { implemented: false, title: "Tip Jar", description: "KhataPro ko support karne ka optional tareeqa.", preview: "Support KhataPro · Thank you!", action: "Support karein" },
-  "referral": { implemented: false, title: "Referral", description: "Doston ko invite karein aur referral status dekhein.", preview: "Your invite link · 0 friends joined", action: "Invite karein" },
-  "hidden-promotion": { implemented: false, title: "Special Offers", description: "Useful offers aur announcements yahan dekhein.", preview: "Aapke liye ek special update aa raha hai", action: "Offers dekhein" },
-  "admob": { implemented: false, title: "AdMob", description: "Ads integration abhi available nahi hai.", preview: "Ad placement preview · Not active", action: "Preview dekhein" }
+  "whatsapp-reminder": { implemented: false, title: "WhatsApp Reminder", previews: [
+    { title: "Person reminder", description: "Ek person ko uske pending balance ka polite reminder.", preview: "Rahim bhai · ₹1,500 baaki · WhatsApp message preview" },
+    { title: "Daily summary reminder", description: "Roz ka aaya, gaya aur baaki ka summary message.", preview: "Aaj aaya ₹2,500 · Gaya ₹1,200 · Total baaki ₹1,300" },
+    { title: "Bulk reminder", description: "Kai logon ke pending balance ke reminders ek jagah review karein.", preview: "3 people selected · 3 message previews · Send later" }
+  ]},
+  "pin-lock": { implemented: false, title: "PIN Lock + Recovery", previews: [
+    { title: "Set 4-digit PIN", description: "App kholne ke liye apna private PIN set karein.", preview: "Enter new PIN · • • • • · Confirm PIN" },
+    { title: "Biometric lock", description: "Supported phones par fingerprint ya face unlock ka preview.", preview: "Fingerprint unlock · Device support check · Locked" },
+    { title: "Recovery code", description: "PIN bhoolne par recovery code se access wapas paane ka flow.", preview: "Recovery code · XXXX-XXXX · Keep it private" }
+  ]},
+  "backup-restore": { implemented: false, title: "Backup Restore", previews: [
+    { title: "Export JSON", description: "Current khata ka JSON backup banane ka preview; working export Settings mein available hai.", preview: "khatapro-backup.json · Export preview" },
+    { title: "Import / Restore", description: "Existing JSON backup ko verify karke restore karne ka flow.", preview: "Choose backup file · Check data · Restore preview" },
+    { title: "WhatsApp self-share", description: "Backup file ko apne WhatsApp chat mein share karne ka preview.", preview: "Backup file · Share with yourself · Ready" }
+  ]},
+  "photo-slip": { implemented: false, title: "Photo Slip", previews: [
+    { title: "Receipt photo", description: "Entry ke saath bill ya receipt ki photo attach karein.", preview: "Receipt photo · ₹850 · Today" },
+    { title: "Camera capture", description: "Phone camera se nayi slip capture karne ka flow.", preview: "Open camera · Capture slip · Attach to entry" },
+    { title: "Photo gallery", description: "Purani slip ko gallery se choose karke entry se jodein.", preview: "Choose from gallery · 2 photos · Attach" }
+  ]},
+  "recycle-bin": { implemented: false, title: "Recycle Bin", previews: [
+    { title: "Deleted entries", description: "Recently removed entries ko alag list mein dekhein.", preview: "Entry · ₹500 · Removed recently" },
+    { title: "Restore entry", description: "Galti se delete hui entry ko wapas laane ka preview.", preview: "₹500 · Restore entry · No permanent delete" },
+    { title: "Review deleted items", description: "Restore se pehle deleted details aur date check karein.", preview: "Person · Amount · Date · Review" }
+  ]},
+  "person-statement": { implemented: false, title: "Person Statement", previews: [
+    { title: "Balance statement", description: "Person ka total diya, liya aur current balance.", preview: "Rahim · Diya ₹2,000 · Liya ₹500 · Baaki ₹1,500" },
+    { title: "Date-wise history", description: "Selected date range ki saari entries ek list mein.", preview: "01–30 Dec · 8 entries · Date-wise" },
+    { title: "Share statement", description: "Person ka readable hisaab statement share karne ka preview.", preview: "KhataPro statement · PDF / Share preview" }
+  ]},
+  "daily-summary": { implemented: false, title: "Daily Summary", previews: [
+    { title: "Today overview", description: "Aaj ke total incoming, outgoing aur balance.", preview: "Aaj aaya ₹2,500 · Gaya ₹1,200 · Net ₹1,300" },
+    { title: "Weekly snapshot", description: "Pichhle 7 din ka short hisaab summary.", preview: "7 days · 12 entries · Weekly trend" },
+    { title: "Monthly report", description: "Mahine ka total len-den aur pending balance.", preview: "December · Aaya · Gaya · Baaki" }
+  ]},
+  "auto-reminder": { implemented: false, title: "Auto Reminder", previews: [
+    { title: "Due-date schedule", description: "Due date par reminder ka schedule set karein.", preview: "Reminder date · 5th of every month" },
+    { title: "Repeat reminder", description: "Weekly ya monthly repeat reminder ka preview.", preview: "Repeat · Weekly / Monthly · Enabled preview" },
+    { title: "Reminder history", description: "Scheduled aur sent reminders ka record dekhein.", preview: "Upcoming · Sent · Reminder history" }
+  ]},
+  "tip-jar": { implemented: false, title: "Tip Jar", previews: [
+    { title: "Support KhataPro", description: "Optional support information ka preview.", preview: "Support KhataPro · Thank you!" },
+    { title: "One-time tip", description: "Ek baar ka voluntary contribution flow.", preview: "One-time support · Optional · Preview only" },
+    { title: "Thank-you note", description: "Support ke baad thank-you message ka preview.", preview: "Aapke support ke liye shukriya!" }
+  ]},
+  "referral": { implemented: false, title: "Referral", previews: [
+    { title: "Invite link", description: "Doston ke saath app invite link share karein.", preview: "Your invite link · Copy / Share" },
+    { title: "Referral status", description: "Invited friends aur joined status ka preview.", preview: "Invited 3 · Joined 1 · Pending 2" },
+    { title: "Invite message", description: "KhataPro ke liye ready-to-share invite message.", preview: "Simple hisaab ke liye KhataPro try karein." }
+  ]},
+  "hidden-promotion": { implemented: false, title: "Special Offers", previews: [
+    { title: "New feature update", description: "App ke useful feature updates ka preview.", preview: "New update · What’s new in KhataPro" },
+    { title: "Helpful tips", description: "Hisaab manage karne ke practical tips.", preview: "Daily tip · Keep your entries up to date" },
+    { title: "Optional offers", description: "Relevant optional offers ko clearly label karke dikhayein.", preview: "Special offer · Details · Dismiss" }
+  ]},
+  "admob": { implemented: false, title: "AdMob", previews: [
+    { title: "Banner placement", description: "App ke layout mein banner ad position ka mock.", preview: "Ad preview · Not active" },
+    { title: "Native ad card", description: "Content ke beech native ad ka sample layout.", preview: "Sponsored · Sample card · Not active" },
+    { title: "Ad-free layout", description: "Ads na hone par screen ka clean layout.", preview: "No ads · Clean KhataPro experience" }
+  ]}
 };
