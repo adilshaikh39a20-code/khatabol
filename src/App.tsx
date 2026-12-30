@@ -54,7 +54,7 @@ export default function App(){
  const startQuick=(k:'given'|'received')=>{setQuickKind(k);setKind(k);setQuickOpen(false);setAmount('');setNote('');setDate(today())};
  const lastEntry=(p:Person)=>[...p.entries.filter(e=>!e.deletedAt)].sort((a,b)=>b.date.localeCompare(a.date))[0];
  const lastUpdatedDays=(p:Person)=>{const e=lastEntry(p);if(!e)return 0;return Math.max(0,Math.floor((Date.now()-new Date(e.date+'T00:00:00').getTime())/86400000))};
- const reminderDue=(p:Person)=>bal(p)>0&&!p.reminder_paused&&(!p.snooze_until||new Date(p.snooze_until).getTime()<=Date.now())&&lastUpdatedDays(p)>=7;
+ const reminderDue=(p:Person)=>bal(p)>0&&!p.reminder_paused&&(!p.snooze_until||new Date(p.snooze_until).getTime()<=Date.now())&&(!p.last_reminder_at||Date.now()-new Date(p.last_reminder_at).getTime()>=7*86400000)&&lastUpdatedDays(p)>=7;
  const autoReminderShown=useRef(false);
  useEffect(()=>{if(!autoReminderEnabled||autoReminderShown.current)return;const duePerson=people.find(p=>!p.deletedAt&&reminderDue(p));if(duePerson){autoReminderShown.current=true;setPerson(duePerson.id);setReminderOpen(true)}},[people,autoReminderEnabled]);
  const moveEntryToBin=(entryId:string)=>{if(!active)return;save(people.map(p=>p.id===active.id?{...p,entries:p.entries.map(e=>e.id===entryId?{...e,deletedAt:new Date().toISOString()}:e)}:p))};
