@@ -1177,3 +1177,56 @@ body>.new-entry-overlay>.new-entry-screen>.entry-modal-head{
  .report-receipt-actions{gap:6px}
  .report-receipt-actions button{font-size:10px;padding:8px 5px}
 }
+
+
+/* v51 — edge-to-edge full-page forms and dialogs */
+.fullpage-modal-overlay,
+.overlay:has(.payment-qr-dialog),
+.overlay:has(.report-income-dialog),
+.overlay:has(.quick-entry-dialog):not(.quick-customer-overlay):not(.new-entry-overlay){
+ position:fixed!important;inset:0!important;z-index:1000!important;
+ display:flex!important;align-items:stretch!important;justify-content:stretch!important;
+ width:100vw!important;height:100vh!important;height:100dvh!important;max-height:100dvh!important;
+ margin:0!important;padding:0!important;overflow:hidden!important;
+ background:#fff!important;overscroll-behavior:contain;
+}
+.fullpage-modal-overlay>.dialog,
+.overlay:has(.payment-qr-dialog)>.dialog,
+.overlay:has(.report-income-dialog)>.dialog,
+.overlay:has(.quick-entry-dialog):not(.quick-customer-overlay):not(.new-entry-overlay)>.dialog{
+ display:flex!important;flex:1 1 auto!important;flex-direction:column!important;gap:10px!important;
+ width:100%!important;max-width:none!important;height:100vh!important;height:100dvh!important;
+ min-height:0!important;max-height:100dvh!important;margin:0!important;
+ padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))!important;
+ overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;
+ -webkit-overflow-scrolling:touch;border:0!important;border-radius:0!important;box-shadow:none!important;
+ background:#fff!important;box-sizing:border-box!important;
+}
+.fullpage-modal-overlay>.dialog>.section{position:sticky;top:0;z-index:2;background:#fff;padding:2px 0 8px}
+.install-help-backdrop{
+ align-items:stretch!important;justify-content:stretch!important;
+ width:100vw!important;height:100vh!important;height:100dvh!important;
+ padding:0!important;background:#fff!important;overflow:hidden!important;
+}
+.install-help-modal{
+ display:flex!important;flex-direction:column!important;gap:10px!important;
+ width:100%!important;max-width:none!important;height:100vh!important;height:100dvh!important;
+ min-height:0!important;max-height:100dvh!important;margin:0!important;
+ padding:calc(20px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom))!important;
+ overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+ border:0!important;border-radius:0!important;box-shadow:none!important;box-sizing:border-box!important;
+}
+.install-help-close{top:calc(10px + env(safe-area-inset-top))!important}
+.reminder-overlay:has(.reminder-head h2){
+ align-items:stretch!important;justify-content:stretch!important;
+ width:100vw!important;height:100vh!important;height:100dvh!important;
+ padding:0!important;overflow:hidden!important;background:#fff!important;
+}
+.reminder-overlay:has(.reminder-head h2)>.reminder-screen{
+ width:100%!important;max-width:none!important;height:100vh!important;height:100dvh!important;
+ min-height:0!important;max-height:100dvh!important;margin:0!important;
+ padding:calc(18px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom))!important;
+ overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+ border:0!important;border-radius:0!important;box-sizing:border-box!important;
+}
+.demo-dialog{align-self:stretch!important}
