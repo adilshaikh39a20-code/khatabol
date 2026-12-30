@@ -298,7 +298,16 @@
     "Mera Box · Aaj ka Hisaab": "My Box · Today's Summary",
     "KhataPro Person History": "KhataPro Person History",
     "KhataPro Status": "KhataPro Status",
-    "Enter matching 4-digit PINs.": "Enter matching 4-digit PINs."
+    "Enter matching 4-digit PINs.": "Enter matching 4-digit PINs.",
+    "Banner placement": "Banner placement",
+    "App ke layout mein banner ad position ka mock.": "Mock of a banner ad position in the app layout.",
+    "Ad preview · Not active": "Ad preview · Not active",
+    "Native ad card": "Native ad card",
+    "Content ke beech native ad ka sample layout.": "Sample native ad card between content.",
+    "Sponsored · Sample card · Not active": "Sponsored · Sample card · Not active",
+    "Ad-free layout": "Ad-free layout",
+    "Ads na hone par screen ka clean layout.": "Clean screen layout without ads.",
+    "No ads · Clean KhataPro experience": "No ads · Clean KhataPro experience"
   },
   "ur": {
     "0": "0",
@@ -599,6 +608,15 @@
     "Mera Box · Aaj ka Hisaab": "میرا باکس · آج کا حساب",
     "KhataPro Person History": "KhataPro گاہک کی تاریخ",
     "KhataPro Status": "KhataPro اسٹیٹس",
-    "Enter matching 4-digit PINs.": "ایک جیسے 4 ہندسوں کے PIN درج کریں۔"
+    "Enter matching 4-digit PINs.": "ایک جیسے 4 ہندسوں کے PIN درج کریں۔",
+    "Banner placement": "بینر اشتہار کی جگہ",
+    "App ke layout mein banner ad position ka mock.": "ایپ کے لے آؤٹ میں بینر اشتہار کی جگہ کا نمونہ۔",
+    "Ad preview · Not active": "اشتہار کا پیش نظارہ · فعال نہیں",
+    "Native ad card": "نیٹو اشتہار کارڈ",
+    "Content ke beech native ad ka sample layout.": "مواد کے درمیان نیٹو اشتہار کارڈ کا نمونہ۔",
+    "Sponsored · Sample card · Not active": "اسپانسر شدہ · نمونہ کارڈ · فعال نہیں",
+    "Ad-free layout": "اشتہارات کے بغیر لے آؤٹ",
+    "Ads na hone par screen ka clean layout.": "اشتہارات کے بغیر صاف اسکرین لے آؤٹ۔",
+    "No ads · Clean KhataPro experience": "کوئی اشتہار نہیں · صاف KhataPro تجربہ"
   }
 }
