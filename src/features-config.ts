@@ -1,6 +1,11 @@
 export type FeaturePreview = { title: string; description: string; preview: string };
 export type FeatureConfig = { implemented: boolean; title: string; previews: [FeaturePreview, FeaturePreview, FeaturePreview] };
 export const featureRegistry: Record<string, FeatureConfig> = {
+  "reports": { implemented: true, title: "Reports", previews: [
+    { title: "Period reports", description: "Aaj, hafte, mahine, saal, custom aur all-time report.", preview: "Aaj · Hafte · Mahine · Saal · Custom · All Time" },
+    { title: "Cash and expenses", description: "Cash in hand, cash entries aur category-wise kharcha.", preview: "Cash in Hand · Stock · Rent · Food · Transport" },
+    { title: "Aaya vs Gaya", description: "Selected period ke incoming aur outgoing totals.", preview: "Total Aaya · Total Gaya · Net · Top Customers" }
+  ]},
   "whatsapp-reminder": { implemented: true, title: "WhatsApp Reminder", previews: [
     { title: "Person reminder", description: "Ek person ko uske pending balance ka polite reminder.", preview: "Rahim bhai · ₹1,500 baaki · WhatsApp message preview" },
     { title: "Daily summary reminder", description: "Roz ka aaya, gaya aur baaki ka summary message.", preview: "Aaj aaya ₹2,500 · Gaya ₹1,200 · Total baaki ₹1,300" },
@@ -11,17 +16,17 @@ export const featureRegistry: Record<string, FeatureConfig> = {
     { title: "Biometric lock", description: "Supported phones par fingerprint ya face unlock ka preview.", preview: "Fingerprint unlock · Device support check · Locked" },
     { title: "Recovery code", description: "PIN bhoolne par recovery code se access wapas paane ka flow.", preview: "Recovery code · XXXX-XXXX · Keep it private" }
   ]},
-  "backup-restore": { implemented: false, title: "Backup Restore", previews: [
+  "backup-restore": { implemented: true, title: "Backup Restore", previews: [
     { title: "Export JSON", description: "Current khata ka JSON backup banane ka preview; working export Settings mein available hai.", preview: "khatapro-backup.json · Export preview" },
     { title: "Import / Restore", description: "Existing JSON backup ko verify karke restore karne ka flow.", preview: "Choose backup file · Check data · Restore preview" },
     { title: "WhatsApp self-share", description: "Backup file ko apne WhatsApp chat mein share karne ka preview.", preview: "Backup file · Share with yourself · Ready" }
   ]},
-  "photo-slip": { implemented: false, title: "Photo Slip", previews: [
+  "photo-slip": { implemented: true, title: "Photo Slip", previews: [
     { title: "Receipt photo", description: "Entry ke saath bill ya receipt ki photo attach karein.", preview: "Receipt photo · ₹850 · Today" },
     { title: "Camera capture", description: "Phone camera se nayi slip capture karne ka flow.", preview: "Open camera · Capture slip · Attach to entry" },
     { title: "Photo gallery", description: "Purani slip ko gallery se choose karke entry se jodein.", preview: "Choose from gallery · 2 photos · Attach" }
   ]},
-  "recycle-bin": { implemented: false, title: "Recycle Bin", previews: [
+  "recycle-bin": { implemented: true, title: "Recycle Bin", previews: [
     { title: "Deleted entries", description: "Recently removed entries ko alag list mein dekhein.", preview: "Entry · ₹500 · Removed recently" },
     { title: "Restore entry", description: "Galti se delete hui entry ko wapas laane ka preview.", preview: "₹500 · Restore entry · No permanent delete" },
     { title: "Review deleted items", description: "Restore se pehle deleted details aur date check karein.", preview: "Person · Amount · Date · Review" }
