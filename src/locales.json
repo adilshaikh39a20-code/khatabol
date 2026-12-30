@@ -2,11 +2,31 @@
   "en": {
     "Apna hisaab, aasaan.": "Your accounts, simplified.",
     "Aaj ka len-den ek jagah.": "All of today’s transactions in one place.",
-    "App Settings": "App Settings"
+    "App Settings": "App Settings",
+    "Aaj Aaya": "Received Today",
+    "Aaj Gaya": "Paid Today",
+    "Total Baaki": "Total Due",
+    "Customers": "Customers",
+    "Add Customer": "Add Customer",
+    "Name, phone, address, notes search": "Search name, phone, address or notes",
+    "WhatsApp footer": "WhatsApp footer",
+    "Language / زبان": "Language",
+    "Share Daily Summary": "Share Daily Summary",
+    "Share Status · Mera Box": "Share Status · My Box"
   },
   "ur": {
     "Apna hisaab, aasaan.": "اپنا حساب، آسان۔",
     "Aaj ka len-den ek jagah.": "آج کے تمام لین دین ایک جگہ۔",
-    "App Settings": "ایپ کی ترتیبات"
+    "App Settings": "ایپ کی ترتیبات",
+    "Aaj Aaya": "آج وصول",
+    "Aaj Gaya": "آج ادا",
+    "Total Baaki": "کل بقایا",
+    "Customers": "گاہک",
+    "Add Customer": "نیا گاہک",
+    "Name, phone, address, notes search": "نام، فون، پتہ یا نوٹس تلاش کریں",
+    "WhatsApp footer": "واٹس ایپ پیغام کا فوٹر",
+    "Language / زبان": "زبان",
+    "Share Daily Summary": "روزانہ خلاصہ شیئر کریں",
+    "Share Status · Mera Box": "اسٹیٹس شیئر کریں · میرا باکس"
   }
 }
