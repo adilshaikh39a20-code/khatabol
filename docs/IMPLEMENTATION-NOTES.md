@@ -6,7 +6,7 @@ KhataPro is currently a browser-installed PWA. Google AdMob is a native Android/
 
 ## Support payments
 
-The Tip Jar currently contains a placeholder UPI ID (`khata.support@upi`) and a non-scannable QR placeholder. Replace it with the owner's verified UPI ID and generated static QR before asking anyone to pay. Do not use the placeholder to accept payments.
+The Tip Jar is now kept in the Settings → Coming Soon section. The unverified UPI ID and fake QR/payment buttons were removed from the active UI. It must not be activated until a verified UPI ID and real QR are configured.
 
 ## PIN and recovery
 
@@ -22,8 +22,11 @@ Code has been written and pushed to GitHub. Build, browser, PWA, offline, Androi
 
 ## Remaining limitations before calling the feature set complete
 
-- Full UI translation still needs a complete screen-by-screen pass. The locale dictionary and many visible strings have been expanded, but not every dynamic message and label is translated yet.
+- The active UI now has English and Urdu dictionary coverage for all static `tr()` keys checked in source; runtime screen-by-screen language QA is still pending. User-entered custom category names remain as entered.
 - Web/PWA biometric unlock is not implemented. PIN, recovery-code reset, visibility lock and idle timeout are present in code.
 - The support QR is a visual placeholder because the owner's real UPI ID was not supplied. The current UPI ID is not valid for accepting support.
-- Referral counts and badge indicators are local to one device. There is no global leaderboard or cross-device referral attribution because the app has no backend.
+- Referral count is local to one device. Global leaderboard and cross-device referral attribution are shown under Coming Soon because the app has no backend.
+- Weekly backup reminder checks when the app opens after 7 days without a backup; a browser notification is shown only if notification permission is granted, otherwise an in-app prompt is used.
+- Backup restore merges records by ID and keeps current data; it does not replace or permanently delete current records.
+- Expense note suggestions now recognize common Food, Electricity, Transport, Rent, Stock, Salary and Repair keywords.
 - Background reminders cannot reliably fire while the PWA is closed without a push-notification service/worker subscription and a backend. Current automatic reminders run when the app is opened.
