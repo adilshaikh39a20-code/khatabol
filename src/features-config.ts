@@ -67,7 +67,7 @@ export const featureRegistry: Record<string, FeatureConfig> = {
     { title: "Referral rewards", description: "Reward tracking is not enabled; KhataPro remains free.", preview: "No paid plan · No reward claims" }
   ]},
   "admob": { implemented: false, title: "AdMob", previews: [
-    { title: "Banner placement", description: "App ke layout mein banner ad position ka mock.", preview: "Ad preview · Not active" },
+    { title: "Banner placement", description: "Real AdMob needs a native Android app; this PWA only shows a demo preview.", preview: "Ad preview · Not active" },
     { title: "Native ad card", description: "Content ke beech native ad ka sample layout.", preview: "Sponsored · Sample card · Not active" },
     { title: "Ad-free layout", description: "Ads na hone par screen ka clean layout.", preview: "No ads · Clean KhataPro experience" }
   ]}
