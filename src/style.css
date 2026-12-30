@@ -406,3 +406,9 @@
 [dir="rtl"] .report-share-head{flex-direction:row-reverse}
 @media(max-width:390px){.report-share-modal{padding:12px}.report-share-checks{grid-template-columns:1fr 1fr;gap:0 5px}.report-share-checks label{font-size:11px}.report-receipt-actions{grid-template-columns:1fr 1fr}}
 .report-receipt-logo{display:block;width:54px;height:54px;object-fit:contain;margin-bottom:5px}
+
+/* Quick-tap common expense categories */
+.expense-category-chips{display:flex;flex-wrap:wrap;gap:7px;margin:7px 0 10px}
+.expense-category-chips .category-chip{min-height:34px;padding:7px 10px;border:1px solid #dfe8dc;border-radius:999px;background:#f7faf5;color:#435443;font-size:11px;font-weight:650}
+.expense-category-chips .category-chip.active{border-color:#1b5e20;background:#e8f3e8;color:#1b5e20;box-shadow:inset 0 0 0 1px #1b5e20}
+[dir="rtl"] .expense-category-chips{direction:rtl}
