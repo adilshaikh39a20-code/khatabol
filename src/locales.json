@@ -725,7 +725,8 @@
     "Settings → Data & Backup se JSON backup download karein.": "سیٹنگز → ڈیٹا اور بیک اپ سے JSON بیک اپ ڈاؤن لوڈ کریں۔",
     "Download a JSON backup from Settings → Data & Backup.": "سیٹنگز → ڈیٹا اور بیک اپ سے JSON بیک اپ ڈاؤن لوڈ کریں۔",
     "Aapka hisaab isi device par local rehta hai. Backup file ko safe jagah rakhein.": "آپ کا حساب اسی ڈیوائس پر محفوظ رہتا ہے۔ بیک اپ فائل محفوظ رکھیں۔",
-    "Your accounts stay locally on this device. Keep your backup file somewhere safe.": "آپ کا حساب اسی ڈیوائس پر محفوظ رہتا ہے۔ بیک اپ فائل محفوظ رکھیں۔"
+    "Your accounts stay locally on this device. Keep your backup file somewhere safe.": "آپ کا حساب اسی ڈیوائس پر محفوظ رہتا ہے۔ بیک اپ فائل محفوظ رکھیں۔",
+    "Recycle Bin se deleted items restore karein": "ری سائیکل بن سے حذف شدہ چیزیں بحال کریں"
   },
   "hi": {
     "0": "०",
@@ -1144,6 +1145,7 @@
     "Settings → Data & Backup se JSON backup download karein.": "सेटिंग्स → डेटा और बैकअप से JSON बैकअप डाउनलोड करें।",
     "Download a JSON backup from Settings → Data & Backup.": "सेटिंग्स → डेटा और बैकअप से JSON बैकअप डाउनलोड करें।",
     "Aapka hisaab isi device par local rehta hai. Backup file ko safe jagah rakhein.": "आपका हिसाब इसी डिवाइस पर रहता है। बैकअप फ़ाइल सुरक्षित रखें।",
-    "Your accounts stay locally on this device. Keep your backup file somewhere safe.": "आपका हिसाब इसी डिवाइस पर रहता है। बैकअप फ़ाइल सुरक्षित रखें।"
+    "Your accounts stay locally on this device. Keep your backup file somewhere safe.": "आपका हिसाब इसी डिवाइस पर रहता है। बैकअप फ़ाइल सुरक्षित रखें।",
+    "Recycle Bin se deleted items restore karein": "रीसायकल बिन से हटाई गई चीज़ें वापस लाएँ"
   }
 }
