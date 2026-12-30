@@ -565,3 +565,71 @@
   outline:0;
   box-shadow:none;
 }
+
+
+/* v36: shared mobile modal viewport, scroll and safe-area containment */
+html, body, #root { min-height: 100%; }
+body:has(.overlay),
+body:has(.reminder-overlay) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  z-index: 1000;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  box-sizing: border-box;
+}
+.overlay > .sheet,
+.overlay > .dialog {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: calc(100vh - env(safe-area-inset-top));
+  max-height: calc(100dvh - env(safe-area-inset-top));
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: calc(22px + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+.overlay > .sheet {
+  flex: 0 1 auto;
+  width: min(100%, 560px);
+  margin-top: auto;
+}
+.overlay > .dialog {
+  flex: 0 1 auto;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+.overlay > .quick-entry-dialog {
+  max-height: calc(100vh - env(safe-area-inset-top));
+  max-height: calc(100dvh - env(safe-area-inset-top));
+}
+.reminder-overlay {
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box;
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
+}
+.reminder-screen {
+  min-height: 100%;
+  height: auto;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+}
