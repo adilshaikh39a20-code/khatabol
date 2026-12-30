@@ -265,3 +265,21 @@
 .benefit-grid>div{min-height:58px;align-items:center}
 .howto-list li{line-height:1.4}
 @media(max-width:380px){.add-action-grid-preview{gap:8px}.add-action-preview{padding:9px;min-height:244px}.add-action-preview>.mini-preview{height:126px;min-height:126px;flex-basis:126px}.add-action-preview>b{font-size:12px}.customer-preview .mini-avatar{width:32px;height:32px;flex-basis:32px}.wa-preview-head img{width:32px;height:32px;flex-basis:32px}}
+
+
+/* ADD priority layout: share actions first, core actions below */
+.add-priority-grid{margin:18px 0 12px;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.add-priority-grid .add-action-preview{min-height:190px;height:190px;padding:10px;gap:7px}
+.add-priority-grid .add-action-preview>.mini-preview{height:105px;min-height:105px;flex-basis:105px;padding:9px}
+.add-priority-grid .add-action-preview>b{font-size:12px;line-height:1.25;min-height:30px;align-items:center}
+.add-priority-grid .add-action-preview>small{font-size:10px;line-height:1.3;min-height:25px}
+.add-share-priority{background:linear-gradient(150deg,#f0faf1,#fff);border-color:#cfe6d2}
+.add-share-priority .whatsapp-preview{background:#e7f5e9}
+.add-share-priority .wa-preview-head img{width:34px;height:34px;flex-basis:34px}
+.add-share-priority .wa-preview-copy{font-size:9px}
+.add-copy-priority{background:linear-gradient(150deg,#fff,#f8faf5)}
+.add-copy-priority .link-preview{background:#fff}
+.add-copy-priority .link-url{font-size:10px;line-height:1.3}
+.add-core-grid{margin:12px 0 22px}
+.add-core-grid .add-action-preview{min-height:244px}
+@media(max-width:380px){.add-priority-grid{gap:8px}.add-priority-grid .add-action-preview{height:178px;min-height:178px;padding:8px}.add-priority-grid .add-action-preview>.mini-preview{height:94px;min-height:94px;flex-basis:94px;padding:7px}.add-priority-grid .wa-preview-head img{width:30px;height:30px;flex-basis:30px}.add-priority-grid .wa-preview-head b{font-size:11px}.add-priority-grid .wa-preview-head small{font-size:8px}.add-priority-grid .wa-link-preview{padding:5px}.add-priority-grid .wa-link-preview b{font-size:8px}.add-priority-grid .wa-link-preview small{font-size:7px}}
