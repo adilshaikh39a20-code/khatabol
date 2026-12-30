@@ -40,7 +40,7 @@
     "Total Aaya": "Total Received",
     "Total Gaya": "Total Paid",
     "Net": "Net",
-    "Total Udhaar": "Total Credit Due",
+    "Total Udhaar": "Total Outstanding",
     "Aaya vs Gaya": "Received vs Paid",
     "Aaya": "In",
     "Gaya": "Out",
@@ -213,7 +213,7 @@
     "Paused": "Paused",
     "Manual / local": "Manual / local",
     "days": "days",
-    "baaki": "due",
+    "baaki": "outstanding",
     "aapko dena hai": "you need to pay",
     "clear": "clear",
     "Cash In": "Cash In",
@@ -403,7 +403,8 @@
     "Save as Image": "Save as Image",
     "Copy as Text": "Copy as Text",
     "Popup allow karke dobara try karein.": "Allow pop-ups and try again.",
-    "Report copy ho gayi.": "Report copied."
+    "Report copy ho gayi.": "Report copied.",
+    "Created with KhataPro": "Created with KhataPro"
   },
   "ur": {
     "0": "0",
@@ -890,7 +891,7 @@
     "Is hafte ka kharcha": "اس ہفتے کا خرچ",
     "Is mahine ka kharcha": "اس مہینے کا خرچ",
     "Saal ka kharcha": "سال کا خرچ",
-    "Category-wise breakdown": "زمرہ وار خرچ",
+    "Category-wise breakdown": "زمرہ وار تفصیل",
     "Entry list": "اندراجات کی فہرست",
     "Customer-wise udhaar summary": "گاہک وار ادھار خلاصہ",
     "Cash in Hand summary": "ہاتھ میں نقد خلاصہ",
@@ -905,7 +906,8 @@
     "Save as Image": "تصویر محفوظ کریں",
     "Copy as Text": "متن کاپی کریں",
     "Popup allow karke dobara try karein.": "پاپ اپ کی اجازت دے کر دوبارہ کوشش کریں۔",
-    "Report copy ho gayi.": "رپورٹ کاپی ہو گئی۔"
+    "Report copy ho gayi.": "رپورٹ کاپی ہو گئی۔",
+    "Created with KhataPro": "KhataPro کے ساتھ بنایا گیا"
   },
   "hi": {
     "0": "०",
@@ -948,7 +950,7 @@
     "Total Aaya": "कुल प्राप्त",
     "Total Gaya": "कुल भुगतान",
     "Net": "शुद्ध",
-    "Total Udhaar": "कुल उधार बकाया",
+    "Total Udhaar": "कुल उधार",
     "Aaya vs Gaya": "प्राप्त बनाम भुगतान",
     "Aaya": "आया",
     "Gaya": "गया",
@@ -1121,7 +1123,7 @@
     "Paused": "रुका हुआ",
     "Manual / local": "मैन्युअल / स्थानीय",
     "days": "दिन",
-    "baaki": "बकाया",
+    "baaki": "बाकी",
     "aapko dena hai": "आपको भुगतान करना है",
     "clear": "साफ़",
     "Cash In": "नकद जमा",
@@ -1148,7 +1150,7 @@
     "Received": "प्राप्त",
     "KhataPro Statement": "KhataPro स्टेटमेंट",
     "Person Statement": "ग्राहक स्टेटमेंट",
-    "Phone": "फ़ोन",
+    "Phone": "फोन",
     "Not added": "जोड़ा नहीं गया",
     "Date range": "तारीख की अवधि",
     "Entries": "एंट्री",
@@ -1399,7 +1401,7 @@
     "Is hafte ka kharcha": "इस हफ्ते का खर्च",
     "Is mahine ka kharcha": "इस महीने का खर्च",
     "Saal ka kharcha": "साल का खर्च",
-    "Category-wise breakdown": "श्रेणी के अनुसार खर्च",
+    "Category-wise breakdown": "श्रेणी के अनुसार विवरण",
     "Entry list": "एंट्री सूची",
     "Customer-wise udhaar summary": "ग्राहक के अनुसार उधार सारांश",
     "Cash in Hand summary": "हाथ में नकद सारांश",
@@ -1414,6 +1416,7 @@
     "Save as Image": "इमेज सेव करें",
     "Copy as Text": "टेक्स्ट कॉपी करें",
     "Popup allow karke dobara try karein.": "पॉप-अप की अनुमति देकर फिर कोशिश करें।",
-    "Report copy ho gayi.": "रिपोर्ट कॉपी हो गई।"
+    "Report copy ho gayi.": "रिपोर्ट कॉपी हो गई।",
+    "Created with KhataPro": "KhataPro के साथ बनाया गया"
   }
 }
