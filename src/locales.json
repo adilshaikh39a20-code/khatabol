@@ -405,7 +405,9 @@
     "Popup allow karke dobara try karein.": "Allow pop-ups and try again.",
     "Report copy ho gayi.": "Report copied.",
     "Created with KhataPro": "Created with KhataPro",
-    "Total Kharcha": "Total Expense"
+    "Total Kharcha": "Total Expense",
+    "Print": "Print",
+    "Open location in Google Maps": "Open location in Google Maps"
   },
   "ur": {
     "0": "0",
@@ -909,7 +911,9 @@
     "Popup allow karke dobara try karein.": "پاپ اپ کی اجازت دے کر دوبارہ کوشش کریں۔",
     "Report copy ho gayi.": "رپورٹ کاپی ہو گئی۔",
     "Created with KhataPro": "KhataPro کے ساتھ بنایا گیا",
-    "Total Kharcha": "کل خرچ"
+    "Total Kharcha": "کل خرچ",
+    "Print": "پرنٹ کریں",
+    "Open location in Google Maps": "گوگل میپس میں مقام کھولیں"
   },
   "hi": {
     "0": "०",
@@ -1420,6 +1424,8 @@
     "Popup allow karke dobara try karein.": "पॉप-अप की अनुमति देकर फिर कोशिश करें।",
     "Report copy ho gayi.": "रिपोर्ट कॉपी हो गई।",
     "Created with KhataPro": "KhataPro के साथ बनाया गया",
-    "Total Kharcha": "कुल खर्च"
+    "Total Kharcha": "कुल खर्च",
+    "Print": "प्रिंट करें",
+    "Open location in Google Maps": "Google Maps में स्थान खोलें"
   }
 }
