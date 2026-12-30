@@ -1230,3 +1230,14 @@ body>.new-entry-overlay>.new-entry-screen>.entry-modal-head{
  border:0!important;border-radius:0!important;box-sizing:border-box!important;
 }
 .demo-dialog{align-self:stretch!important}
+
+
+/* v52 — Mera Hisaab row actions and six-card Add hub */
+.my-ledger-entry-row{align-items:flex-start;flex-wrap:wrap}
+.my-ledger-entry-row>span{flex:1 1 48%;min-width:0}
+.my-ledger-entry-row>strong{flex:0 0 auto}
+.my-ledger-entry-actions{display:flex;flex:1 0 100%;justify-content:flex-end;gap:8px;margin-top:5px}
+.my-ledger-entry-actions button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:34px;padding:6px 11px;font-size:11px}
+.my-ledger-entry-actions .danger-text{color:#b3261e!important}
+.simple-add-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:600px){.simple-add-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
