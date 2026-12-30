@@ -181,3 +181,27 @@
 .top-customer>b{flex:1;font-size:12px}
 .top-customer>strong{font-size:12px;color:#b77908}
 @media(max-width:480px){.report-period{padding:11px}.period-tabs{gap:5px}.period-tabs button{padding:7px 8px;font-size:10px}.report-summary>div{padding:10px}.bar-chart>div{grid-template-columns:42px 1fr auto;gap:6px}}
+
+/* Dedicated Add tab and clean Settings groups */
+.add-page h1,.settings-page h1{margin-bottom:8px}
+.add-action-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+.add-action{min-height:142px;padding:18px 14px;border:1px solid #e5e9df;border-radius:16px;background:#fff;color:#20251f;display:flex;flex-direction:column;align-items:flex-start;gap:9px;text-align:left;box-shadow:0 3px 12px #1b5e2008}
+.add-action-icon{width:46px;height:46px;border-radius:13px;background:#e8f2e6;color:#1b5e20;display:grid;place-items:center}
+.add-action b{font:600 15px Poppins;color:#1b5e20}
+.add-action small{font-size:11px;color:#85897f}
+.add-share-panel h2{display:flex;align-items:center;gap:9px}
+.add-qr{display:grid;place-items:center;padding:14px}
+.add-qr img{width:190px;max-width:70%;height:auto;background:#fff;padding:10px;border:1px solid #edf0e9;border-radius:14px}
+.ref-code{font:700 24px Poppins;letter-spacing:3px;color:#1b5e20;background:#eef5eb;border:1px dashed #9ab99a;border-radius:12px;padding:15px;text-align:center;margin:12px 0}
+.settings-group{background:#fff;border:1px solid #e8e9e2;border-radius:15px;padding:16px;margin:16px 0}
+.settings-group>h2{font:600 16px Poppins;color:#1b5e20;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid #edf0e9}
+.settings-group .cash-panel{border:0;padding:0;margin:0}
+.settings-group .setting{margin-top:10px}
+.settings-group>label{display:block;font-size:12px;font-weight:700;margin:12px 0 6px}
+.settings-group>input{width:100%;border:1px solid #e0e5dc;border-radius:10px;padding:12px;font:inherit}
+.setting-note{padding:12px 0;border-bottom:1px solid #edf0e9}
+.setting-note b,.setting-note small{display:block}
+.setting-note b{font-size:13px}
+.setting-note small{font-size:11px;color:#85897f;line-height:1.5;margin-top:5px}
+.recycle-settings{margin-top:18px}
+@media(max-width:480px){.add-action{min-height:132px;padding:14px 11px}.settings-group{padding:13px;margin:12px 0}.app nav{justify-content:space-around}.app nav button{min-width:58px}}
