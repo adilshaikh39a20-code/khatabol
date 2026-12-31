@@ -5291,3 +5291,34 @@ body {
 .overlay:not(.quick-customer-overlay):not(.new-entry-overlay):not(.report-share-overlay):not(.fullpage-modal-overlay):not(.customer-profile-overlay)>.dialog :is(input,select,textarea,button){min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
 @media(max-width:480px){.quick-customer-screen{width:100%!important;max-width:560px!important;padding:11px!important;border-radius:14px!important}.install-help-modal{padding:18px 14px 14px!important;border-radius:14px!important}.lock-screen{padding:18px 14px!important;border-radius:14px!important}.overlay:not(.quick-customer-overlay):not(.new-entry-overlay):not(.report-share-overlay):not(.fullpage-modal-overlay):not(.customer-profile-overlay)>.dialog{width:100%!important;max-width:480px!important;padding:12px!important;border-radius:14px!important}}
 @media(max-width:360px){.quick-customer-overlay,.install-help-backdrop,.lock-screen-overlay{padding-left:7px!important;padding-right:7px!important}.quick-customer-screen{padding:9px!important}.backup-reminder-card>div>button{flex-basis:100%!important}}
+
+
+/* KHATAPRO Customer Profile — tighten header/contact spacing and align close control. */
+.customer-profile-sheet { gap: 4px !important; }
+.customer-profile-sheet > .section:first-child {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.customer-profile-sheet > .section:first-child .profile-heading {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  align-items: center !important;
+}
+.customer-profile-sheet > .section:first-child > .close {
+  flex: 0 0 44px !important;
+  width: 44px !important;
+  min-width: 44px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+  align-self: center !important;
+}
+.customer-profile-sheet > .profile-details {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
