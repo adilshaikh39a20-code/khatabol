@@ -4225,3 +4225,76 @@ body:has(.app.theme-fresh) .app .search:focus-within {
   overflow-wrap: anywhere !important;
   word-break: normal !important;
 }
+
+
+/* KHATAPRO Add New — six compact, uniform cards in both themes. */
+.app .add-page .simple-add-grid {
+  align-items: stretch !important;
+  gap: 9px !important;
+}
+.app .add-page .simple-add-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: 7px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 116px !important;
+  height: 100% !important;
+  padding: 11px !important;
+  border: 1.1px solid #2E7D32 !important;
+  border-radius: 13px !important;
+  background: var(--kp-card, #fff) !important;
+  color: var(--kp-text, #243b27) !important;
+  text-align: left !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+.app .add-page .simple-add-card > span {
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 34px !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  border-radius: 10px !important;
+  background: var(--kp-card-green, #e8f2e6) !important;
+  color: var(--kp-accent, #1b5e20) !important;
+}
+.app .add-page .simple-add-card > span svg {
+  width: 19px !important;
+  height: 19px !important;
+  stroke-width: 2.1 !important;
+}
+.app .add-page .simple-add-card > b {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  color: var(--kp-text, #243b27) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+}
+.app .add-page .simple-add-card > small {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  color: var(--kp-muted, #788276) !important;
+  font-size: 9px !important;
+  line-height: 1.35 !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+}
+@media (max-width: 370px) {
+  .app .add-page .simple-add-grid { gap: 8px !important; }
+  .app .add-page .simple-add-card { min-height: 116px !important; padding: 9px !important; }
+  .app .add-page .simple-add-card > b { font-size: 10.5px !important; }
+  .app .add-page .simple-add-card > small { font-size: 8.8px !important; }
+}
