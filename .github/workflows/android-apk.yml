@@ -2,12 +2,14 @@ name: Build KhataPro Android APK
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
 
 permissions:
   contents: read
 
 jobs:
-  build-debug-apk:
+  build-android-apk:
     timeout-minutes: 45
     runs-on: ubuntu-latest
     steps:
@@ -33,7 +35,7 @@ jobs:
         run: yes | sdkmanager --licenses && sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools"
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Build PWA assets
         run: npm run build
@@ -44,27 +46,117 @@ jobs:
       - name: Generate Android app icons and splash
         run: npx capacitor-assets generate --android --iconBackgroundColor '#1B5E20' --splashBackgroundColor '#F7F6F2'
 
+      - name: Inspect generated Android backup policy (report only)
+        shell: bash
+        run: |
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          echo "Generated manifest: $MANIFEST"
+          if grep -q 'android:allowBackup=' "$MANIFEST"; then
+            grep -o 'android:allowBackup="[^"]*"' "$MANIFEST" | head -1
+          else
+            echo "android:allowBackup attribute is absent; Android platform default applies (typically true)."
+          fi
+          echo "Declared permissions:"
+          grep -oE '<uses-permission[^>]*android:name="[^"]+"' "$MANIFEST" || true
+
+      - name: Set APK version
+        shell: bash
+        env:
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+          path = Path("android/app/build.gradle")
+          text = path.read_text()
+          run_number = os.environ["RUN_NUMBER"]
+          text, count_code = re.subn(r'versionCode\\s+\\d+', f'versionCode {run_number}', text, count=1)
+          text, count_name = re.subn(r'versionName\\s+["\\'][^"\\']+["\\']', f'versionName "1.0.{run_number}"', text, count=1)
+          if count_code != 1 or count_name != 1:
+              raise SystemExit("Could not safely locate generated versionCode/versionName in build.gradle")
+          path.write_text(text)
+          print(f"Configured versionCode={run_number}, versionName=1.0.{run_number}")
+          PY
+
+      - name: Configure release signing when secrets are available
+        id: signing
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [[ -n "$KEYSTORE_BASE64" && -n "$KEYSTORE_PASSWORD" && -n "$KEY_ALIAS" && -n "$KEY_PASSWORD" ]]; then
+            if printf '%s' "$KEYSTORE_BASE64" | base64 --decode > android/app/khatapro-release.jks 2>/dev/null \
+              && keytool -list -keystore android/app/khatapro-release.jks -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null 2>&1; then
+              chmod 600 android/app/khatapro-release.jks
+              python3 - <<'PY'
+          from pathlib import Path
+          import re
+          path = Path("android/app/build.gradle")
+          text = path.read_text()
+          signing = '''
+              signingConfigs {
+                  release {
+                      storeFile file("khatapro-release.jks")
+                      storePassword System.getenv("KEYSTORE_PASSWORD")
+                      keyAlias System.getenv("KEY_ALIAS")
+                      keyPassword System.getenv("KEY_PASSWORD")
+                  }
+              }
+          '''
+          if "signingConfigs {" in text:
+              raise SystemExit("Unexpected existing signingConfigs block; refusing to overwrite it.")
+          text, count = re.subn(r'(?m)^\\s*buildTypes\\s*\\{', signing + '\\n            buildTypes {', text, count=1)
+          if count != 1:
+              raise SystemExit("Could not safely add release signing config to generated build.gradle")
+          text, count = re.subn(r'(?m)^(\\s*)release\\s*\\{', r'\\1release {\\n\\1    signingConfig signingConfigs.release', text, count=1)
+          if count != 1:
+              raise SystemExit("Could not safely attach release signing config to release build type")
+          path.write_text(text)
+          PY
+              echo "build_type=release" >> "$GITHUB_OUTPUT"
+              echo "SECRETS PRESENT — release signing configured."
+            else
+              rm -f android/app/khatapro-release.jks
+              echo "build_type=debug" >> "$GITHUB_OUTPUT"
+              echo "SECRETS INVALID — using debug fallback. Secret values were not printed."
+            fi
+          else
+            echo "build_type=debug" >> "$GITHUB_OUTPUT"
+            echo "SECRETS MISSING — using debug fallback; user action pending."
+          fi
+
       - name: Sync Capacitor
         run: npx cap sync android
 
-      - name: Set APK version
-        run: |
-          sed -i 's/versionName "1.0"/versionName "1.0.0"/' android/app/build.gradle
-          sed -i 's/versionCode 1/versionCode 1/' android/app/build.gradle
+      - name: Build release APK
+        if: steps.signing.outputs.build_type == 'release'
+        working-directory: android
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: ./gradlew assembleRelease --no-daemon
 
-      - name: Build debug APK
+      - name: Build debug APK fallback
+        if: steps.signing.outputs.build_type == 'debug'
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon
 
       - name: Launch APK in Android emulator and check startup
         uses: reactivecircus/android-emulator-runner@v2
+        env:
+          BUILD_TYPE: ${{ steps.signing.outputs.build_type }}
         with:
           api-level: 35
           arch: x86_64
           profile: pixel_6
           script: |
+            APK_PATH="android/app/build/outputs/apk/${BUILD_TYPE}/app-${BUILD_TYPE}.apk"
             adb logcat -c
-            adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+            adb install -r "$APK_PATH"
             adb shell monkey -p com.salikworks.khatabol 1
             sleep 25
             adb logcat -d > /tmp/khatapro-logcat.txt
@@ -77,11 +169,10 @@ jobs:
               exit 1
             fi
 
-      - name: Upload debug APK
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: KhataPro-Android-debug-v1.0.0
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: KhataPro-Android-${{ steps.signing.outputs.build_type }}-v1.0.${{ github.run_number }}
+          path: android/app/build/outputs/apk/${{ steps.signing.outputs.build_type }}/app-${{ steps.signing.outputs.build_type }}.apk
           if-no-files-found: error
           retention-days: 30
-# Queue reset: harmless workflow-file change to trigger a fresh APK build.
