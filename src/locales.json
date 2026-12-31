@@ -563,7 +563,8 @@
     "Choose Install app or Add to Home screen.": "Choose Install app or Add to Home screen.",
     "Confirm the install prompt.": "Confirm the install prompt.",
     "iPhone par is page ko Safari mein kholein, Share tap karein, phir Add to Home Screen chunein.": "On iPhone, open this page in Safari, tap Share, then choose Add to Home Screen.",
-    "Samajh gaya": "Got it"
+    "Samajh gaya": "Got it",
+    "Storage almost full — please backup and remove old photos": "Storage almost full — please back up your data and remove old photos."
   },
   "ur": {
     "0": "0",
@@ -1178,7 +1179,8 @@
     "Choose Install app or Add to Home screen.": "Install app یا Add to Home screen منتخب کریں۔",
     "Confirm the install prompt.": "انسٹال کرنے کی درخواست کی تصدیق کریں۔",
     "iPhone par is page ko Safari mein kholein, Share tap karein, phir Add to Home Screen chunein.": "iPhone پر یہ صفحہ Safari میں کھولیں، Share پر ٹیپ کریں، پھر Add to Home Screen منتخب کریں۔",
-    "Samajh gaya": "سمجھ گیا"
+    "Samajh gaya": "سمجھ گیا",
+    "Storage almost full — please backup and remove old photos": "اسٹوریج تقریباً بھر گئی ہے — براہِ کرم بیک اپ لیں اور پرانی تصاویر ہٹائیں۔"
   },
   "hi": {
     "0": "०",
@@ -1798,6 +1800,7 @@
     "Choose Install app or Add to Home screen.": "Install app या Add to Home screen चुनें।",
     "Confirm the install prompt.": "इंस्टॉल करने के संदेश की पुष्टि करें।",
     "iPhone par is page ko Safari mein kholein, Share tap karein, phir Add to Home Screen chunein.": "iPhone पर इस पेज को Safari में खोलें, Share पर टैप करें, फिर Add to Home Screen चुनें।",
-    "Samajh gaya": "समझ गया"
+    "Samajh gaya": "समझ गया",
+    "Storage almost full — please backup and remove old photos": "स्टोरेज लगभग भर गया है — कृपया बैकअप लें और पुरानी फ़ोटो हटाएँ।"
   }
 }

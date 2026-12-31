@@ -25,7 +25,9 @@ export default function App(){
  const [appInstalled,setAppInstalled]=useState(()=>window.matchMedia?.('(display-mode: standalone)').matches===true||(navigator as any).standalone===true);
  const [installHelpOpen,setInstallHelpOpen]=useState(false);
  const [isOnline,setIsOnline]=useState(()=>navigator.onLine);
+ const [storageQuotaHigh,setStorageQuotaHigh]=useState(false);
  useEffect(()=>{const onOnline=()=>setIsOnline(true);const onOffline=()=>setIsOnline(false);window.addEventListener('online',onOnline);window.addEventListener('offline',onOffline);return()=>{window.removeEventListener('online',onOnline);window.removeEventListener('offline',onOffline)}},[]);
+ useEffect(()=>{let cancelled=false;const checkStorageQuota=async()=>{try{const storage=(navigator as any).storage;if(!storage?.estimate){if(!cancelled)setStorageQuotaHigh(false);return}const estimate=await storage.estimate();const usage=Number(estimate.usage||0),quota=Number(estimate.quota||0);if(!cancelled)setStorageQuotaHigh(quota>0&&usage/quota>=0.8)}catch{if(!cancelled)setStorageQuotaHigh(false)}};void checkStorageQuota();window.addEventListener('focus',checkStorageQuota);return()=>{cancelled=true;window.removeEventListener('focus',checkStorageQuota)}},[]);
  useEffect(()=>{
   const onBeforeInstallPrompt=(event:Event)=>{event.preventDefault();setDeferredInstallPrompt(event as any)};
   const onAppInstalled=()=>{setAppInstalled(true);setDeferredInstallPrompt(null);setInstallHelpOpen(false)};
@@ -238,6 +240,7 @@ export default function App(){
 
  return <div className="app" dir={language==='ur'?'rtl':'ltr'}><header><div className="brand"><div className="logo"><BookOpen/><b>₹</b></div><div><strong>KhataPro</strong><small>{tr("Simple Hisaab, Har Roz")}</small></div></div></header>
  {!isOnline&&<div className="offline-banner" role="status">{tr('Aap offline hain — data is device par safe hai.','You’re offline — data is still safe on this device.','آپ آف لائن ہیں — آپ کا ڈیٹا اس ڈیوائس پر محفوظ ہے۔')}</div>}
+ {storageQuotaHigh&&<div className="storage-quota-banner" role="status">{tr('Storage almost full — please backup and remove old photos','Storage almost full — please back up your data and remove old photos','اسٹوریج تقریباً بھر گئی ہے — براہِ کرم بیک اپ لیں اور پرانی تصاویر ہٹائیں۔')}</div>}
  {installHelpOpen&&<div className='install-help-backdrop' role='presentation' onClick={()=>setInstallHelpOpen(false)}><section className='install-help-modal' role='dialog' aria-modal='true' aria-labelledby='install-help-title' onClick={e=>e.stopPropagation()}>
  <button type='button' className='install-help-close' aria-label='Close' onClick={()=>setInstallHelpOpen(false)}>×</button>
  <h2 id='install-help-title'>{tr('Install KhataPro')}</h2><p>{tr('Chrome on Android:')}</p><ol><li>{tr('Chrome ke three-dot menu (⋮) par tap karein.')}</li><li>{tr('Choose Install app or Add to Home screen.')}</li><li>{tr('Confirm the install prompt.')}</li></ol>

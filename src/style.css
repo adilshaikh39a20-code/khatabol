@@ -1334,3 +1334,5 @@ body>.new-entry-overlay>.new-entry-screen>.entry-modal-head{
 @media(max-width:360px){.report-receipt-qr{max-width:190px;padding:9px}.report-receipt-qr>img{width:132px;height:132px}}
 
 .offline-banner{margin:8px 14px 0;padding:10px 14px;border:1px solid #d7a84b;border-radius:10px;background:#fff6df;color:#684b12;font-size:13px;font-weight:600;text-align:center}
+
+.storage-quota-banner{margin:8px 14px 0;padding:10px 14px;border:1px solid #d89b42;border-radius:10px;background:#fff0d5;color:#70440d;font-size:13px;font-weight:600;text-align:center}
