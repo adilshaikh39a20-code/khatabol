@@ -1642,3 +1642,8 @@ button:disabled {
     padding-bottom: calc(7px + env(safe-area-inset-bottom))!important;
   }
 }
+
+/* Keep the approved Customer Bill header sizing unchanged by the shared polish rules */
+.customer-bill-modal .report-share-head > .secondary {
+  min-height: 40px;
+}
