@@ -5,8 +5,8 @@ import {VitePWA} from 'vite-plugin-pwa';
 export default defineConfig({
   // Vite 5 uses the stable Rollup-based production bundler.
   build: {
-    minify: false,
-    cssMinify: false
+    minify: true,
+    cssMinify: true
   },
   plugins: [react(), VitePWA({
     registerType: 'autoUpdate',
