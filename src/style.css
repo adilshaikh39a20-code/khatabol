@@ -4912,7 +4912,7 @@ body:has(.app.theme-fresh) :is(.app, .customer-profile-overlay, .new-entry-overl
 
 
 /* KHATAPRO targeted Add Income/Expense + New Entry form finish. */
-.quick-entry-dialog:not(.new-entry-screen):not(.quick-customer-screen) {
+.quick-entry-dialog:has(.custom-category) {
   max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 10px) !important;
   overflow-y: auto !important;
   overflow-x: hidden !important;
@@ -4920,7 +4920,7 @@ body:has(.app.theme-fresh) :is(.app, .customer-profile-overlay, .new-entry-overl
   -webkit-overflow-scrolling: touch !important;
   overscroll-behavior: contain !important;
 }
-.quick-entry-dialog:not(.new-entry-screen):not(.quick-customer-screen) :is(
+.quick-entry-dialog:has(.custom-category) :is(
   input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
   select, textarea, .category-chip, .amount-chip, .date-chip,
   .custom-category button, .expense-category-chips button
@@ -4936,26 +4936,26 @@ body:has(.app.theme-fresh) :is(.app, .customer-profile-overlay, .new-entry-overl
   border-radius: 10px !important;
   box-sizing: border-box !important;
 }
-.quick-entry-dialog:not(.new-entry-screen):not(.quick-customer-screen) .amount-chips,
-.quick-entry-dialog:not(.new-entry-screen):not(.quick-customer-screen) .expense-category-chips,
-.quick-entry-dialog:not(.new-entry-screen):not(.quick-customer-screen) .date-shortcuts,
-.quick-entry-dialog:not(.new-entry-screen):not(.quick-customer-screen) .custom-category {
+.quick-entry-dialog:has(.custom-category) .amount-chips,
+.quick-entry-dialog:has(.custom-category) .expense-category-chips,
+.quick-entry-dialog:has(.custom-category) .date-shortcuts,
+.quick-entry-dialog:has(.custom-category) .custom-category {
   gap: 8px !important;
 }
-.quick-entry-dialog:not(.new-entry-screen):not(.quick-customer-screen) .custom-category {
+.quick-entry-dialog:has(.custom-category) .custom-category {
   align-items: stretch !important;
 }
-.quick-entry-dialog:not(.new-entry-screen):not(.quick-customer-screen) .custom-category input {
+.quick-entry-dialog:has(.custom-category) .custom-category input {
   min-width: 0 !important;
   border-radius: 10px !important;
 }
-.quick-entry-dialog:not(.new-entry-screen):not(.quick-customer-screen) .custom-category button,
-.quick-entry-dialog:not(.new-entry-screen):not(.quick-customer-screen) .category-chip,
-.quick-entry-dialog:not(.new-entry-screen):not(.quick-customer-screen) .amount-chip,
-.quick-entry-dialog:not(.new-entry-screen):not(.quick-customer-screen) .date-chip {
+.quick-entry-dialog:has(.custom-category) .custom-category button,
+.quick-entry-dialog:has(.custom-category) .category-chip,
+.quick-entry-dialog:has(.custom-category) .amount-chip,
+.quick-entry-dialog:has(.custom-category) .date-chip {
   border-radius: 10px !important;
 }
-.quick-entry-dialog:not(.new-entry-screen):not(.quick-customer-screen) .primary.full {
+.quick-entry-dialog:has(.custom-category) .primary.full {
   margin-bottom: 2px !important;
 }
 .new-entry-screen .new-entry-scroll .inline-check {
@@ -4977,4 +4977,11 @@ body:has(.app.theme-fresh) :is(.app, .customer-profile-overlay, .new-entry-overl
 }
 .new-entry-screen .new-entry-footer .primary.full:disabled {
   opacity: .45 !important;
+}
+
+.report-income-dialog :is(input:not([type="hidden"]), select, textarea) {
+  border: 1.1px solid #2E7D32 !important;
+  border-color: #2E7D32 !important;
+  border-radius: 10px !important;
+  box-sizing: border-box !important;
 }
