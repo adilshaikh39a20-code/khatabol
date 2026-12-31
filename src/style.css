@@ -4588,3 +4588,49 @@ body {
 .app .reports-page .report-open-share {
   margin: 0 0 0 auto !important;
 }
+
+
+/* KHATAPRO Share Report — persistent Generate button above Android/PWA safe area. */
+.report-share-modal .report-share-footer {
+  position: sticky !important;
+  bottom: 0 !important;
+  z-index: 20 !important;
+  display: block !important;
+  flex: 0 0 auto !important;
+  width: calc(100% + 32px) !important;
+  margin: 0 -16px -10px !important;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+  box-sizing: border-box !important;
+  background: #FFFFFF !important;
+  border-top: 1px solid #E4EAE2 !important;
+  box-shadow: 0 -5px 16px rgba(20, 45, 22, .09) !important;
+}
+.report-share-modal .report-share-generate {
+  position: relative !important;
+  display: flex !important;
+  width: 100% !important;
+  min-height: 48px !important;
+  margin: 0 !important;
+  padding: 12px 14px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+}
+.report-share-modal .report-share-error {
+  display: block !important;
+  margin: 7px 0 0 !important;
+  color: #B3261E !important;
+  font-size: 11px !important;
+  line-height: 1.4 !important;
+}
+@media (max-width: 380px) {
+  .report-share-modal .report-share-footer {
+    width: calc(100% + 18px) !important;
+    margin-left: -9px !important;
+    margin-right: -9px !important;
+    padding-left: 9px !important;
+    padding-right: 9px !important;
+  }
+}
