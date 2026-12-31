@@ -3734,3 +3734,63 @@ body:has(.app.theme-fresh) .app .search:focus-within {
   border-style: solid !important;
   border-color: #D9DEDA !important;
 }
+
+
+/* KHATAPRO final border and inner-spacing pass — Mode 1 + Mode 2. */
+:where(.app, .customer-profile-overlay, .new-entry-overlay, .reminder-overlay, .payment-qr-dialog, .report-income-dialog, .report-share-modal, .report-receipt-modal, .customer-bill-modal, .install-help-modal, .overlay) :is(
+  .person, .entry, .search, .profile-details, .balancebox, .customer-profile-balance,
+  .customer-profile-history, .customer-profile-empty, .totals > div, .home-totals > div,
+  .self-home-summary > div, .self-ledger-summary > div, .my-ledger-summary > div,
+  .report-summary > div, .report-card, .report-add-section, .report-detail-row,
+  .category-report-row, .report-payment-row, .report-pending-head, .cash-panel,
+  .expense-panel, .self-ledger-panel, .my-expense-report, .category-report-card,
+  .report-payment-card, .report-details-card, .simple-add-card, .add-action-card,
+  .feature-card, .feature-working, .payment-qr-card, .payment-qr-large,
+  .customer-bill-preview, .backup-reminder-card, .backup-safety-note, .recycle-settings,
+  .customer-report-card, .self-report-card, .settings-group, .setting, .setting-row,
+  .demo-card, .demo-mock, .voice, .reminder-person, .reminder-last,
+  .reminder-meta > div, .reminder-balance, .payment-inline, .expense-report-empty,
+  .reports-period, .report-receipt-paper, .dialog, .sheet, .customer-profile-sheet,
+  .new-entry-screen, .quick-customer-screen, .reminder-screen, input, select, textarea,
+  button, .primary, .secondary, .close, .category-chip, .amount-chip, .date-chip,
+  .period-tabs button, .snooze-options button, .contact-actions a, .reminder-whatsapp,
+  .pause-reminder, .report-share-trigger, .install-app-card, .offline-banner,
+  .storage-quota-banner
+) {
+  border-width: 1.5px !important;
+  border-style: solid !important;
+  border-color: #C9D0CC !important;
+}
+:where(.app, .customer-profile-overlay, .new-entry-overlay, .reminder-overlay, .payment-qr-dialog, .report-income-dialog, .report-share-modal, .report-receipt-modal, .customer-bill-modal, .install-help-modal, .overlay) :is(
+  .person, .entry, .search, .profile-details, .balancebox, .customer-profile-balance,
+  .customer-profile-history, .customer-profile-empty, .totals > div, .home-totals > div,
+  .self-home-summary > div, .self-ledger-summary > div, .my-ledger-summary > div,
+  .report-summary > div, .report-card, .report-add-section, .report-detail-row,
+  .category-report-row, .report-payment-row, .report-pending-head, .cash-panel,
+  .expense-panel, .self-ledger-panel, .my-expense-report, .category-report-card,
+  .report-payment-card, .report-details-card, .simple-add-card, .add-action-card,
+  .feature-card, .feature-working, .payment-qr-card, .payment-qr-large,
+  .customer-bill-preview, .backup-reminder-card, .backup-safety-note, .recycle-settings,
+  .customer-report-card, .self-report-card, .settings-group, .setting, .setting-row,
+  .demo-card, .demo-mock, .voice, .reminder-person, .reminder-last,
+  .reminder-meta > div, .reminder-balance, .payment-inline, .expense-report-empty,
+  .reports-period, .report-receipt-paper, .dialog, .sheet, .customer-profile-sheet,
+  .new-entry-screen, .quick-customer-screen, .reminder-screen
+) {
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+}
+:where(.app, .customer-profile-overlay, .new-entry-overlay, .reminder-overlay, .payment-qr-dialog, .report-income-dialog, .report-share-modal, .report-receipt-modal, .customer-bill-modal, .install-help-modal, .overlay) :is(
+  input, select, textarea, button, .primary, .secondary, .close, .category-chip,
+  .amount-chip, .date-chip, .period-tabs button, .snooze-options button,
+  .contact-actions a, .reminder-whatsapp, .pause-reminder, .report-share-trigger
+) {
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+}
+:where(.app, .customer-profile-overlay, .new-entry-overlay, .reminder-overlay, .payment-qr-dialog, .report-income-dialog, .report-share-modal, .report-receipt-modal, .customer-bill-modal, .install-help-modal, .overlay) :is(
+  .search input, .search input:focus, .search input:focus-visible,
+  .seg button, nav button, .text-button, .logo, .avatar, .mic
+) {
+  border: 0 !important;
+}
