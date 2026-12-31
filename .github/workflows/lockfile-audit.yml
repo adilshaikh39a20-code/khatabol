@@ -32,7 +32,9 @@ jobs:
 
       - name: Update Workbox build dependency tree (targeted security fix)
         if: startsWith(github.event.head_commit.message, 'Fix: security - workbox-build')
-        run: npm update workbox-build --package-lock-only
+        run: |
+          echo "Applying targeted non-major Workbox dependency refresh"
+          npm update workbox-build --package-lock-only
 
       - name: Run npm security audit
         shell: bash
