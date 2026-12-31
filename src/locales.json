@@ -554,7 +554,8 @@
     "Starting Money (Already saved)": "Starting Money (Already saved)",
     "Haath me Cash = abhi dukaan ke paas cash. Online / Bank me Paisa = UPI, Card aur Bank ka jama paisa.": "Cash at hand = cash currently with you. Online / Bank = money in UPI, card and bank.",
     "Bachat = Kul Aaya me se Kul Gaya ghata kar.": "Savings = Total In minus Total Out.",
-    "Shuru ka Paisa = App shuru karne se pehle aapke paas jitna paisa tha.": "Starting Money = the money you already had before using the app."
+    "Shuru ka Paisa = App shuru karne se pehle aapke paas jitna paisa tha.": "Starting Money = the money you already had before using the app.",
+    "QR ban raha hai...": "Generating QR..."
   },
   "ur": {
     "0": "0",
@@ -1160,7 +1161,8 @@
     "Starting Money (Already saved)": "شروع کی رقم (پہلے سے جمع)",
     "Haath me Cash = abhi dukaan ke paas cash. Online / Bank me Paisa = UPI, Card aur Bank ka jama paisa.": "ہاتھ میں نقد = اس وقت آپ کے پاس نقد رقم۔ آن لائن / بینک = UPI، کارڈ اور بینک میں رقم۔",
     "Bachat = Kul Aaya me se Kul Gaya ghata kar.": "بچت = کل آمد میں سے کل خرچ نکال کر۔",
-    "Shuru ka Paisa = App shuru karne se pehle aapke paas jitna paisa tha.": "شروع کی رقم = ایپ شروع کرنے سے پہلے آپ کے پاس جتنی رقم تھی۔"
+    "Shuru ka Paisa = App shuru karne se pehle aapke paas jitna paisa tha.": "شروع کی رقم = ایپ شروع کرنے سے پہلے آپ کے پاس جتنی رقم تھی۔",
+    "QR ban raha hai...": "QR بنایا جا رہا ہے..."
   },
   "hi": {
     "0": "०",
@@ -1771,6 +1773,7 @@
     "Starting Money (Already saved)": "शुरू का पैसा (पहले से जमा)",
     "Haath me Cash = abhi dukaan ke paas cash. Online / Bank me Paisa = UPI, Card aur Bank ka jama paisa.": "हाथ में कैश = अभी आपके पास नकद। ऑनलाइन / बैंक = UPI, कार्ड और बैंक में जमा पैसा।",
     "Bachat = Kul Aaya me se Kul Gaya ghata kar.": "बचत = कुल आया में से कुल गया घटाकर।",
-    "Shuru ka Paisa = App shuru karne se pehle aapke paas jitna paisa tha.": "शुरू का पैसा = ऐप शुरू करने से पहले आपके पास जितना पैसा था।"
+    "Shuru ka Paisa = App shuru karne se pehle aapke paas jitna paisa tha.": "शुरू का पैसा = ऐप शुरू करने से पहले आपके पास जितना पैसा था।",
+    "QR ban raha hai...": "QR बनाया जा रहा है..."
   }
 }
