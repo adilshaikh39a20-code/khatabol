@@ -1343,3 +1343,302 @@ body>.new-entry-overlay>.new-entry-screen>.entry-modal-head{
 .customer-bill-preview img{display:block;width:100%;max-width:520px;height:auto;background:#fff;object-fit:contain}
 .customer-bill-preview small{font-size:10px;color:#687568;overflow-wrap:anywhere}
 @media(max-width:600px){.customer-bill-modal{width:100%!important;max-width:none!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;border-radius:0!important}.customer-bill-preview{padding:5px}}
+
+
+/* KhataPro UI polish — responsive spacing, safe areas and readable controls */
+html {
+  min-width: 320px;
+  min-height: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  min-width: 320px;
+  overflow-x: hidden;
+}
+#root, .app, main {
+  min-width: 0;
+}
+.app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-bottom: calc(78px + env(safe-area-inset-bottom));
+}
+main {
+  width: 100%;
+  overflow-x: clip;
+}
+.app nav.main-bottom-nav {
+  height: calc(68px + env(safe-area-inset-bottom));
+  padding: 5px 5px calc(5px + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  bottom: 0;
+}
+.main-bottom-nav button {
+  min-width: 0;
+  min-height: 44px;
+}
+.main-bottom-nav button small {
+  overflow-wrap: anywhere;
+}
+.person, .entry, .report-detail-row, .report-pending-head,
+.category-report-row, .report-payment-row, .setting,
+.setting-row, .install-app-card {
+  min-width: 0;
+}
+.person .pname, .person .balance,
+.report-detail-row > span, .report-pending-head > b,
+.setting > span, .install-app-copy {
+  min-width: 0;
+}
+.pname b, .pname small, .balance b, .balance small,
+.report-detail-row b, .report-detail-row small,
+.report-pending-head b, .setting b, .setting small {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.balance b, .report-detail-row strong, .category-report-row strong,
+.report-payment-row strong {
+  font-variant-numeric: tabular-nums;
+}
+.search, .dialog, .sheet, .report-card, .cash-panel, .expense-panel {
+  min-width: 0;
+}
+.dialog, .sheet {
+  overflow-wrap: anywhere;
+}
+.dialog .section, .sheet .section,
+.report-card-head, .reports-page-head {
+  min-width: 0;
+}
+.dialog .section h2, .sheet .section h2,
+.report-card-head h2, .reports-page-head h1 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.dialog input, .dialog textarea, .dialog select,
+.setting-row select, .cash-panel input, .cash-panel select,
+.expense-panel input, .expense-panel select {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.close {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  flex: 0 0 44px;
+}
+.secondary, .primary {
+  min-height: 44px;
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.text-button {
+  min-height: 40px;
+  padding: 7px 9px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+button:focus-visible, a:focus-visible, summary:focus-visible,
+input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid #1b5e20;
+  outline-offset: 2px;
+}
+button:disabled {
+  opacity: .52;
+  cursor: not-allowed;
+}
+.muted, .field-hint, .photo-picker small,
+.setting small, .pname small, .balance small {
+  color: #687568;
+}
+.empty {
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+  line-height: 1.45;
+}
+.empty > * {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.overlay {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.overlay > .sheet, .overlay > .dialog {
+  max-width: min(560px, calc(100vw - 20px));
+  max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);
+  padding-bottom: calc(18px + env(safe-area-inset-bottom));
+}
+.fullpage-modal-overlay > .dialog {
+  width: min(560px, calc(100vw - 20px));
+}
+.setting-row {
+  align-items: center;
+}
+.setting-row label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.setting-actions button,
+.payment-qr-actions button,
+.report-receipt-actions button,
+.install-help-modal button,
+.snooze-options button {
+  min-height: 44px;
+}
+.payment-qr-dialog {
+  width: min(440px, calc(100vw - 20px));
+  max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px);
+  overflow-y: auto;
+}
+.payment-qr-large {
+  display: block;
+  width: min(100%, 340px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  margin: 12px auto;
+}
+.payment-upi-id {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.install-help-backdrop {
+  padding: calc(12px + env(safe-area-inset-top)) 10px calc(12px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+.install-help-modal {
+  width: min(100%, 440px);
+  max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+.install-help-modal ol {
+  padding-inline-start: 22px;
+}
+.reminder-screen {
+  width: min(100%, 600px);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.reminder-meta > div {
+  min-width: 0;
+}
+.reminder-meta b, .reminder-person b {
+  overflow-wrap: anywhere;
+}
+.customer-profile-sheet {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.customer-profile-sheet .contact-actions a {
+  min-height: 44px;
+  height: auto;
+  padding: 7px 4px;
+  line-height: 1.2;
+}
+.customer-profile-sheet .customer-profile-actions .secondary {
+  min-height: 40px;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+.customer-profile-sheet .customer-profile-history-list {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.new-entry-screen, .quick-customer-screen {
+  min-width: 0;
+}
+.new-entry-scroll {
+  min-width: 0;
+  scrollbar-gutter: stable;
+}
+.new-entry-screen .new-entry-footer .primary.full {
+  min-height: 46px;
+}
+.report-share-modal, .report-receipt-modal {
+  min-width: 0;
+}
+.report-share-head h2, .report-share-period,
+.report-share-checks label, .report-share-select {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.report-share-checks label {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.report-share-checks label input {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+}
+.report-receipt-paper {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.report-receipt-paper pre {
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+[dir="rtl"] .app, .app[dir="rtl"] {
+  text-align: right;
+}
+.app[dir="rtl"] .person,
+.app[dir="rtl"] .entry,
+.app[dir="rtl"] .setting,
+.app[dir="rtl"] .setting-row,
+.app[dir="rtl"] .report-detail-row {
+  direction: rtl;
+}
+.app[dir="rtl"] .person .balance {
+  text-align: left;
+}
+@media (max-width: 360px) {
+  main { padding-left: 12px; padding-right: 12px; }
+  .totals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .totals > div:last-child { grid-column: 1 / -1; }
+  .totals b { font-size: clamp(13px, 4vw, 16px); }
+  .main-bottom-nav { gap: 0; padding-left: 2px; padding-right: 2px; }
+  .main-bottom-nav button { padding-left: 0; padding-right: 0; }
+  .main-bottom-nav button small { font-size: 8px; }
+  .main-bottom-nav .nav-add-button { flex-basis: 50px; }
+  .contact-actions { gap: 5px; }
+  .setting-actions { grid-template-columns: minmax(0,1fr); }
+  .report-share-modal { padding-left: 10px!important; padding-right: 10px!important; }
+}
+@media (min-width: 600px) {
+  main { padding-left: clamp(22px, 4vw, 30px); padding-right: clamp(22px, 4vw, 30px); }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .overlay > .dialog, .overlay > .sheet,
+  .install-help-modal, .payment-qr-dialog {
+    max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 10px);
+  }
+  .overlay > .dialog { margin-top: 5px; margin-bottom: 5px; }
+  .customer-profile-sheet {
+    overflow-y: auto;
+  }
+  .report-share-modal {
+    padding-top: calc(7px + env(safe-area-inset-top))!important;
+    padding-bottom: calc(7px + env(safe-area-inset-bottom))!important;
+  }
+}
