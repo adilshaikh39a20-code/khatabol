@@ -5066,3 +5066,146 @@ body {
     padding:11px !important;
   }
 }
+
+/* KHATAPRO Add / Modals viewport pass v85 — centered width, safe bottom and contained scroll. */
+.fullpage-modal-overlay,
+.overlay:has(.payment-qr-dialog),
+.overlay:has(.report-income-dialog),
+.overlay:has(.quick-entry-dialog):not(.quick-customer-overlay):not(.new-entry-overlay) {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:100vw !important;
+  height:100dvh !important;
+  max-height:100dvh !important;
+  padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom)) !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  box-sizing:border-box !important;
+  background:rgba(20,35,22,.42) !important;
+  overscroll-behavior:contain !important;
+  -webkit-overflow-scrolling:touch !important;
+}
+.fullpage-modal-overlay > .dialog,
+.overlay:has(.payment-qr-dialog) > .dialog,
+.overlay:has(.report-income-dialog) > .dialog,
+.overlay:has(.quick-entry-dialog):not(.quick-customer-overlay):not(.new-entry-overlay) > .dialog {
+  display:flex !important;
+  flex:0 1 560px !important;
+  flex-direction:column !important;
+  gap:9px !important;
+  width:min(100%,560px) !important;
+  max-width:560px !important;
+  min-width:0 !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 20px) !important;
+  margin:auto !important;
+  padding:14px !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  overscroll-behavior:contain !important;
+  -webkit-overflow-scrolling:touch !important;
+  border:1.2px solid #2E7D32 !important;
+  border-radius:16px !important;
+  background:#F8FBF6 !important;
+  box-shadow:0 10px 32px rgba(20,55,25,.18) !important;
+  box-sizing:border-box !important;
+}
+.fullpage-modal-overlay > .dialog > .section {
+  position:sticky !important;
+  top:-14px !important;
+  z-index:3 !important;
+  flex:0 0 auto !important;
+  min-width:0 !important;
+  padding:5px 0 9px !important;
+  background:#F8FBF6 !important;
+}
+.fullpage-modal-overlay > .dialog :is(label,p,small,h2),
+.overlay:has(.payment-qr-dialog) > .dialog :is(label,p,small,h2),
+.overlay:has(.report-income-dialog) > .dialog :is(label,p,small,h2),
+.overlay:has(.quick-entry-dialog):not(.quick-customer-overlay):not(.new-entry-overlay) > .dialog :is(label,p,small,h2) {
+  min-width:0 !important;
+  max-width:100% !important;
+  overflow-wrap:anywhere !important;
+}
+.fullpage-modal-overlay > .dialog :is(input,select,textarea,button),
+.overlay:has(.payment-qr-dialog) > .dialog :is(input,select,textarea,button),
+.overlay:has(.report-income-dialog) > .dialog :is(input,select,textarea,button),
+.overlay:has(.quick-entry-dialog):not(.quick-customer-overlay):not(.new-entry-overlay) > .dialog :is(input,select,textarea,button) {
+  min-width:0 !important;
+  max-width:100% !important;
+  box-sizing:border-box !important;
+}
+.fullpage-modal-overlay > .dialog :is(.photo-picker,.photo-actions,.expense-category-chips,.amount-chips,.date-shortcuts,.custom-category,.seg),
+.overlay:has(.quick-entry-dialog):not(.quick-customer-overlay):not(.new-entry-overlay) > .dialog :is(.expense-category-chips,.amount-chips,.date-shortcuts,.custom-category,.seg) {
+  display:flex !important;
+  flex-wrap:wrap !important;
+  align-items:center !important;
+  gap:7px !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+}
+.fullpage-modal-overlay > .dialog :is(.photo-actions,.custom-category) > *,
+.fullpage-modal-overlay > .dialog :is(.amount-chips,.date-shortcuts,.expense-category-chips) > button,
+.overlay:has(.quick-entry-dialog):not(.quick-customer-overlay):not(.new-entry-overlay) > .dialog :is(.amount-chips,.date-shortcuts,.expense-category-chips) > button {
+  flex:0 1 auto !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  white-space:normal !important;
+}
+.fullpage-modal-overlay > .dialog > button.primary.full,
+.fullpage-modal-overlay > .dialog > button.secondary.full {
+  flex:0 0 auto !important;
+  min-height:44px !important;
+  width:100% !important;
+  margin-top:5px !important;
+}
+.report-share-overlay {
+  box-sizing:border-box !important;
+  padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom)) !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  overscroll-behavior:contain !important;
+  -webkit-overflow-scrolling:touch !important;
+}
+.report-share-overlay .report-share-modal {
+  box-sizing:border-box !important;
+  width:min(100%,560px) !important;
+  max-width:560px !important;
+  min-width:0 !important;
+  max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 20px) !important;
+  margin:auto !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  overscroll-behavior:contain !important;
+  -webkit-overflow-scrolling:touch !important;
+}
+@media(max-width:480px) {
+  .fullpage-modal-overlay > .dialog,
+  .overlay:has(.payment-qr-dialog) > .dialog,
+  .overlay:has(.report-income-dialog) > .dialog,
+  .overlay:has(.quick-entry-dialog):not(.quick-customer-overlay):not(.new-entry-overlay) > .dialog {
+    width:100% !important;
+    max-width:560px !important;
+    padding:12px !important;
+    border-radius:14px !important;
+    gap:7px !important;
+  }
+}
+@media(max-width:360px) {
+  .fullpage-modal-overlay,
+  .overlay:has(.payment-qr-dialog),
+  .overlay:has(.report-income-dialog),
+  .overlay:has(.quick-entry-dialog):not(.quick-customer-overlay):not(.new-entry-overlay) {
+    padding-left:7px !important;
+    padding-right:7px !important;
+  }
+  .fullpage-modal-overlay > .dialog,
+  .overlay:has(.payment-qr-dialog) > .dialog,
+  .overlay:has(.report-income-dialog) > .dialog,
+  .overlay:has(.quick-entry-dialog):not(.quick-customer-overlay):not(.new-entry-overlay) > .dialog {
+    padding:10px !important;
+  }
+}
