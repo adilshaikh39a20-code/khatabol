@@ -636,7 +636,19 @@
     "Add Income": "Add Income",
     "Save Income": "Save Income",
     "Given (I gave)": "Given (I gave)",
-    "Received (I received)": "Received (I received)"
+    "Received (I received)": "Received (I received)",
+    "Pehle Settings mein apni UPI ID save karein.": "Save your UPI ID in Settings first.",
+    "Storage full — pehle backup banayein aur purani photos hata kar dobara try karein.": "Storage full — create a backup, remove old photos, and try again.",
+    "Storage full — restore cancel kar diya. Pehle space banayein aur dobara try karein.": "Storage full — restore was cancelled. Free some space and try again.",
+    "Aur 100 customers dekhein": "Show 100 more customers",
+    "Kamai": "Income",
+    "App Lock — Phone ka Fingerprint / Face / Screen Lock": "App Lock — Phone Fingerprint / Face / Screen Lock",
+    "Shuru ka Paisa (Pehle se jama)": "Starting Balance (Already available)",
+    "KhataPro ka link doston ke saath share karein.": "Share the KhataPro app link with friends.",
+    "Add Kamai": "Add Income",
+    "Save Kamai": "Save Income",
+    "Diya (Customer ko diya)": "Given (I gave)",
+    "Liya (Customer se mila)": "Received (I received)"
   },
   "ur": {
     "0": "0",
@@ -1324,7 +1336,19 @@
     "Add Income": "آمدنی شامل کریں",
     "Save Income": "آمدنی محفوظ کریں",
     "Given (I gave)": "دیا (میں نے دیا)",
-    "Received (I received)": "وصول (مجھے ملا)"
+    "Received (I received)": "وصول (مجھے ملا)",
+    "Pehle Settings mein apni UPI ID save karein.": "پہلے سیٹنگز میں اپنی UPI ID محفوظ کریں۔",
+    "Storage full — pehle backup banayein aur purani photos hata kar dobara try karein.": "اسٹوریج بھر گئی ہے — بیک اپ بنائیں، پرانی تصاویر ہٹائیں اور دوبارہ کوشش کریں۔",
+    "Storage full — restore cancel kar diya. Pehle space banayein aur dobara try karein.": "اسٹوریج بھر گئی — بحالی منسوخ کر دی گئی۔ جگہ خالی کرکے دوبارہ کوشش کریں۔",
+    "Aur 100 customers dekhein": "مزید 100 گاہک دکھائیں",
+    "Kamai": "آمدنی",
+    "App Lock — Phone ka Fingerprint / Face / Screen Lock": "ایپ لاک — فون فنگر پرنٹ / چہرہ / اسکرین لاک",
+    "Shuru ka Paisa (Pehle se jama)": "ابتدائی رقم (پہلے سے موجود)",
+    "KhataPro ka link doston ke saath share karein.": "خاتاپرو کا لنک دوستوں کے ساتھ شیئر کریں۔",
+    "Add Kamai": "آمدنی شامل کریں",
+    "Save Kamai": "آمدنی محفوظ کریں",
+    "Diya (Customer ko diya)": "گاہک کو دیا",
+    "Liya (Customer se mila)": "گاہک سے وصول"
   },
   "hi": {
     "0": "०",
@@ -2017,6 +2041,18 @@
     "Add Income": "कमाई जोड़ें",
     "Save Income": "कमाई सेव करें",
     "Given (I gave)": "दिया (मैंने दिया)",
-    "Received (I received)": "लिया (मुझे मिला)"
+    "Received (I received)": "लिया (मुझे मिला)",
+    "Pehle Settings mein apni UPI ID save karein.": "पहले सेटिंग्स में अपनी UPI ID सेव करें।",
+    "Storage full — pehle backup banayein aur purani photos hata kar dobara try karein.": "स्टोरेज भर गई है — बैकअप बनाएँ, पुरानी फ़ोटो हटाएँ और फिर कोशिश करें।",
+    "Storage full — restore cancel kar diya. Pehle space banayein aur dobara try karein.": "स्टोरेज भर गई है — रिस्टोर रद्द किया गया। जगह खाली करके फिर कोशिश करें।",
+    "Aur 100 customers dekhein": "100 और ग्राहक दिखाएँ",
+    "Kamai": "कमाई",
+    "App Lock — Phone ka Fingerprint / Face / Screen Lock": "ऐप लॉक — फ़ोन फ़िंगरप्रिंट / चेहरा / स्क्रीन लॉक",
+    "Shuru ka Paisa (Pehle se jama)": "शुरुआती रकम (पहले से मौजूद)",
+    "KhataPro ka link doston ke saath share karein.": "KhataPro का लिंक दोस्तों के साथ शेयर करें।",
+    "Add Kamai": "कमाई जोड़ें",
+    "Save Kamai": "कमाई सेव करें",
+    "Diya (Customer ko diya)": "दिया (ग्राहक को दिया)",
+    "Liya (Customer se mila)": "लिया (ग्राहक से मिला)"
   }
 }
