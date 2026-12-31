@@ -2817,3 +2817,65 @@ html::before, html::after, body::before, body::after,
   box-shadow: none !important;
   border-radius: 0 !important;
 }
+
+
+/* KHATAPRO — restore the single approved green border on primary text cards only. */
+:where(.app, .overlay, .fullpage-modal-overlay, .customer-profile-overlay,
+.new-entry-overlay, .reminder-overlay, .payment-qr-dialog,
+.report-income-dialog, .report-share-modal, .report-receipt-modal,
+.customer-bill-modal, .install-help-modal, .lock-screen) :is(
+  .totals > div, .home-totals > div,
+  .self-home-summary > div, .self-ledger-summary > div,
+  .my-ledger-summary > div, .report-summary > div,
+  .person, .cash-panel, .expense-panel, .self-ledger-panel,
+  .report-card, .category-report-card, .report-payment-card,
+  .report-details-card, .customer-report-card, .self-report-card,
+  .my-expense-report, .simple-add-card, .add-action-card,
+  .add-action-preview, .feature-card, .payment-qr-card,
+  .customer-bill-preview, .demo-card, .voice,
+  .customer-profile-balance, .customer-profile-history,
+  .my-ledger-entry-row, .report-receipt-paper,
+  .report-share-card, .backup-reminder-card, .backup-safety-note,
+  .recycle-settings, .settings-group, .setting,
+  .dialog, .sheet
+) {
+  border: 1.1px solid #2E7D32 !important;
+  border-radius: 12px !important;
+  box-sizing: border-box !important;
+}
+
+/* Never restore a frame on page roots, overlays, controls or nested content. */
+html, body, #root, .app, .app > main,
+.app > main > .my-ledger-page,
+.app > main > .settings-page,
+.app > main > .reports-page,
+.app > main > .customers-page,
+.app > main > .home-page,
+.overlay, .fullpage-modal-overlay,
+.customer-profile-overlay, .new-entry-overlay,
+.reminder-overlay, .lock-screen-overlay,
+:where(.app, .overlay, .fullpage-modal-overlay, .customer-profile-overlay,
+.new-entry-overlay, .reminder-overlay, .payment-qr-dialog,
+.report-income-dialog, .report-share-modal, .report-receipt-modal,
+.customer-bill-modal, .install-help-modal, .lock-screen) :is(
+  button, input:not([type="hidden"]), select, textarea,
+  .category-chip, .amount-chip, .date-chip, .inline-check,
+  .setting-row, .setting-note, .opening-online-grid,
+  .report-card-head, .report-card-subsection, .report-detail-row,
+  .report-payment-row, .category-report-row, .report-pending-customer,
+  .report-share-period, .report-share-checks > label,
+  .report-share-select, .report-share-footer,
+  .reminder-person, .reminder-balance, .reminder-last,
+  .reminder-meta > div, .payment-inline, .profile-details,
+  .selected-customer-strip, .entry-amount-wrap,
+  .amount-chips, .expense-category-chips, .date-shortcuts,
+  .photo-picker, .photo-picker > *, .photo-actions,
+  .my-ledger-entry-menu > summary,
+  .my-ledger-entry-menu-options > button,
+  .customer-profile-actions > button, .recycle-empty,
+  .demo-mock, .feature-working
+) {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
