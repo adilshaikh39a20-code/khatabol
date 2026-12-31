@@ -1,4 +1,4 @@
-name: "KhataPro Safe Transitive Security Fixes"
+name: "KhataPro Safe Dependency Security Fixes"
 
 on:
   workflow_dispatch:
@@ -28,93 +28,55 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
 
-      - name: Update packages one at a time and build-check each
+      - name: Apply non-breaking dependency security fixes
+        run: npm audit fix
+
+      - name: Verify clean install and production build
+        run: |
+          npm ci
+          npm run build
+
+      - name: Run final strict npm audit
+        id: audit
         shell: bash
         run: |
           set +e
-          for package in glob minimatch workbox-build; do
-            echo "::group::Update $package"
-            git checkout -- package.json package-lock.json
-            before=$(node -e "const l=require('./package-lock.json'); const p=l.packages['node_modules/$package']; console.log(p?.version || 'not-found')")
-            echo "Before: $before"
-
-            npm update "$package" --package-lock-only --ignore-scripts --no-save
-            update_status=$?
-            if [ "$update_status" -ne 0 ]; then
-              echo "RISKY/FAILED UPDATE: $package (npm update exit $update_status); continuing."
-              git checkout -- package.json package-lock.json
-              echo "::endgroup::"
-              continue
-            fi
-
-            if ! git diff --quiet -- package.json; then
-              echo "Unexpected package.json change for $package; reverting this package update."
-              git checkout -- package.json package-lock.json
-              echo "::endgroup::"
-              continue
-            fi
-
-            after=$(node -e "const l=require('./package-lock.json'); const p=l.packages['node_modules/$package']; console.log(p?.version || 'not-found')")
-            echo "After: $after"
-
-            if git diff --quiet -- package-lock.json; then
-              echo "No lockfile change; $package is already at npm's resolved version."
-              echo "::endgroup::"
-              continue
-            fi
-
-            npm ci
-            install_status=$?
-            if [ "$install_status" -ne 0 ]; then
-              echo "Install failed after $package update; reverting this update."
-              git checkout -- package.json package-lock.json
-              echo "::endgroup::"
-              continue
-            fi
-
-            npm run build
-            build_status=$?
-            if [ "$build_status" -ne 0 ]; then
-              echo "Build failed after $package update; reverting this update."
-              git checkout -- package.json package-lock.json
-              echo "::endgroup::"
-              continue
-            fi
-
-            if [ "$package" = "workbox-build" ]; then
-              if [ ! -s dist/sw.js ] && [ ! -s dist/service-worker.js ]; then
-                echo "PWA service worker output not found; reverting workbox-build update."
-                git checkout -- package.json package-lock.json
-                echo "::endgroup::"
-                continue
-              fi
-              echo "PWA build output verified; device/offline runtime test remains pending."
-            fi
-
-            git config user.name "github-actions[bot]"
-            git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add package-lock.json
-            git commit -m "Fix: security - update $package for advisory fix"
-            git push origin HEAD:main
-            echo "Committed $package update."
-            echo "::endgroup::"
-          done
-
-      - name: Run final npm audit
-        shell: bash
-        run: npm audit --json > audit-report.json || true
-
-      - name: Preview npm audit fixes without changing dependencies
-        shell: bash
-        run: npm audit fix --dry-run --json > audit-fix-plan.json || true
+          npm audit --json > audit-report.json
+          audit_status=$?
+          set -e
+          echo "exit_code=$audit_status" >> "$GITHUB_OUTPUT"
+          if [ "$audit_status" -eq 0 ]; then
+            echo "No npm audit vulnerabilities remain."
+          else
+            echo "npm audit still reports vulnerabilities. Major-version changes are not forced automatically; inspect the uploaded report before compatibility-breaking upgrades."
+          fi
 
       - name: Upload final audit report
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: khatapro-security-audit-after-transitive-fixes
-          path: |
-            audit-report.json
-            audit-fix-plan.json
-          if-no-files-found: error
+          name: khatapro-security-audit-after-safe-fixes
+          path: audit-report.json
+          if-no-files-found: warn
           retention-days: 90
+
+      - name: Commit and push verified lockfile updates
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          if git diff --cached --quiet; then
+            echo "No package-lock.json changes to commit."
+          else
+            git commit -m "Fix: apply safe npm dependency security updates"
+            git push origin HEAD:main
+          fi
+
+      - name: Fail when advisories remain
+        if: steps.audit.outputs.exit_code != '0'
+        run: |
+          echo "Security audit is not clean. Review the uploaded report; unresolved major upgrades require compatibility review."
+          exit 1
