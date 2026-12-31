@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   build-android-apk:
-    timeout-minutes: 45
+    timeout-minutes: 60
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -34,7 +34,11 @@ jobs:
           packages: platform-tools
 
       - name: Install Android SDK platform
-        run: yes | sdkmanager --licenses && sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+        run: |
+          set +o pipefail
+          yes | sdkmanager --licenses
+          set -o pipefail
+          sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools"
 
       - name: Install dependencies
         run: npm ci
@@ -59,7 +63,9 @@ jobs:
             echo "android:allowBackup attribute is absent; Android platform default applies (typically true)."
           fi
           echo "Declared permissions:"
-          grep -oE '<uses-permission[^>]*android:name="[^"]+"' "$MANIFEST" || true
+          if ! grep -oE '<uses-permission[^>]*android:name="[^"]+"' "$MANIFEST"; then
+            echo "No explicit uses-permission entries found."
+          fi
 
       - name: Set APK version
         shell: bash
@@ -147,6 +153,25 @@ jobs:
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon
 
+      - name: Verify generated APK and signing
+        shell: bash
+        env:
+          BUILD_TYPE: ${{ steps.signing.outputs.build_type }}
+        run: |
+          APK_PATH="android/app/build/outputs/apk/${BUILD_TYPE}/app-${BUILD_TYPE}.apk"
+          test -s "$APK_PATH"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose "$APK_PATH"
+          echo "Verified ${BUILD_TYPE} APK: $APK_PATH"
+
+      - name: Upload APK artifact before emulator test
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: KhataPro-Android-${{ steps.signing.outputs.build_type }}-v1.0.${{ github.run_number }}
+          path: android/app/build/outputs/apk/**/*.apk
+          if-no-files-found: warn
+          retention-days: 30
+
       - name: Launch APK in Android emulator and check startup
         uses: reactivecircus/android-emulator-runner@v2
         env:
@@ -156,7 +181,18 @@ jobs:
           arch: x86_64
           profile: pixel_6
           script: |
-            APK_PATH="android/app/build/outputs/apk/${BUILD_TYPE}/app-${BUILD_TYPE}.apk"
+            APK_PATH="$GITHUB_WORKSPACE/android/app/build/outputs/apk/${BUILD_TYPE}/app-${BUILD_TYPE}.apk"
+            test -s "$APK_PATH"
+            adb wait-for-device
+            for attempt in $(seq 1 60); do
+              BOOTED=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\\r')
+              if [ "$BOOTED" = "1" ]; then break; fi
+              sleep 2
+            done
+            if [ "$BOOTED" != "1" ]; then
+              echo "Android emulator did not finish booting."
+              exit 1
+            fi
             adb logcat -c
             adb install -r "$APK_PATH"
             adb shell monkey -p com.salikworks.khatabol 1
@@ -170,11 +206,3 @@ jobs:
               echo "KhataPro process crashed during startup"
               exit 1
             fi
-
-      - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: KhataPro-Android-${{ steps.signing.outputs.build_type }}-v1.0.${{ github.run_number }}
-          path: android/app/build/outputs/apk/${{ steps.signing.outputs.build_type }}/app-${{ steps.signing.outputs.build_type }}.apk
-          if-no-files-found: error
-          retention-days: 30
