@@ -3082,3 +3082,13 @@ html, body, #root, .app, .app > main,
     font-size: 8px !important;
   }
 }
+
+
+/* KHATAPRO — Customer Profile missing green button outlines only.
+   Scoped to the profile overlay; preserve all existing layout, colors and typography. */
+.customer-profile-overlay .contact-actions > a,
+.customer-profile-overlay .customer-profile-actions > button,
+.customer-profile-overlay .customer-profile-history-list > .entry > button.text-button {
+  border: 1.1px solid #2E7D32 !important;
+  box-sizing: border-box !important;
+}
