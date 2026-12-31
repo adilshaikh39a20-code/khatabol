@@ -21,6 +21,26 @@ const today=()=>{const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kol
 const normalizePhone=(v:string)=>{const d=v.replace(/\D/g,'');const ten=d.length===12&&d.startsWith('91')?d.slice(2):d.length===11&&d.startsWith('0')?d.slice(1):d;if(ten.length!==10)return null;return '+91'+ten};
 const compressPhoto=(file:File)=>new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(new Error('Photo read nahi hui'));reader.onload=()=>{const img=new Image();img.onerror=()=>reject(new Error('Photo open nahi hui'));img.onload=()=>{const side=Math.min(img.width,img.height),sx=(img.width-side)/2,sy=(img.height-side)/2,canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');if(!ctx){reject(new Error('Photo compress nahi ho saki'));return}let size=Math.min(900,side),data='';for(let attempt=0;attempt<9;attempt++){canvas.width=size;canvas.height=size;ctx.clearRect(0,0,size,size);ctx.drawImage(img,sx,sy,side,side,0,0,size,size);data=canvas.toDataURL('image/jpeg',Math.max(.4,.84-attempt*.06));if(data.length*0.75<=500*1024)break;size=Math.max(160,Math.round(size*.82))}if(data.length*0.75>500*1024){reject(new Error('Photo 500KB se chhoti nahi ho saki. Doosri photo try karein.'));return}resolve(data)};img.src=String(reader.result)};reader.readAsDataURL(file)});
 export default function App(){
+ useEffect(()=>{
+  const closeLedgerMenus=(event:PointerEvent)=>{
+   const target=event.target;
+   if(target instanceof Element&&target.closest('.my-ledger-entry-menu'))return;
+   document.querySelectorAll<HTMLDetailsElement>('.my-ledger-page .my-ledger-entry-menu[open]').forEach(menu=>menu.removeAttribute('open'));
+  };
+  const closeLedgerMenusOnEscape=(event:KeyboardEvent)=>{
+   if(event.key!=='Escape')return;
+   const openMenus=document.querySelectorAll<HTMLDetailsElement>('.my-ledger-page .my-ledger-entry-menu[open]');
+   if(!openMenus.length)return;
+   openMenus.forEach(menu=>menu.removeAttribute('open'));
+  };
+  document.addEventListener('pointerdown',closeLedgerMenus);
+  document.addEventListener('keydown',closeLedgerMenusOnEscape);
+  return()=>{
+   document.removeEventListener('pointerdown',closeLedgerMenus);
+   document.removeEventListener('keydown',closeLedgerMenusOnEscape);
+  };
+ },[]);
+
  const [deferredInstallPrompt,setDeferredInstallPrompt]=useState<any>(null);
  const [appInstalled,setAppInstalled]=useState(()=>window.matchMedia?.('(display-mode: standalone)').matches===true||(navigator as any).standalone===true);
  const [installHelpOpen,setInstallHelpOpen]=useState(false);
