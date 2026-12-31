@@ -2887,3 +2887,43 @@ html, body, #root, .app, .app > main,
   border-radius: 12px !important;
   box-sizing: border-box !important;
 }
+
+
+/* KHATAPRO — non-Home page single-box pass.
+   Home/Customers page is intentionally excluded from every selector below. */
+/* Remove large grouping frames so the individual content rows own the outline. */
+:where(.my-ledger-page, .settings-page, .reports-page) :is(
+  .report-card, .settings-group
+) {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+/* One green outline on standalone small content boxes in non-Home pages. */
+:where(.my-ledger-page, .settings-page, .reports-page) :is(
+  .report-summary > div,
+  .report-detail-row,
+  .category-report-row,
+  .report-payment-row,
+  .report-pending-customer,
+  .report-period,
+  .setting-row,
+  .setting-note,
+  .wallet-quick-actions > button
+) {
+  border: 1.1px solid #2E7D32 !important;
+  border-radius: 12px !important;
+  box-sizing: border-box !important;
+}
+/* Keep report headings and nested detail content flat inside the single boxes. */
+:where(.my-ledger-page, .settings-page, .reports-page) :is(
+  .report-card-head, .report-card-subsection,
+  .report-payment-row > *, .category-report-row > *,
+  .report-pending-head, .report-pending-entries
+) {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
