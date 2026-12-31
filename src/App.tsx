@@ -94,7 +94,9 @@ export default function App(){
  const tr=(h:string,en:string=h,ur:string=h)=>language==='en'?((locales as any).en[h]||en):language==='hi'?((locales as any).hi[h]||h):language==='ur'?((locales as any).ur[h]||ur):h;
  const changeLanguage=(v:'hinglish'|'hi'|'en'|'ur')=>{setLanguage(v);localStorage.setItem('khatapro-language',v)};
  const save=(p:Person[])=>{try{localStorage.setItem('khatapro-data',JSON.stringify(p));setPeople(p)}catch{alert(tr('Device storage full ho sakti hai. Photo chhoti karke ya backup bana kar try karein.'))}};
- const all=people.filter(p=>!p.deletedAt).flatMap(p=>p.entries.filter(e=>!e.deletedAt)),inc=all.filter(e=>e.kind==='received'&&e.date===today()).reduce((s,e)=>s+e.amount,0),out=all.filter(e=>e.kind==='given'&&e.date===today()).reduce((s,e)=>s+e.amount,0),due=all.reduce((s,e)=>s+(e.kind==='given'?e.amount:-e.amount),0);
+ const all=useMemo(()=>people.filter(p=>!p.deletedAt).flatMap(p=>p.entries.filter(e=>!e.deletedAt)),[people]);
+ const currentDate=today();
+ const {inc,out,due}=useMemo(()=>({inc:all.filter(e=>e.kind==='received'&&e.date===currentDate).reduce((s,e)=>s+e.amount,0),out:all.filter(e=>e.kind==='given'&&e.date===currentDate).reduce((s,e)=>s+e.amount,0),due:all.reduce((s,e)=>s+(e.kind==='given'?e.amount:-e.amount),0)}),[all,currentDate]);
  const manualCashTxns=cash.transactions.filter(t=>! / · (Liya|Diya)$/.test(t.note||''));
  const cashEntries=all.filter(e=>!e.paymentMode||e.paymentMode==='Cash');
  const cashBalance=cash.opening+cashEntries.filter(e=>e.kind==='received').reduce((n,e)=>n+e.amount,0)+manualCashTxns.reduce((n,t)=>n+(t.kind==='in'?t.amount:-t.amount),0)+selfEntries.filter(e=>e.paymentMode==='Cash').reduce((n,e)=>n+(e.kind==='income'?e.amount:-e.amount),0)-expenses.filter(e=>!e.paymentMode||e.paymentMode==='Cash').reduce((n,e)=>n+e.amount,0);
@@ -116,7 +118,7 @@ export default function App(){
  const inExpensePeriod=(d:string,period:'Aaj'|'Yesterday'|'Hafte'|'Mahine'|'Saal'|'All Time'|'Custom',from=customFrom,to=customTo)=>{if(period==='All Time')return true;if(period==='Custom')return d>=from&&d<=to;const current=today();if(period==='Aaj')return d===current;if(period==='Yesterday'){const y=new Date(current+'T00:00:00Z');y.setUTCDate(y.getUTCDate()-1);return d===y.toISOString().slice(0,10)}if(period==='Hafte'){const start=new Date(current+'T00:00:00Z');start.setUTCDate(start.getUTCDate()-6);return d>=start.toISOString().slice(0,10)&&d<=current}if(period==='Mahine')return d.slice(0,7)===current.slice(0,7);return d.slice(0,4)===current.slice(0,4)};
  const sumExpenses=(period:'Aaj'|'Yesterday'|'Hafte'|'Mahine'|'Saal'|'All Time'|'Custom',from=customFrom,to=customTo,category?:string)=>expenses.filter(e=>inExpensePeriod(e.date,period,from,to)&&(!category||e.category===category)).reduce((n,e)=>n+e.amount,0);
  const todayExpenseTotal=sumExpenses('Aaj'),weekExpenseTotal=sumExpenses('Hafte'),monthExpenseTotal=sumExpenses('Mahine'),selectedExpenseTotal=sumExpenses(reportPeriod);
- const selfLedgerRows:SelfEntry[]=[...selfEntries,...expenses.map(e=>({id:'expense-'+e.id,kind:'expense' as const,amount:e.amount,date:e.date,paymentMode:(['Cash','UPI','Card','Bank'].includes(e.paymentMode||'')?e.paymentMode:'Cash') as 'Cash'|'UPI'|'Card'|'Bank',category:e.category,note:e.note||''}))];
+ const selfLedgerRows=useMemo<SelfEntry[]>(()=>[...selfEntries,...expenses.map(e=>({id:'expense-'+e.id,kind:'expense' as const,amount:e.amount,date:e.date,paymentMode:(['Cash','UPI','Card','Bank'].includes(e.paymentMode||'')?e.paymentMode:'Cash') as 'Cash'|'UPI'|'Card'|'Bank',category:e.category,note:e.note||''}))],[selfEntries,expenses]);
  const selfPeriodEntries=selfLedgerRows.filter(e=>inExpensePeriod(e.date,reportPeriod)&&(selfCategoryFilter==='All'||e.category===selfCategoryFilter)&&(selfModeFilter==='All'||e.paymentMode===selfModeFilter));
  const reportSelfRows=selfLedgerRows.filter(e=>inRange(e.date));
  const reportSelfIncome=reportSelfRows.filter(e=>e.kind==='income').reduce((n,e)=>n+e.amount,0),reportSelfExpense=reportSelfRows.filter(e=>e.kind==='expense').reduce((n,e)=>n+e.amount,0);
@@ -195,7 +197,7 @@ export default function App(){
  useEffect(()=>{if(!autoReminderEnabled||autoReminderShown.current)return;const dueList=people.filter(p=>!p.deletedAt&&reminderDue(p));if(dueList.length){autoReminderShown.current=true;if(dueList.length===1){setPerson(dueList[0].id);setReminderOpen(true)}else setBatchReminderOpen(true)}},[people,autoReminderEnabled]);
  const moveEntryToBin=(entryId:string)=>{if(!active)return;save(people.map(p=>p.id===active.id?{...p,entries:p.entries.map(e=>e.id===entryId?{...e,deletedAt:new Date().toISOString()}:e)}:p))};
  const restoreEntry=(personId:string,entryId:string)=>save(people.map(p=>p.id===personId?{...p,entries:p.entries.map(e=>e.id===entryId?{...e,deletedAt:undefined}:e)}:p));
- const trashedEntries=people.flatMap(p=>p.entries.filter(e=>e.deletedAt).map(e=>({p,e})));
+ const trashedEntries=useMemo(()=>people.flatMap(p=>p.entries.filter(e=>e.deletedAt).map(e=>({p,e}))),[people]);
  const trashedPeople=people.filter(p=>!!p.deletedAt);
  const movePersonToBin=(id:string)=>{const p=people.find(x=>x.id===id);if(!p||!confirm(tr('Move customer to Recycle Bin?','Move this customer to Recycle Bin?','اس گاہک کو ری سائیکل بن میں منتقل کریں؟')))return;save(people.map(x=>x.id===id?{...x,deletedAt:new Date().toISOString()}:x));setPerson(null);setReminderOpen(false)};
  const restorePerson=(id:string)=>save(people.map(p=>p.id===id?{...p,deletedAt:undefined}:p));
