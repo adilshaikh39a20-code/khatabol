@@ -2041,3 +2041,8 @@ html,body,#root,.app{background:var(--kp-page)}
 .report-share-modal{background:#F8FBF6!important}
 .customer-profile-overlay>.customer-profile-sheet{background:#F8FBF6}
 @media(max-width:380px){.home-totals>div,.self-home-summary>div,.report-summary>div{box-shadow:none}.settings-page .settings-group{padding:7px}}
+
+/* Flip only the Diya/Liya ledger direction arrows in Urdu RTL. */
+.app[dir="rtl"] .icon-arrow {
+  transform: scaleX(-1);
+}
