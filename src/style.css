@@ -4064,17 +4064,20 @@ body:has(.app.theme-fresh) .app .search:focus-within {
 }
 
 
-/* KHATAPRO logo rupee mark — larger and precisely centered inside orange badge. */
+/* KHATAPRO logo rupee mark — restore original badge size; center only the symbol. */
 .app .logo b {
   position: absolute !important;
-  inset: 0 !important;
-  margin: auto !important;
+  right: 2px !important;
+  bottom: 1px !important;
+  left: auto !important;
+  top: auto !important;
+  margin: 0 !important;
   display: grid !important;
   place-items: center !important;
-  width: 26px !important;
-  height: 26px !important;
+  width: 19px !important;
+  height: 19px !important;
   padding: 0 !important;
-  font-size: 15px !important;
+  font-size: 13px !important;
   line-height: 1 !important;
   text-align: center !important;
   box-sizing: border-box !important;
