@@ -3071,3 +3071,36 @@ body > .new-entry-overlay > .new-entry-screen,
 ) {
   font-size: calc(1em + 1px) !important;
 }
+
+
+/* KHATAPRO typography cleanup — approved text hierarchy and row alignment */
+:where(.app, .customer-profile-overlay, .new-entry-overlay, .reminder-screen, .payment-qr-dialog, .report-income-dialog, .report-share-modal, .report-receipt-modal, .customer-bill-modal, .install-help-modal) .eyebrow {
+  font-size: 10px !important;
+  line-height: 1.25 !important;
+  font-weight: 500 !important;
+  letter-spacing: .25px !important;
+  color: #667267 !important;
+  margin-bottom: 3px !important;
+}
+:where(.app, .customer-profile-overlay, .new-entry-overlay, .reminder-screen, .payment-qr-dialog, .report-income-dialog, .report-share-modal, .report-receipt-modal, .customer-bill-modal, .install-help-modal) :is(h1, h2, h3) {
+  line-height: 1.3 !important;
+  letter-spacing: 0 !important;
+}
+:where(.app, .customer-profile-overlay, .new-entry-overlay, .reminder-screen, .payment-qr-dialog, .report-income-dialog, .report-share-modal, .report-receipt-modal, .customer-bill-modal, .install-help-modal) :is(.person, .entry, .report-detail-row, .category-report-row, .report-payment-row, .report-pending-head, .expense-list > div) {
+  text-align: start !important;
+}
+:where(.app, .customer-profile-overlay, .new-entry-overlay, .reminder-screen, .payment-qr-dialog, .report-income-dialog, .report-share-modal, .report-receipt-modal, .customer-bill-modal, .install-help-modal) :is(.person, .entry, .report-detail-row, .category-report-row, .report-payment-row, .report-pending-head, .expense-list > div) > :last-child {
+  text-align: end !important;
+}
+:where(.app, .customer-profile-overlay, .new-entry-overlay, .reminder-screen, .payment-qr-dialog, .report-income-dialog, .report-share-modal, .report-receipt-modal, .customer-bill-modal, .install-help-modal) :is(.person .pname, .report-detail-row > span, .category-report-row > span, .report-payment-row > span, .report-pending-head > b, .expense-list > div > span, .expense-list > div > div) {
+  text-align: start !important;
+}
+:where(.app, .customer-profile-overlay, .new-entry-overlay, .reminder-screen, .payment-qr-dialog, .report-income-dialog, .report-share-modal, .report-receipt-modal, .customer-bill-modal, .install-help-modal) :is(.muted, .field-hint, .photo-picker small, .setting small, .setting-row small, .pname small, .balance small, .entry small, .profile-heading small, .report-detail-row small, .report-payment-row small, .reminder-meta small, .demo-note, .demo-card p) {
+  font-size: 11px !important;
+  line-height: 1.4 !important;
+  color: #59645B !important;
+  font-weight: 400 !important;
+}
+:where(.app, .customer-profile-overlay, .new-entry-overlay, .reminder-screen, .payment-qr-dialog, .report-income-dialog, .report-share-modal, .report-receipt-modal, .customer-bill-modal, .install-help-modal) :is(.home-totals, .self-home-summary, .self-ledger-summary, .my-ledger-summary, .report-summary) > div {
+  text-align: center !important;
+}
