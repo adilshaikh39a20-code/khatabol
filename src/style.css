@@ -5596,3 +5596,9 @@ body {
 .app .kamai-share-tag button{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 11px;}
 .app[dir="rtl"] .kamai-page,.app[dir="rtl"] .kamai-card{text-align:start;}
 @media(max-width:380px){.app .kamai-share-tag{align-items:stretch;flex-direction:column}.app .kamai-share-tag button{width:100%}.app .kamai-deals-grid{gap:7px}.app .kamai-deals-grid a{padding:9px}}
+
+/* KHATAPRO live Bazaar controls — scoped only to Bazaar. */
+.app .kamai-notice-card{border-left:3px solid #d4a63b;background:#fffdf6;}
+.app .kamai-notice-card p{margin:10px 0 0;color:#4b573f;white-space:pre-wrap;overflow-wrap:anywhere;}
+.app .kamai-support-link{display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:42px;}
+.app .kamai-deals-grid a{overflow-wrap:anywhere;}
