@@ -9,7 +9,7 @@ import {Clipboard} from '@capacitor/clipboard';
 import {Geolocation} from '@capacitor/geolocation';
 import {featureRegistry} from './features-config';
 import locales from './locales.json';
-import {BookOpen,Plus,Search,UserRound,Settings,ArrowDownLeft,ArrowUpRight,Download,Upload,UserRound,X,Check,Camera,MapPin,Phone,FileText,Edit3,MessageCircle,Copy,QrCode,UserPlus,Wallet,TrendingUp,ReceiptText,Bell,Trash2} from 'lucide-react';
+import {BookOpen,Plus,Search,UserRound,Settings,ArrowDownLeft,ArrowUpRight,Download,Upload,X,Check,Camera,MapPin,Phone,FileText,Edit3,MessageCircle,Copy,QrCode,UserPlus,Wallet,TrendingUp,ReceiptText,Bell,Trash2} from 'lucide-react';
 import QRCode from 'qrcode';
 type Entry={id:string;kind:'given'|'received';amount:number;note:string;date:string;category?:string;photo?:string;paymentMode?:'Cash'|'UPI'|'Card'|'Bank'|'Udhaar';dueDate?:string;isPartial?:boolean;deletedAt?:string};
 type CashTxn={id:string;kind:'in'|'out';amount:number;date:string;note:string};
