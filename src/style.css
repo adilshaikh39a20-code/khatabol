@@ -2486,3 +2486,333 @@ button.danger,
 .app > nav.main-bottom-nav > .nav-add-button small {
   color: #FFFFFF !important;
 }
+
+
+/* KHATAPRO approved clean-white + centered-content + no-clipping pass */
+:root {
+  --kp-page: #FFFFFF;
+  --kp-surface: #FFFFFF;
+  --kp-surface-soft: #F8F9F8;
+  --kp-card: #FFFFFF;
+  --kp-card-green: #FFFFFF;
+  --kp-card-border: #E4E7E4;
+  --kp-brand-soft: #FFFFFF;
+  --kp-positive-soft: #FFFFFF;
+  --kp-negative-soft: #FFFFFF;
+  --kp-card-red: #FFFFFF;
+  --kp-warning-soft: #FFFFFF;
+}
+html, body, #root, .app, .app > main,
+.reminder-overlay, .reminder-screen,
+.customer-profile-sheet, .new-entry-screen, .quick-customer-screen,
+.payment-qr-dialog, .report-income-dialog, .report-share-modal,
+.report-receipt-modal, .customer-bill-modal, .install-help-modal {
+  background: #FFFFFF !important;
+}
+.app > header, .app > nav.main-bottom-nav,
+.customer-profile-overlay > .customer-profile-sheet,
+.new-entry-screen, .quick-customer-screen,
+.payment-qr-dialog, .report-income-dialog, .report-share-modal,
+.report-receipt-modal, .customer-bill-modal, .install-help-modal,
+.reminder-screen {
+  background: #FFFFFF !important;
+  border-color: #E5E8E5 !important;
+}
+/* Neutralize decorative green fills; keep active, primary and icon accents. */
+.person, .person:active, .setting, .setting:active, .setting-row,
+.report-card, .report-add-section, .cash-panel, .expense-panel,
+.self-ledger-panel, .my-expense-report, .category-report-card,
+.report-payment-card, .report-details-card, .simple-add-card,
+.simple-add-card:active, .add-action-card, .feature-card,
+.payment-qr-card, .backup-reminder-card, .backup-safety-note,
+.recycle-settings, .customer-report-card, .self-report-card,
+.totals > div, .home-totals > div, .self-home-summary > div,
+.self-ledger-summary > div, .my-ledger-summary > div,
+.report-summary > div, .reports-page .report-card-head,
+.reports-page .report-card-subsection, .reports-page .reports-period,
+.add-page .simple-add-card, .add-page .add-action-card,
+.settings-page .settings-group, .settings-page .setting-row,
+.settings-page .setting, .search, .profile-details,
+.selected-customer-strip, .payment-inline, .reminder-meta > div,
+.customer-profile-empty, .empty, .expense-report-empty,
+.entry-amount-wrap, .payment-qr-large, .customer-bill-preview,
+.feature-working, .balancebox, .cash-top,
+.recycle-settings .recycle-empty, .reminder-person,
+.reminder-last, .reminder-balance, .report-share-overlay,
+.report-share-modal, .new-entry-screen .entry-kind-toggle button,
+.new-entry-screen .entry-kind-toggle button:first-child.on,
+.new-entry-screen .entry-kind-toggle button:last-child.on {
+  background: #FFFFFF !important;
+  border-color: #E4E7E4 !important;
+}
+/* Chips remain white until selected; active state is the only soft-green surface. */
+.category-chip, .amount-chip, .date-chip, .secondary, .close,
+.snooze-options button {
+  background: #FFFFFF !important;
+  border-color: #E1E5E1 !important;
+  color: var(--kp-text, #202820) !important;
+}
+.category-chip.active, .category-chip.selected,
+.amount-chip.active, .date-chip.active, .seg .on,
+.main-bottom-nav button.selected {
+  background: #F1F7F1 !important;
+  border-color: #C9DCC9 !important;
+  color: #287A3D !important;
+}
+.primary, .logo, .mic, .main-bottom-nav .nav-add-button,
+.contact-wa, .reminder-whatsapp {
+  background: #287A3D !important;
+}
+.brand strong, .eyebrow, .text-button, .demo-link,
+.demo-name, .demo-modal-title, .cash-heading strong,
+.report-cash > strong, .add-action b, .report-add-action b,
+.simple-add-card b, .empty > svg, .customer-profile-empty > svg,
+.report-breakdown-empty > svg, .avatar, .profile-details svg {
+  color: #287A3D;
+}
+.feature-working, .balancebox, .cash-top,
+.recycle-settings .recycle-empty {
+  color: var(--kp-text, #202820) !important;
+}
+/* Text in cards/boxes is centered in both axes without changing row/grid structure. */
+.home-totals > div, .totals > div, .self-home-summary > div,
+.self-ledger-summary > div, .my-ledger-summary > div,
+.report-summary > div, .reports-page .report-summary > div,
+.simple-add-card, .add-action-card, .report-add-action,
+.demo-card, .demo-mock, .feature-working, .setting,
+.setting-row, .report-card, .report-details-card,
+.cash-panel, .expense-panel, .self-ledger-panel,
+.payment-qr-card, .backup-reminder-card, .backup-safety-note,
+.recycle-settings .recycle-empty, .profile-details,
+.balancebox, .empty, .customer-profile-empty,
+.reminder-person, .reminder-last, .reminder-balance,
+.reminder-meta > div, .payment-inline, .payment-qr-large,
+.customer-bill-preview, .selected-customer-strip,
+.settings-page .settings-group {
+  text-align: center !important;
+}
+.home-totals > div, .totals > div, .self-home-summary > div,
+.self-ledger-summary > div, .my-ledger-summary > div,
+.report-summary > div, .reports-page .report-summary > div,
+.simple-add-card, .add-action-card, .report-add-action,
+.demo-mock, .feature-working, .balancebox, .empty,
+.customer-profile-empty, .reminder-balance, .reminder-last,
+.payment-qr-card, .backup-reminder-card, .backup-safety-note,
+.recycle-settings .recycle-empty, .payment-inline,
+.payment-qr-large, .customer-bill-preview {
+  align-items: center !important;
+  justify-content: center !important;
+}
+.home-totals > div > *, .totals > div > *,
+.self-home-summary > div > *, .self-ledger-summary > div > *,
+.my-ledger-summary > div > *, .report-summary > div > *,
+.reports-page .report-summary > div > *,
+.simple-add-card > *, .add-action-card > *,
+.report-add-action > *, .demo-mock > *,
+.feature-working > *, .balancebox > *, .empty > *,
+.customer-profile-empty > *, .reminder-balance > *,
+.reminder-last > *, .payment-qr-card > *,
+.backup-reminder-card > *, .backup-safety-note > *,
+.recycle-settings .recycle-empty > *, .payment-inline > *,
+.payment-qr-large > *, .customer-bill-preview > * {
+  text-align: center !important;
+  max-width: 100%;
+}
+.person, .setting-row, .cash-heading, .profile-details p,
+.entry, .report-detail-row, .category-report-row,
+.customer-profile-balance, .profile-heading {
+  text-align: center !important;
+}
+.person .pname, .person .balance, .setting-row label,
+.profile-details p > *, .entry > *, .report-detail-row > *,
+.category-report-row > *, .customer-profile-balance > div,
+.profile-heading > * {
+  text-align: center !important;
+}
+/* Inputs, labels and button text: centered, wrap-safe and content-sized. */
+.app input:not([type=checkbox]):not([type=radio]),
+.app select, .app textarea,
+.dialog label, .new-entry-screen label,
+.self-entry-form label, .self-ledger-filters label,
+.cash-entry-grid label, .expense-panel label {
+  text-align: center !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+}
+.app button, .app a, .app [role="button"],
+.app button *, .app a *, .app [role="button"] *,
+.app input, .app select, .app textarea,
+.app label, .app small, .app strong, .app b {
+  overflow-wrap: anywhere !important;
+  text-overflow: clip !important;
+  -webkit-line-clamp: unset !important;
+  line-clamp: unset !important;
+}
+.app button, .app a, .app [role="button"],
+.app button *, .app a *, .app [role="button"] *,
+.app label, .app small, .app strong, .app b {
+  white-space: normal !important;
+  max-height: none !important;
+}
+.app :is(.simple-add-card, .add-action-card, .report-add-action,
+  .demo-card, .demo-mock, .feature-working, .setting, .setting-row,
+  .report-card, .report-details-card, .cash-panel, .expense-panel,
+  .payment-qr-card, .backup-reminder-card, .backup-safety-note,
+  .recycle-settings, .profile-details, .balancebox, .empty,
+  .customer-profile-empty, .reminder-person, .reminder-last,
+  .reminder-balance, .payment-inline, .payment-qr-large,
+  .customer-bill-preview, .home-totals > div, .totals > div,
+  .self-home-summary > div, .self-ledger-summary > div,
+  .my-ledger-summary > div, .report-summary > div) {
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: max-content;
+  max-height: none !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+  padding: 12px !important;
+}
+.simple-add-card, .add-action-card, .report-add-action,
+.demo-card, .demo-mock, .feature-working {
+  align-items: center !important;
+  text-align: center !important;
+}
+.simple-add-card > span, .report-add-icon {
+  margin-left: auto;
+  margin-right: auto;
+}
+.install-app-status, .mini-preview, .mini-lines b,
+.customer-preview .mini-lines small,
+.customer-preview .mini-lines strong {
+  white-space: normal !important;
+  overflow: visible !important;
+  overflow-wrap: anywhere !important;
+  height: auto !important;
+  max-height: none !important;
+}
+.expense-report-table th, .expense-report-table td {
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  height: auto !important;
+}
+.expense-report-entry-list { overflow: visible !important; }
+/* Customer Profile: the whole sheet scrolls; no content is trapped behind fixed height. */
+.customer-profile-sheet {
+  height: 100dvh !important;
+  min-height: 0 !important;
+  max-height: 100dvh !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  align-items: stretch;
+}
+.customer-profile-sheet .customer-profile-history-list {
+  flex: 0 0 auto !important;
+  min-height: max-content !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+.customer-profile-sheet .customer-profile-actions .secondary,
+.customer-profile-sheet .contact-actions a {
+  height: auto !important;
+  min-height: 44px !important;
+  max-height: none !important;
+  padding: 8px 6px !important;
+}
+/* New Entry: keep the overlay viewport fixed but make the content region scroll naturally. */
+body > .new-entry-overlay,
+.new-entry-overlay {
+  overflow: hidden !important;
+}
+body > .new-entry-overlay > .new-entry-screen,
+.new-entry-overlay > .new-entry-screen {
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+.new-entry-screen .new-entry-scroll {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  padding: 8px 2px 14px !important;
+  -webkit-overflow-scrolling: touch;
+}
+.new-entry-screen .new-entry-footer {
+  flex: 0 0 auto !important;
+  min-height: max-content !important;
+}
+.new-entry-screen .entry-kind-toggle button {
+  height: auto !important;
+  min-height: 44px !important;
+  max-height: none !important;
+  text-align: center !important;
+}
+/* Five equal navigation cells; labels get natural height and remain fully visible. */
+.app > nav.main-bottom-nav {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  grid-template-rows: auto !important;
+  align-items: stretch !important;
+  justify-items: stretch !important;
+  gap: 3px !important;
+  height: auto !important;
+  min-height: 68px !important;
+  max-height: none !important;
+  padding: 5px 5px calc(5px + env(safe-area-inset-bottom)) !important;
+  box-sizing: border-box !important;
+}
+.app > nav.main-bottom-nav > button,
+.app > nav.main-bottom-nav > .nav-add-button {
+  display: flex !important;
+  flex: none !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 58px !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 5px 1px !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  text-align: center !important;
+  white-space: normal !important;
+  overflow: visible !important;
+}
+.app > nav.main-bottom-nav > button svg {
+  flex: 0 0 21px !important;
+  width: 21px !important;
+  height: 21px !important;
+}
+.app > nav.main-bottom-nav > button small {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  font-size: 9px !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  overflow-wrap: anywhere !important;
+}
+.app > nav.main-bottom-nav > .nav-add-button {
+  background: #287A3D !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+@media (max-width: 380px) {
+  .app > nav.main-bottom-nav { gap: 2px !important; padding-left: 3px !important; padding-right: 3px !important; }
+  .app > nav.main-bottom-nav > button { padding-left: 0 !important; padding-right: 0 !important; }
+  .app > nav.main-bottom-nav > button small { font-size: 8px !important; }
+}
