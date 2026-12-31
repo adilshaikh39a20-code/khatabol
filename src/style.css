@@ -5317,3 +5317,13 @@ body {
   margin-top: -5px !important;
   margin-bottom: 0 !important;
 }
+
+
+/* KHATAPRO language audit v94 — logical alignment and RTL safeguards. */
+.app[dir="rtl"] :is(.dialog,.sheet,.settings-page,.report-card,.report-detail-row,.report-pending-customer,.reminder-screen,.report-share-modal,.report-receipt-paper,.customer-bill-modal,.payment-qr-dialog,.quick-customer-screen) { direction: rtl; text-align: start; }
+.app[dir="rtl"] :is(input:not([type="date"]):not([type="number"]),textarea,select) { text-align: start; }
+.app[dir="rtl"] :is(.section,.setting,.setting-row,.report-card-head,.report-detail-row,.report-pending-head,.reminder-head,.reminder-person,.reminder-meta,.report-share-head) { direction: rtl; }
+.app[dir="rtl"] :is(.profile-details,.report-pending-entries,.field-hint,.setting-note,.backup-safety-note) { text-align: start; }
+.app[dir="rtl"] :is(.balance,.cash-top,.report-pending-head>strong) { text-align: end; }
+.app[dir="rtl"] :is(.primary,.secondary,.category-chip,.seg button) { direction: rtl; }
+.app[dir="rtl"] .install-help-modal { direction: rtl; text-align: start; }
