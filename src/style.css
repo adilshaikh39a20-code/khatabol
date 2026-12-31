@@ -2719,3 +2719,101 @@ body {min-height: 100%;margin: 0;background: #F7F6F2 !important;}
   box-shadow: none !important;
   border-radius: 0 !important;
 }
+
+
+/* KHATAPRO — final app-wide border audit: clean page shells, single primary cards only. */
+/* All tab/page roots and overlay backdrops are transparent, borderless wrappers. */
+html, body, #root, .app, .app > main,
+.app > main > .my-ledger-page,
+.app > main > .settings-page,
+.app > main > .reports-page,
+.app > main > .customers-page,
+.app > main > .home-page,
+.overlay, .fullpage-modal-overlay,
+.customer-profile-overlay, .new-entry-overlay,
+.reminder-overlay, .lock-screen-overlay {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background-image: none !important;
+}
+html::before, html::after, body::before, body::after,
+#root::before, #root::after, .app::before, .app::after,
+.app > main::before, .app > main::after,
+.app > main > .my-ledger-page::before, .app > main > .my-ledger-page::after,
+.app > main > .settings-page::before, .app > main > .settings-page::after,
+.app > main > .reports-page::before, .app > main > .reports-page::after,
+.overlay::before, .overlay::after,
+.fullpage-modal-overlay::before, .fullpage-modal-overlay::after,
+.customer-profile-overlay::before, .customer-profile-overlay::after,
+.new-entry-overlay::before, .new-entry-overlay::after,
+.reminder-overlay::before, .reminder-overlay::after {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background-image: none !important;
+}
+
+/* Inner controls, chips, fields and nested content never draw their own boxes. */
+:where(.app, .overlay, .fullpage-modal-overlay, .customer-profile-overlay,
+.new-entry-overlay, .reminder-overlay, .payment-qr-dialog,
+.report-income-dialog, .report-share-modal, .report-receipt-modal,
+.customer-bill-modal, .install-help-modal, .lock-screen) :is(
+  input:not([type="hidden"]), select, textarea,
+  button:not(.person):not(.demo-card):not(.setting),
+  .primary, .secondary, .close, .text-button,
+  .category-chip, .amount-chip, .date-chip, .inline-check,
+  .setting-row, .setting-note, .opening-online-grid,
+  .report-card-head, .report-card-subsection, .report-detail-row,
+  .report-payment-row, .category-report-row, .report-pending-customer,
+  .report-share-period, .report-share-checks > label,
+  .report-share-select, .report-share-footer,
+  .reminder-person, .reminder-balance, .reminder-last,
+  .reminder-meta > div, .payment-inline, .profile-details,
+  .selected-customer-strip, .entry-amount-wrap,
+  .amount-chips, .expense-category-chips, .date-shortcuts,
+  .photo-picker, .photo-picker > *, .photo-actions,
+  .my-ledger-entry-menu > summary,
+  .my-ledger-entry-menu-options > button,
+  .customer-profile-actions > button, .recycle-empty,
+  .backup-safety-note, .backup-reminder-card, .demo-mock,
+  .feature-working
+) {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Preserve one rounded outline on the actual primary text cards and customer rows. */
+:where(.app, .overlay, .fullpage-modal-overlay, .customer-profile-overlay,
+.new-entry-overlay, .reminder-overlay, .payment-qr-dialog,
+.report-income-dialog, .report-share-modal, .report-receipt-modal,
+.customer-bill-modal, .install-help-modal, .lock-screen) :is(
+  .totals > div, .home-totals > div, .self-home-summary > div,
+  .self-ledger-summary > div, .my-ledger-summary > div, .report-summary > div,
+  .person, .settings-group, .setting, .recycle-settings,
+  .cash-panel, .expense-panel, .self-ledger-panel,
+  .report-card, .category-report-card, .report-payment-card,
+  .report-details-card, .customer-report-card, .self-report-card,
+  .my-expense-report, .simple-add-card, .add-action-card,
+  .add-action-preview, .feature-card, .payment-qr-card,
+  .customer-bill-preview, .demo-card, .voice,
+  .customer-profile-balance, .customer-profile-history,
+  .my-ledger-entry-row, .report-receipt-paper,
+  .customer-profile-sheet, .new-entry-screen,
+  .report-share-card, .dialog, .sheet
+) {
+  border: 1px solid var(--kp-card-border, #DCE5D8) !important;
+  border-radius: 12px !important;
+  box-sizing: border-box !important;
+}
+
+/* Full-screen page content remains open; modal/card surfaces stay rounded. */
+.reminder-screen, .lock-screen, .app > main > .my-ledger-page,
+.app > main > .settings-page, .app > main > .reports-page,
+.app > main > .customers-page, .app > main > .home-page {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
