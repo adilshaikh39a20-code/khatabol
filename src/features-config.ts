@@ -11,10 +11,10 @@ export const featureRegistry: Record<string, FeatureConfig> = {
     { title: "Daily summary reminder", description: "Roz ka aaya, gaya aur baaki ka summary message.", preview: "Aaj aaya ₹2,500 · Gaya ₹1,200 · Total baaki ₹1,300" },
     { title: "Bulk reminder", description: "Kai logon ke pending balance ke reminders ek jagah review karein.", preview: "3 people selected · 3 message previews · Send later" }
   ]},
-  "pin-lock": { implemented: true, title: "PIN Lock + Recovery", previews: [
-    { title: "Set 4-digit PIN", description: "App kholne ke liye apna private PIN set karein.", preview: "Enter new PIN · • • • • · Confirm PIN" },
-    { title: "Biometric lock", description: "Supported phones par fingerprint ya face unlock ka preview.", preview: "Fingerprint unlock · Device support check · Locked" },
-    { title: "Recovery code", description: "PIN bhoolne par recovery code se access wapas paane ka flow.", preview: "Recovery code · XXXX-XXXX · Keep it private" }
+  "pin-lock": { implemented: true, title: "Phone Lock (Biometric / Device Lock)", previews: [
+    { title: "Fingerprint / Face", description: "Supported phone par biometric verification se app unlock karein.", preview: "Fingerprint · Face authentication · Device verified" },
+    { title: "Screen-lock fallback", description: "Biometric unavailable hone par supported device credential / screen lock use hota hai.", preview: "Device credential · Screen lock · Unlock" },
+    { title: "No separate PIN / recovery", description: "KhataPro apna PIN ya recovery code store nahi karta; phone ka authentication use hota hai.", preview: "Phone authentication · No KhataPro PIN · No recovery code" }
   ]},
   "backup-restore": { implemented: true, title: "Backup Restore", previews: [
     { title: "Export JSON", description: "Current khata ka JSON backup banane ka preview; working export Settings mein available hai.", preview: "khatapro-backup.json · Export preview" },
@@ -46,27 +46,27 @@ export const featureRegistry: Record<string, FeatureConfig> = {
     { title: "Repeat reminder", description: "Weekly ya monthly repeat reminder ka preview.", preview: "Repeat · Weekly / Monthly · Enabled preview" },
     { title: "Reminder history", description: "Scheduled aur sent reminders ka record dekhein.", preview: "Upcoming · Sent · Reminder history" }
   ]},
-  "tip-jar": { implemented: false, title: "Tip Jar", previews: [
+  "tip-jar": { implemented: false, title: "Tip Jar (Pending)", previews: [
     { title: "Support KhataPro", description: "Optional support information ka preview.", preview: "Support KhataPro · Thank you!" },
     { title: "One-time tip", description: "Ek baar ka voluntary contribution flow.", preview: "One-time support · Optional · Preview only" },
     { title: "Thank-you note", description: "Support ke baad thank-you message ka preview.", preview: "Aapke support ke liye shukriya!" }
   ]},
-  "referral": { implemented: true, title: "Referral", previews: [
-    { title: "Invite link", description: "Doston ke saath app invite link share karein.", preview: "Your invite link · Copy / Share" },
-    { title: "Referral status", description: "Invited friends aur joined status ka preview.", preview: "Invited 3 · Joined 1 · Pending 2" },
-    { title: "Invite message", description: "KhataPro ke liye ready-to-share invite message.", preview: "Simple hisaab ke liye KhataPro try karein." }
+  "referral": { implemented: false, title: "Referral (Pending)", previews: [
+    { title: "Invite link", description: "Dedicated referral tracking abhi implement nahi hai; app ka normal Share App option alag hai.", preview: "Referral tracking · Not active" },
+    { title: "Referral status", description: "Invite aur joined-user status tracking available nahi hai.", preview: "Invited · Joined · Status not available" },
+    { title: "Invite message", description: "Referral attribution / rewards flow abhi available nahi hai.", preview: "Referral rewards · Not active" }
   ]},
   "hidden-promotion": { implemented: true, title: "Special Offers", previews: [
     { title: "New feature update", description: "App ke useful feature updates ka preview.", preview: "New update · What’s new in KhataPro" },
     { title: "Helpful tips", description: "Hisaab manage karne ke practical tips.", preview: "Daily tip · Keep your entries up to date" },
     { title: "Optional offers", description: "Relevant optional offers ko clearly label karke dikhayein.", preview: "Special offer · Details · Dismiss" }
   ]},
-  "global-referral": { implemented: false, title: "Global Referral Leaderboard", previews: [
+  "global-referral": { implemented: false, title: "Global Referral Leaderboard (Pending)", previews: [
     { title: "Global invite ranking", description: "Cross-device invite ranking needs a shared service; not available in local-only mode.", preview: "Global leaderboard · Coming soon" },
     { title: "Verified joined users", description: "Joined-user attribution requires online referral tracking.", preview: "Invited · Joined · Verified" },
     { title: "Referral rewards", description: "Reward tracking is not enabled; KhataPro remains free.", preview: "No paid plan · No reward claims" }
   ]},
-  "admob": { implemented: false, title: "AdMob", previews: [
+  "admob": { implemented: false, title: "AdMob (Not Integrated)", previews: [
     { title: "Banner placement", description: "Real AdMob needs a native Android app; this PWA only shows a demo preview.", preview: "Ad preview · Not active" },
     { title: "Native ad card", description: "Content ke beech native ad ka sample layout.", preview: "Sponsored · Sample card · Not active" },
     { title: "Ad-free layout", description: "Ads na hone par screen ka clean layout.", preview: "No ads · Clean KhataPro experience" }
