@@ -3620,3 +3620,30 @@ body:has(.app.theme-fresh) .app .setting-row input[type=checkbox] { accent-color
   .app .search { width:100% !important; margin-left:0 !important; margin-right:0 !important; }
   .customer-profile-overlay { padding-left:8px !important; padding-right:8px !important; }
 }
+
+
+/* KHATAPRO row separation: prevent adjacent list cards/rows from touching in either theme. */
+.app main > .person + .person {
+  margin-top: 9px !important;
+  border: 1px solid #E3E8E2 !important;
+  border-radius: 11px !important;
+  padding: 10px 11px !important;
+}
+.app main > .person {
+  border-bottom: 1px solid #E3E8E2 !important;
+}
+.app :is(.expense-list,.cash-list,.customer-list,.report-list,.report-detail-list,.category-report-list,.payment-list,.transaction-list,.customer-profile-history-list) {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 9px !important;
+}
+.app :is(.expense-list,.cash-list,.customer-list,.report-list,.report-detail-list,.category-report-list,.payment-list,.transaction-list,.customer-profile-history-list) > :is(div,article,button,.entry,.report-detail-row,.category-report-row,.report-payment-row) {
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+.app :is(.report-detail-row,.category-report-row,.report-payment-row,.expense-list > div,.cash-list > div,.transaction-list > div) {
+  border-radius: 10px !important;
+}
+body:has(.app.theme-fresh) .app main > .person + .person {
+  border-color: #DCEBF0 !important;
+}
