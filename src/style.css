@@ -3527,3 +3527,96 @@ body:has(.app.theme-fresh) :is(.customer-profile-overlay,.new-entry-overlay,.rem
 body:has(.app.theme-fresh) .app :is(input,textarea)::placeholder { color:#66899A !important; opacity:1 !important; }
 body:has(.app.theme-fresh) .app :is(input,select,textarea):focus { outline-color:#39A7B2 !important; }
 body:has(.app.theme-fresh) .app .setting-row input[type=checkbox] { accent-color:#168A9B !important; }
+
+
+/* KHATAPRO width/edge-cut fix — both themes, all app screens. */
+.app,
+.app main,
+.app main > * {
+  box-sizing:border-box !important;
+  min-width:0 !important;
+}
+.app {
+  width:100% !important;
+  max-width:760px !important;
+  overflow-x:clip !important;
+}
+.app main {
+  width:100% !important;
+  max-width:100% !important;
+  padding-left:16px !important;
+  padding-right:16px !important;
+}
+.app main > :is(.search,.person,.cash-panel,.expense-panel,.report-card,.report-summary,.self-ledger-panel,.simple-add-card,.add-action-card,.feature-card,.settings-group,.setting,.setting-row,.demo-card,.voice,.feature-working,.backup-reminder-card,.backup-safety-note,.customer-profile-history,.customer-profile-balance,.payment-qr-card) {
+  width:100% !important;
+  max-width:100% !important;
+  min-width:0 !important;
+  box-sizing:border-box !important;
+}
+.app main > .person,
+.app .person {
+  width:100% !important;
+  max-width:100% !important;
+  min-width:0 !important;
+}
+.app .search {
+  display:flex !important;
+  width:100% !important;
+  max-width:100% !important;
+  min-width:0 !important;
+  box-sizing:border-box !important;
+  margin-left:0 !important;
+  margin-right:0 !important;
+  overflow:visible !important;
+}
+.app .search input {
+  width:0 !important;
+  max-width:100% !important;
+  min-width:0 !important;
+  flex:1 1 0% !important;
+  box-sizing:border-box !important;
+}
+.app :is(input,select,textarea,button,.primary,.secondary) {
+  box-sizing:border-box !important;
+  max-width:100% !important;
+}
+.app :is(.cash-panel,.expense-panel,.report-card,.report-summary>div,.self-ledger-panel,.simple-add-card,.add-action-card,.feature-card,.settings-group,.setting,.setting-row,.demo-card,.voice,.feature-working,.backup-reminder-card,.backup-safety-note,.customer-profile-history,.customer-profile-balance,.profile-details,.balancebox,.payment-qr-card) {
+  min-width:0 !important;
+  width:100% !important;
+  max-width:100% !important;
+}
+.app :is(.cash-panel,.expense-panel,.report-card,.report-summary>div,.self-ledger-panel,.simple-add-card,.add-action-card,.feature-card,.settings-group,.setting,.setting-row,.demo-card,.voice,.feature-working,.backup-reminder-card,.backup-safety-note,.customer-profile-history,.customer-profile-balance,.profile-details,.balancebox,.payment-qr-card) > * {
+  min-width:0 !important;
+  max-width:100% !important;
+}
+.customer-profile-overlay {
+  box-sizing:border-box !important;
+  width:100% !important;
+  max-width:100% !important;
+  padding-left:12px !important;
+  padding-right:12px !important;
+}
+.customer-profile-overlay > .customer-profile-sheet {
+  box-sizing:border-box !important;
+  width:100% !important;
+  max-width:760px !important;
+  min-width:0 !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+}
+.customer-profile-sheet :is(.profile-heading,.profile-details,.contact-actions,.customer-profile-actions,.customer-profile-balance,.customer-profile-history-head,.customer-profile-history-list) {
+  width:100% !important;
+  max-width:100% !important;
+  min-width:0 !important;
+  box-sizing:border-box !important;
+}
+.customer-profile-sheet .customer-profile-history-list .entry {
+  width:100% !important;
+  max-width:100% !important;
+  box-sizing:border-box !important;
+}
+@media (max-width:480px) {
+  .app main { padding-left:12px !important; padding-right:12px !important; }
+  .app .search { width:100% !important; margin-left:0 !important; margin-right:0 !important; }
+  .customer-profile-overlay { padding-left:8px !important; padding-right:8px !important; }
+}
