@@ -2236,3 +2236,171 @@ header button,header a{min-width:44px;min-height:44px}
 .customer-profile-empty>svg{color:var(--kp-positive)}
 .customer-profile-empty>b{font-size:12px}
 .customer-profile-empty>small{font-size:10px;line-height:1.45;color:var(--kp-muted,#687568)}
+
+
+/* KHATAPRO — readability, fresh green and white page override */
+:root {
+  --kp-page: #FFFFFF;
+  --kp-brand: #287A3D;
+  --kp-brand-strong: #216A34;
+  --kp-brand-soft: #F0F8F0;
+  --kp-positive: #278347;
+  --kp-positive-soft: #EFF8F0;
+  --kp-text: #202820;
+  --kp-text-secondary: #4F5D50;
+  --kp-text-muted: #657267;
+  --kp-surface: #FFFFFF;
+  --kp-surface-soft: #F5FAF5;
+  --kp-border: #DCEBDD;
+  --kp-card: #FFFFFF;
+  --kp-card-green: #F1F8F1;
+  --kp-card-border: #DCEBDD;
+}
+html, body, #root, .app, .app > main,
+.reminder-overlay, .reminder-screen,
+.customer-profile-sheet, .new-entry-screen, .quick-customer-screen,
+.payment-qr-dialog, .report-income-dialog, .report-share-modal,
+.report-receipt-modal, .customer-bill-modal, .install-help-modal {
+  background-color: #FFFFFF !important;
+}
+.app > header {
+  background: #FFFFFF !important;
+  border-bottom-color: #E1EEE2 !important;
+}
+.app > nav.main-bottom-nav {
+  background: #FFFFFF !important;
+  border-top-color: #E1EEE2 !important;
+}
+.main-bottom-nav button.selected {
+  background: #F0F8F0 !important;
+  color: #287A3D !important;
+}
+.person, .setting, .setting-row, .report-card, .report-add-section,
+.cash-panel, .expense-panel, .self-ledger-panel, .my-expense-report,
+.category-report-card, .report-payment-card, .report-details-card,
+.simple-add-card, .add-action-card, .feature-card, .payment-qr-card,
+.backup-reminder-card, .backup-safety-note, .recycle-settings,
+.customer-report-card, .self-report-card, .totals > div,
+.home-totals > div, .report-summary > div {
+  background: #FFFFFF !important;
+  border-color: #E0EDE1 !important;
+}
+.search, .profile-details, .demo-mock, .setting-row select,
+.payment-inline, .reminder-meta > div, .selected-customer-strip,
+.report-card-head, .report-card-subsection, .settings-group,
+.entry-amount-wrap, .payment-qr-large, .customer-bill-preview,
+.empty, .customer-profile-empty {
+  background: #F5FAF5 !important;
+  border-color: #DFECDF !important;
+}
+.category-chip, .amount-chip, .date-chip,
+.secondary, .close, .snooze-options button {
+  background: #F4FAF4 !important;
+  border-color: #D9EAD9 !important;
+  color: #287A3D !important;
+}
+.category-chip.active, .category-chip.selected,
+.amount-chip.active, .date-chip.active, .seg .on {
+  background: #EAF6EB !important;
+  border-color: #BFDDBF !important;
+  color: #246F38 !important;
+}
+.primary, .logo, .mic, .main-bottom-nav .nav-add-button {
+  background: #287A3D !important;
+}
+.primary:hover, .primary:focus-visible {
+  background: #216A34 !important;
+}
+.brand strong, .about h2, .demo-name, .demo-modal-title,
+.eyebrow, .text-button, .demo-link, nav button.selected,
+.cash-heading strong, .report-cash > strong, .add-action b,
+.report-add-action b, .simple-add-card b {
+  color: #287A3D;
+}
+.feature-working, .balancebox, .cash-top, .recycle-settings .recycle-empty {
+  background: #F0F8F0 !important;
+  border-color: #D8EAD8 !important;
+  color: #287A3D !important;
+}
+.contact-wa, .reminder-whatsapp {
+  background: #287A3D !important;
+}
+
+/* Text-bearing controls and cards: allow wrapping and natural height. */
+.app button, .app a, .app [role="button"] {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+  line-height: 1.35;
+  height: auto;
+  min-width: 0;
+}
+.app button *, .app a *, .app [role="button"] * {
+  min-width: 0;
+  white-space: inherit;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+}
+.app input, .app select, .app textarea {
+  min-width: 0;
+  max-width: 100%;
+  text-overflow: clip;
+  line-height: 1.35;
+}
+.app :is(.simple-add-card, .add-action-card, .report-add-action,
+  .demo-card, .demo-mock, .feature-working, .setting, .setting-row,
+  .report-card, .report-details-card, .cash-panel, .expense-panel,
+  .payment-qr-card, .backup-reminder-card, .backup-safety-note,
+  .recycle-settings, .profile-details, .balancebox, .empty,
+  .customer-profile-empty, .reminder-person, .reminder-last,
+  .payment-inline) {
+  min-width: 0;
+  min-height: max-content;
+  height: auto;
+}
+.simple-add-card, .add-action-card, .report-add-action,
+.demo-card, .demo-mock, .feature-working {
+  overflow: visible !important;
+}
+.simple-add-card b, .simple-add-card small,
+.add-action-card b, .report-add-action b,
+.demo-card p, .demo-card b, .demo-card small,
+.setting b, .setting small, .setting-row label,
+.report-card b, .report-card small, .entry b, .entry small,
+.person b, .person small, .balance b, .balance small,
+.payment-qr-card strong, .payment-qr-card small,
+.install-app-copy, .install-app-copy b, .install-app-copy small,
+.customer-profile-history-list .entry strong,
+.customer-profile-history-list .entry .text-button,
+.category-report-row strong, .report-detail-row strong,
+.report-pending-head > strong, .expense-report-entry > span:last-child {
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  text-overflow: clip !important;
+  -webkit-line-clamp: unset !important;
+  line-clamp: unset !important;
+  height: auto;
+  max-height: none;
+}
+.main-bottom-nav button small {
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+}
+.settings-page .setting-row small {
+  white-space: normal !important;
+  width: auto;
+}
+.payment-qr-card > strong,
+.install-app-card .install-app-cta,
+.install-app-status {
+  white-space: normal !important;
+}
+.expense-report-table th, .expense-report-table td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.expense-report-entry-list {
+  overflow: visible;
+}
