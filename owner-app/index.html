@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b5e20"><meta name="referrer" content="no-referrer">
+<title>KhataPro Owner</title><link rel="manifest" href="./manifest.webmanifest">
+<style>
+:root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#203b24;background:#f3f7f0;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0;padding:18px 12px 36px}.wrap{max-width:760px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 18px}h1{font-size:23px;margin:0;color:#1b5e20}header small{display:block;color:#637661;margin-top:3px}
+.card{background:#fff;border:1px solid #dcebd8;border-radius:15px;padding:15px;margin:12px 0;box-shadow:0 2px 8px #1b5e200c}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:#f7fbf5;border:1px solid #e0eadc;border-radius:12px;padding:13px}.stat b{display:block;font-size:27px;color:#1b5e20}.stat span,.muted{font-size:12px;color:#667963}
+h2{font-size:16px;margin:0 0 12px;color:#245d28}label{display:block;font-size:12px;font-weight:700;color:#52664e;margin:10px 0 5px}
+input[type=text],input[type=url],textarea{width:100%;border:1px solid #cfe0c9;border-radius:9px;padding:11px;background:#fbfdf9;color:#203b24;font:inherit;font-size:14px}textarea{min-height:84px;resize:vertical}
+button{border:0;border-radius:9px;background:#2e7d32;color:white;font-weight:750;padding:11px 14px;font:inherit;font-size:13px;cursor:pointer}.secondary{background:#edf6e9;color:#245d28;border:1px solid #d8e8d1}.danger{background:#fff0ee;color:#a42c20;border:1px solid #f0d1cc}
+.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.row button{flex:1}.deal{border:1px solid #e1eadc;border-radius:11px;padding:10px;margin:9px 0;background:#fcfefb}.deal-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.deal-head b{font-size:13px}.deal input{margin-top:7px}
+.switch{display:flex;align-items:center;gap:10px;margin:12px 0}.switch input{width:20px;height:20px;accent-color:#2e7d32}
+.notice{padding:10px;border-radius:10px;background:#fff9e9;color:#725b22;font-size:12px;line-height:1.5}
+#status{font-size:12px;color:#52664e;min-height:18px;margin:8px 0}#error{color:#a42c20}.hidden{display:none!important}
+@media(max-width:400px){body{padding:12px 9px 28px}.card{padding:12px}.stat b{font-size:23px}}
+</style></head>
+<body><main class="wrap">
+<header><div><h1>KhataPro Owner</h1><small>Private control dashboard · No PIN / login</small></div><button class="secondary" id="refresh">Refresh</button></header>
+<div id="status">Connecting securely…</div><div id="error" class="notice hidden"></div>
+<section class="card"><h2>Usage</h2><div class="stats"><div class="stat"><b id="total">—</b><span>Total installs</span></div><div class="stat"><b id="active">—</b><span>Active in last 7 days</span></div></div><p class="muted" id="versions">App versions: —</p></section>
+<section class="card"><h2>UPI Support</h2><label for="upi">UPI ID</label><input id="upi" type="text" placeholder="shop@bank" autocomplete="off"><label for="upiName">Display name</label><input id="upiName" type="text" placeholder="KhataPro" autocomplete="off"></section>
+<section class="card"><h2>Advertisement</h2><label class="switch"><input id="adEnabled" type="checkbox"> Show Ad slot in User PWA</label><p class="muted">This controls the placeholder slot; no ad network is connected.</p></section>
+<section class="card"><h2>Deals</h2><div id="deals"></div><button class="secondary" id="addDeal">+ Add Deal</button></section>
+<section class="card"><h2>Broadcast Notice</h2><label for="notice">Notice shown in Bazaar</label><textarea id="notice" maxlength="1000" placeholder="Write a notice for all users…"></textarea><p class="muted">Clear the text to remove the notice.</p></section>
+<div class="row"><button id="save">Save & Publish Controls</button></div>
+<p class="muted">Owner link is the only access key. Keep it private. Anyone who has the link can change these controls.</p>
+</main>
+<script>
+const API="https://jqwdlblchqqcrvinoyav.supabase.co/functions/v1/khatapro-control";
+const KEY="sb_publishable_cyaaAbxB31nwI5GiUM9lhg_p_k-RVaH";
+let token=new URLSearchParams(location.hash.slice(1)).get("token")||sessionStorage.getItem("khatapro-owner-token")||"";
+if(token){sessionStorage.setItem("khatapro-owner-token",token);history.replaceState(null,"",location.pathname+location.search)}
+let config={upiId:"",upiName:"KhataPro",adEnabled:true,deals:[],notice:""};
+const $=id=>document.getElementById(id);
+function status(message,bad=false){$("status").textContent=message;$("status").style.color=bad?"#a42c20":"#52664e"}
+function showError(message){$("error").textContent=message;$("error").classList.remove("hidden")}
+function renderDeals(){const root=$("deals");root.replaceChildren();config.deals.forEach((deal,index)=>{const card=document.createElement("div");card.className="deal";const head=document.createElement("div");head.className="deal-head";const label=document.createElement("b");label.textContent="Deal "+(index+1);const remove=document.createElement("button");remove.className="danger";remove.textContent="Delete";remove.onclick=()=>{config.deals.splice(index,1);renderDeals()};head.append(label,remove);card.append(head);for(const [key,placeholder] of [["icon","🛍️"],["title","Deal title"],["description","Short description"],["url","https://…"]]){const input=document.createElement("input");input.type=key==="url"?"url":"text";input.placeholder=placeholder;input.value=deal[key]||"";input.dataset.key=key;input.addEventListener("input",()=>{deal[key]=input.value});card.append(input)}root.append(card)})}
+async function request(method="GET",body){const response=await fetch(API+"?action=owner",{method,headers:{apikey:KEY,authorization:"Bearer "+token,"content-type":"application/json"},body:body?JSON.stringify(body):undefined,cache:"no-store"});const data=await response.json();if(!response.ok)throw new Error(data.error||"Request failed");return data}
+function fill(data){$("total").textContent=data.totalUsers;$("active").textContent=data.activeUsers7d;$("versions").textContent="App versions: "+(data.appVersions?.join(", ")||"—");config=data.config||config;$("upi").value=config.upiId||"";$("upiName").value=config.upiName||"";$("adEnabled").checked=!!config.adEnabled;$("notice").value=config.notice||"";renderDeals();status("Synced · "+(data.updatedAt?new Date(data.updatedAt).toLocaleString():""))}
+async function refresh(){if(!token){showError("Private owner link token missing. Open the exact owner link provided by the project owner.");status("Not connected",true);return}try{showError("");fill(await request());}catch(e){showError("Access / network error: "+e.message);status("Could not sync",true)}}
+$("refresh").onclick=refresh;
+$("addDeal").onclick=()=>{config.deals.push({id:crypto.randomUUID(),icon:"🛍️",title:"",description:"",url:"https://"});renderDeals()};
+$("save").onclick=async()=>{if(!token)return;try{status("Publishing…");const next={upiId:$("upi").value.trim(),upiName:$("upiName").value.trim()||"KhataPro",adEnabled:$("adEnabled").checked,deals:config.deals,notice:$("notice").value.trim()};const data=await request("POST",{config:next});config=data.config;renderDeals();status("Published successfully. User PWA syncs on next online refresh.");await refresh()}catch(e){showError(e.message);status("Save failed",true)}};
+if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
+void refresh();
+</script></body></html>
