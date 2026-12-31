@@ -4062,3 +4062,20 @@ body:has(.app.theme-fresh) .app .search:focus-within {
   min-width: 0;
   flex: 1 1 auto;
 }
+
+
+/* KHATAPRO logo rupee mark — larger and precisely centered inside orange badge. */
+.app .logo b {
+  position: absolute !important;
+  inset: 0 !important;
+  margin: auto !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 26px !important;
+  height: 26px !important;
+  padding: 0 !important;
+  font-size: 15px !important;
+  line-height: 1 !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+}
