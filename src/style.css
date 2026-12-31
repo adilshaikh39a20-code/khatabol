@@ -4655,3 +4655,83 @@ body {
   border-top: 1px solid #E4EAE2 !important;
   box-shadow: none !important;
 }
+
+
+/* KHATAPRO My Accounts spacing + compact Simple History overflow menu. */
+.app .my-ledger-page > .my-ledger-summary {
+  margin: 0 0 12px !important;
+}
+.app .my-ledger-page > .wallet-quick-actions {
+  margin: 0 0 12px !important;
+}
+.app .my-ledger-page > .my-ledger-entries {
+  margin: 0 !important;
+}
+.app .my-ledger-page .my-ledger-entry-row {
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 8px !important;
+  position: relative !important;
+}
+.app .my-ledger-page .my-ledger-entry-row > span {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+.app .my-ledger-page .my-ledger-entry-row > strong {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+}
+.app .my-ledger-entry-menu {
+  position: relative !important;
+  flex: 0 0 32px !important;
+  width: 32px !important;
+  margin-left: 2px !important;
+}
+.app .my-ledger-entry-menu > summary {
+  display: grid !important;
+  place-items: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  border: 1px solid var(--kp-card-border, #DCE5D8) !important;
+  border-radius: 9px !important;
+  background: var(--kp-card-green, #F4F8F2) !important;
+  color: var(--kp-text, #20251F) !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  list-style: none !important;
+  cursor: pointer !important;
+}
+.app .my-ledger-entry-menu > summary::-webkit-details-marker { display: none !important; }
+.app .my-ledger-entry-menu-options {
+  position: absolute !important;
+  top: calc(100% + 5px) !important;
+  right: 0 !important;
+  z-index: 80 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  min-width: 112px !important;
+  padding: 5px !important;
+  border: 1px solid var(--kp-card-border, #DCE5D8) !important;
+  border-radius: 10px !important;
+  background: var(--kp-card, #FFFFFF) !important;
+  box-shadow: 0 5px 18px rgba(0,0,0,.16) !important;
+}
+.app .my-ledger-entry-menu-options > button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 7px !important;
+  width: 100% !important;
+  min-height: 34px !important;
+  padding: 7px 9px !important;
+  border: 0 !important;
+  border-radius: 7px !important;
+  background: transparent !important;
+  color: var(--kp-text, #20251F) !important;
+  font-size: 11px !important;
+  text-align: left !important;
+}
+.app .my-ledger-entry-menu-options > button.danger-text { color: var(--kp-negative, #C62828) !important; }
