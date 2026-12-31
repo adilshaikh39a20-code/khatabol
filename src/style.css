@@ -4388,3 +4388,34 @@ body {
   max-width: none !important;
   margin: 0 !important;
 }
+
+
+/* KHATAPRO three-tab navigation and Customers heading action. */
+.app nav.main-bottom-nav {
+  gap: 9px !important;
+  justify-content: stretch !important;
+}
+.app nav.main-bottom-nav > button {
+  flex: 1 1 0 !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+.app .customer-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.app .customer-heading-row .customer-add-button {
+  flex: 0 0 auto;
+  min-height: 38px;
+  padding: 8px 12px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+@media (max-width: 370px) {
+  .app .customer-heading-row { gap: 6px; }
+  .app .customer-heading-row .customer-add-button { padding: 7px 9px; font-size: 11px; }
+}
