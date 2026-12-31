@@ -113,6 +113,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: khatapro-security-audit-after-transitive-fixes
-          path: |\n            audit-report.json\n            audit-fix-plan.json
+          path: |
+            audit-report.json
+            audit-fix-plan.json
           if-no-files-found: error
           retention-days: 90
