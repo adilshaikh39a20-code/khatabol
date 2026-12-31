@@ -5619,3 +5619,19 @@ body {
 .app .home-ad-slot span{flex:1;min-width:0;font-size:13px;font-weight:750;line-height:1.4;overflow-wrap:anywhere;}
 .app .home-ad-slot b{flex:0 0 auto;color:#287334;font-size:11px;white-space:nowrap;}
 @media(max-width:380px){.app .home-ad-slot{gap:7px;padding:10px}.app .home-ad-slot span{font-size:12px}.app .home-ad-slot b{font-size:10px}}
+
+/* Ad and deal media polish — scoped to Home and Bazaar cards. */
+.app .home-ad-slot{display:flex;align-items:stretch;gap:0;overflow:hidden;padding:0;min-width:0;border:1px solid #d8bd70;border-radius:14px;background:linear-gradient(120deg,#e8f4e5 0%,#fff9e8 100%);color:#214d27;text-decoration:none;box-shadow:0 3px 12px rgba(27,94,32,.09);}
+.app .home-ad-image{display:block;flex:0 0 104px;width:104px;min-height:100%;max-height:124px;object-fit:cover;align-self:stretch;background:#edf3e9;}
+.app .home-ad-copy{display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:6px;padding:12px 13px;}
+.app .home-ad-copy small,.app .kamai-ad-slot>small{display:inline-flex;padding:4px 7px;border-radius:6px;background:#f3e4b7;color:#765817;font-size:9px;font-weight:850;letter-spacing:.05em;}
+.app .home-ad-copy span{font-size:13px;font-weight:750;line-height:1.45;overflow-wrap:anywhere;}
+.app .home-ad-copy b,.app .kamai-ad-button{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:7px 12px;border:1px solid #23652a;border-radius:8px;background:#2e7d32;color:#fff;font-size:11px;font-weight:800;text-decoration:none;}
+.app .kamai-ad-slot{align-items:stretch;gap:10px;min-height:0;padding:14px;border:1px solid #d8bd70;border-left:4px solid #2e7d32;border-radius:14px;background:linear-gradient(120deg,#e8f4e5 0%,#fff9e8 100%);text-align:left;box-shadow:0 3px 12px rgba(27,94,32,.08);}
+.app .kamai-ad-image{display:block;width:100%;height:150px;max-height:180px;object-fit:cover;object-position:center;border-radius:10px;background:#edf3e9;}
+.app .kamai-ad-content{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0;}
+.app .kamai-ad-content p{margin:0;color:#214d27;font-size:14px;font-weight:750;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap;}
+.app .kamai-ad-button{min-height:36px;padding:8px 14px;}
+.app .kamai-deal-image{width:100%;height:118px;min-height:118px;object-fit:cover;object-position:center;border-radius:9px;background:#edf3e9;}
+.app .kamai-image-fallback{align-items:center;justify-content:center;width:100%;height:118px;border:1px dashed #d8e3d2;border-radius:9px;background:#f3f7f0;}
+@media(max-width:380px){.app .home-ad-image{flex-basis:86px;width:86px;max-height:132px}.app .home-ad-copy{padding:10px;gap:5px}.app .home-ad-copy span{font-size:12px}.app .kamai-ad-slot{padding:11px}.app .kamai-ad-image{height:126px}}
