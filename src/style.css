@@ -1336,3 +1336,10 @@ body>.new-entry-overlay>.new-entry-screen>.entry-modal-head{
 .offline-banner{margin:8px 14px 0;padding:10px 14px;border:1px solid #d7a84b;border-radius:10px;background:#fff6df;color:#684b12;font-size:13px;font-weight:600;text-align:center}
 
 .storage-quota-banner{margin:8px 14px 0;padding:10px 14px;border:1px solid #d89b42;border-radius:10px;background:#fff0d5;color:#70440d;font-size:13px;font-weight:600;text-align:center}
+
+/* Customer-specific bill preview; isolated from the existing business report receipt. */
+.customer-bill-modal{max-width:760px!important;margin:auto!important;height:auto!important;max-height:100dvh!important;border-radius:16px!important;box-shadow:0 12px 40px rgba(0,0,0,.18)!important;background:#fff!important;color:#202820!important}
+.customer-bill-preview{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px;background:#f3f6f2;border:1px solid #e1e8df;border-radius:12px}
+.customer-bill-preview img{display:block;width:100%;max-width:520px;height:auto;background:#fff;object-fit:contain}
+.customer-bill-preview small{font-size:10px;color:#687568;overflow-wrap:anywhere}
+@media(max-width:600px){.customer-bill-modal{width:100%!important;max-width:none!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;border-radius:0!important}.customer-bill-preview{padding:5px}}
