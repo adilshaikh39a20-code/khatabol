@@ -4343,3 +4343,13 @@ body {
   padding-bottom: env(safe-area-inset-bottom, 0px) !important;
   box-sizing: border-box !important;
 }
+
+
+/* KHATAPRO header brand contrast — title and tagline on dark green header. */
+.app > header .brand strong {
+  color: #FFFFFF !important;
+}
+.app > header .brand small {
+  color: #FFFFFF !important;
+  opacity: 0.92;
+}
