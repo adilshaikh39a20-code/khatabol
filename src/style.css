@@ -1723,3 +1723,6 @@ button:disabled {
   color: #20251f;
   font-variant-numeric: tabular-nums;
 }
+
+.customer-profile-balance h2.green { color: #21833b; }
+.customer-profile-balance h2.red { color: #c62828; }
