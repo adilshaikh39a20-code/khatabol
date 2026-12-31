@@ -3794,3 +3794,85 @@ body:has(.app.theme-fresh) .app .search:focus-within {
 ) {
   border: 0 !important;
 }
+
+ 
+/* KHATAPRO multi-colour gradient borders — Mode 1 + Mode 2. */
+:where(.app, .customer-profile-overlay, .new-entry-overlay, .reminder-overlay, .payment-qr-dialog, .report-income-dialog, .report-share-modal, .report-receipt-modal, .customer-bill-modal, .install-help-modal, .overlay) :is(
+  .person, .entry, .search, .profile-details, .balancebox, .customer-profile-balance,
+  .customer-profile-history, .customer-profile-empty, .totals > div, .home-totals > div,
+  .self-home-summary > div, .self-ledger-summary > div, .my-ledger-summary > div,
+  .report-summary > div, .report-card, .report-add-section, .report-detail-row,
+  .category-report-row, .report-payment-row, .report-pending-head, .cash-panel,
+  .expense-panel, .self-ledger-panel, .my-expense-report, .category-report-card,
+  .report-payment-card, .report-details-card, .simple-add-card, .add-action-card,
+  .feature-card, .feature-working, .payment-qr-card, .payment-qr-large,
+  .customer-bill-preview, .backup-reminder-card, .backup-safety-note, .recycle-settings,
+  .customer-report-card, .self-report-card, .settings-group, .setting, .setting-row,
+  .demo-card, .demo-mock, .voice, .reminder-person, .reminder-last,
+  .reminder-meta > div, .reminder-balance, .payment-inline, .expense-report-empty,
+  .reports-period, .report-receipt-paper, .dialog, .sheet, .customer-profile-sheet,
+  .new-entry-screen, .quick-customer-screen, .reminder-screen
+) {
+  position: relative !important;
+  isolation: isolate !important;
+  border: 1.75px solid transparent !important;
+  box-sizing: border-box !important;
+}
+:where(.app, .customer-profile-overlay, .new-entry-overlay, .reminder-overlay, .payment-qr-dialog, .report-income-dialog, .report-share-modal, .report-receipt-modal, .customer-bill-modal, .install-help-modal, .overlay) :is(
+  .person, .entry, .search, .profile-details, .balancebox, .customer-profile-balance,
+  .customer-profile-history, .customer-profile-empty, .totals > div, .home-totals > div,
+  .self-home-summary > div, .self-ledger-summary > div, .my-ledger-summary > div,
+  .report-summary > div, .report-card, .report-add-section, .report-detail-row,
+  .category-report-row, .report-payment-row, .report-pending-head, .cash-panel,
+  .expense-panel, .self-ledger-panel, .my-expense-report, .category-report-card,
+  .report-payment-card, .report-details-card, .simple-add-card, .add-action-card,
+  .feature-card, .feature-working, .payment-qr-card, .payment-qr-large,
+  .customer-bill-preview, .backup-reminder-card, .backup-safety-note, .recycle-settings,
+  .customer-report-card, .self-report-card, .settings-group, .setting, .setting-row,
+  .demo-card, .demo-mock, .voice, .reminder-person, .reminder-last,
+  .reminder-meta > div, .reminder-balance, .payment-inline, .expense-report-empty,
+  .reports-period, .report-receipt-paper, .dialog, .sheet, .customer-profile-sheet,
+  .new-entry-screen, .quick-customer-screen, .reminder-screen
+)::after {
+  content: "";
+  position: absolute;
+  inset: -1.75px;
+  padding: 1.75px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #2E9B78 0%, #55A9D8 35%, #9A79D8 68%, #E5A45C 100%);
+  pointer-events: none;
+  z-index: 2;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+/* Keep text away from edges and allow long content to wrap instead of clipping. */
+:where(.app, .customer-profile-overlay, .new-entry-overlay, .reminder-overlay, .payment-qr-dialog, .report-income-dialog, .report-share-modal, .report-receipt-modal, .customer-bill-modal, .install-help-modal, .overlay) :is(
+  .person, .entry, .profile-details, .balancebox, .customer-profile-balance,
+  .customer-profile-history, .report-card, .report-detail-row, .category-report-row,
+  .report-payment-row, .cash-panel, .expense-panel, .self-ledger-panel,
+  .simple-add-card, .add-action-card, .feature-card, .feature-working,
+  .payment-qr-card, .customer-bill-preview, .backup-reminder-card,
+  .backup-safety-note, .setting, .setting-row, .demo-card, .demo-mock,
+  .voice, .reminder-person, .reminder-last, .reminder-balance, .payment-inline,
+  .dialog, .sheet, .customer-profile-sheet, .new-entry-screen, .quick-customer-screen,
+  .reminder-screen
+) {
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+  min-width: 0 !important;
+  overflow-wrap: anywhere;
+}
+:where(.app, .customer-profile-overlay, .new-entry-overlay, .reminder-overlay, .payment-qr-dialog, .report-income-dialog, .report-share-modal, .report-receipt-modal, .customer-bill-modal, .install-help-modal, .overlay) :is(
+  .person, .entry, .profile-details, .balancebox, .customer-profile-balance,
+  .customer-profile-history, .report-card, .report-detail-row, .category-report-row,
+  .report-payment-row, .cash-panel, .expense-panel, .self-ledger-panel,
+  .simple-add-card, .add-action-card, .feature-card, .feature-working,
+  .payment-qr-card, .customer-bill-preview, .backup-reminder-card,
+  .backup-safety-note, .setting, .setting-row, .demo-card, .demo-mock,
+  .voice, .reminder-person, .reminder-last, .reminder-balance, .payment-inline
+) > :is(p, span, small, strong, b, label, div) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
