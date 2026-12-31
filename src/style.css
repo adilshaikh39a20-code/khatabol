@@ -4334,3 +4334,13 @@ body:has(.app.theme-fresh) .app .search:focus-within {
 .app header {
   padding-top: max(28px, env(safe-area-inset-top, 0px)) !important;
 }
+
+
+/* KHATAPRO — seamless green safe-area/header surface; preserve existing layout and logo position. */
+.app {
+  background: linear-gradient(to bottom, #1B5E20 0, #1B5E20 112px, #F7F6F2 112px) !important;
+}
+.app > header {
+  background: #1B5E20 !important;
+  border-bottom-color: #1B5E20 !important;
+}
