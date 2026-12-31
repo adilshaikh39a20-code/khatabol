@@ -1326,9 +1326,9 @@ body>.new-entry-overlay>.new-entry-screen>.entry-modal-head{
 
 /* Report preview polish: centered action labels and optional UPI QR */
 .report-receipt-actions button{display:flex;align-items:center;justify-content:center!important;text-align:center!important;line-height:1.25;white-space:normal;min-width:0}
-.report-receipt-qr{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;width:fit-content;max-width:min(100%,220px);box-sizing:border-box;margin:16px 0 12px auto;padding:12px;border:1px solid #d5e5d5;border-radius:14px;background:#f7fbf7;text-align:center;break-inside:avoid;page-break-inside:avoid}
+.report-receipt-qr{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;width:fit-content;max-width:min(100%,220px);box-sizing:border-box;margin:16px 0 12px auto;padding:0;border:0;border-radius:0;background:transparent;text-align:center;break-inside:avoid;page-break-inside:avoid}
 .report-receipt-qr>b{color:#1b5e20;font-size:12px}
-.report-receipt-qr>img{display:block;width:148px;height:148px;max-width:100%;object-fit:contain;padding:7px;box-sizing:border-box;background:#fff;border:1px solid #e2e9e2;border-radius:10px}
+.report-receipt-qr>img{display:block;width:148px;height:148px;max-width:100%;object-fit:contain;padding:0;box-sizing:border-box;background:transparent;border:0;border-radius:0}
 .report-receipt-qr>strong{font-size:8.8px;line-height:1.35;overflow-wrap:anywhere;max-width:100%}
 .report-receipt-qr>small{font-size:8.8px;color:#69766a;overflow-wrap:anywhere}
 @media(max-width:360px){.report-receipt-qr{max-width:190px;padding:9px}.report-receipt-qr>img{width:132px;height:132px}}
