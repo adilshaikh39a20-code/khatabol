@@ -4324,3 +4324,13 @@ body:has(.app.theme-fresh) .app .search:focus-within {
   padding-bottom: env(safe-area-inset-bottom, 0px) !important;
   box-sizing: border-box !important;
 }
+
+
+/* KHATAPRO reliable Android status-bar clearance — 28px minimum even when safe-area env is zero. */
+.app {
+  padding-top: max(28px, env(safe-area-inset-top, 0px)) !important;
+}
+.app > header,
+.app header {
+  padding-top: max(28px, env(safe-area-inset-top, 0px)) !important;
+}
