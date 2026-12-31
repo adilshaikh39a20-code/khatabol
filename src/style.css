@@ -4207,3 +4207,68 @@ body:has(.app.theme-fresh) .app .search:focus-within {
   border-color: #2E7D32 !important;
   box-sizing: border-box !important;
 }
+
+
+/* KHATAPRO outer-frame audit fix — page shells stay frameless; inner cards retain their borders. */
+:where(
+  .app,
+  .customer-profile-overlay,
+  .new-entry-overlay,
+  .reminder-overlay,
+  .payment-qr-dialog,
+  .report-income-dialog,
+  .report-share-modal,
+  .report-receipt-modal,
+  .customer-bill-modal,
+  .install-help-modal,
+  .overlay,
+  .dialog,
+  .sheet,
+  .customer-profile-sheet,
+  .new-entry-screen,
+  .quick-customer-screen,
+  .reminder-screen
+) {
+  outline: 0 !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+:where(
+  .app,
+  .customer-profile-overlay,
+  .new-entry-overlay,
+  .reminder-overlay,
+  .payment-qr-dialog,
+  .report-income-dialog,
+  .report-share-modal,
+  .report-receipt-modal,
+  .customer-bill-modal,
+  .install-help-modal,
+  .dialog,
+  .sheet,
+  .customer-profile-sheet,
+  .new-entry-screen,
+  .quick-customer-screen,
+  .reminder-screen
+)::before,
+:where(
+  .app,
+  .customer-profile-overlay,
+  .new-entry-overlay,
+  .reminder-overlay,
+  .payment-qr-dialog,
+  .report-income-dialog,
+  .report-share-modal,
+  .report-receipt-modal,
+  .customer-bill-modal,
+  .install-help-modal,
+  .dialog,
+  .sheet,
+  .customer-profile-sheet,
+  .new-entry-screen,
+  .quick-customer-screen,
+  .reminder-screen
+)::after {
+  content: none !important;
+  display: none !important;
+}
