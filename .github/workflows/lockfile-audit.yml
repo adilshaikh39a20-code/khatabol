@@ -30,6 +30,10 @@ jobs:
       - name: Generate package lockfile
         run: npm install --package-lock-only
 
+      - name: Update Workbox build dependency tree (targeted security fix)
+        if: startsWith(github.event.head_commit.message, 'Fix: security - workbox-build')
+        run: npm update workbox-build --package-lock-only
+
       - name: Run npm security audit
         shell: bash
         run: npm audit --json > audit-report.json || true
