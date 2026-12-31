@@ -1332,3 +1332,5 @@ body>.new-entry-overlay>.new-entry-screen>.entry-modal-head{
 .report-receipt-qr>strong{font-size:11px;line-height:1.35;overflow-wrap:anywhere;max-width:100%}
 .report-receipt-qr>small{font-size:11px;color:#69766a;overflow-wrap:anywhere}
 @media(max-width:360px){.report-receipt-qr{max-width:190px;padding:9px}.report-receipt-qr>img{width:132px;height:132px}}
+
+.offline-banner{margin:8px 14px 0;padding:10px 14px;border:1px solid #d7a84b;border-radius:10px;background:#fff6df;color:#684b12;font-size:13px;font-weight:600;text-align:center}

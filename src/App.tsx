@@ -24,6 +24,8 @@ export default function App(){
  const [deferredInstallPrompt,setDeferredInstallPrompt]=useState<any>(null);
  const [appInstalled,setAppInstalled]=useState(()=>window.matchMedia?.('(display-mode: standalone)').matches===true||(navigator as any).standalone===true);
  const [installHelpOpen,setInstallHelpOpen]=useState(false);
+ const [isOnline,setIsOnline]=useState(()=>navigator.onLine);
+ useEffect(()=>{const onOnline=()=>setIsOnline(true);const onOffline=()=>setIsOnline(false);window.addEventListener('online',onOnline);window.addEventListener('offline',onOffline);return()=>{window.removeEventListener('online',onOnline);window.removeEventListener('offline',onOffline)}},[]);
  useEffect(()=>{
   const onBeforeInstallPrompt=(event:Event)=>{event.preventDefault();setDeferredInstallPrompt(event as any)};
   const onAppInstalled=()=>{setAppInstalled(true);setDeferredInstallPrompt(null);setInstallHelpOpen(false)};
@@ -232,6 +234,7 @@ export default function App(){
  const submitGuard=useRef(false);
 
  return <div className="app" dir={language==='ur'?'rtl':'ltr'}><header><div className="brand"><div className="logo"><BookOpen/><b>₹</b></div><div><strong>KhataPro</strong><small>{tr("Simple Hisaab, Har Roz")}</small></div></div></header>
+ {!isOnline&&<div className="offline-banner" role="status">{tr('Aap offline hain — data is device par safe hai.','You’re offline — data is still safe on this device.','آپ آف لائن ہیں — آپ کا ڈیٹا اس ڈیوائس پر محفوظ ہے۔')}</div>}
  {installHelpOpen&&<div className='install-help-backdrop' role='presentation' onClick={()=>setInstallHelpOpen(false)}><section className='install-help-modal' role='dialog' aria-modal='true' aria-labelledby='install-help-title' onClick={e=>e.stopPropagation()}>
  <button type='button' className='install-help-close' aria-label='Close' onClick={()=>setInstallHelpOpen(false)}>×</button>
  <h2 id='install-help-title'>Install KhataPro</h2><p>Chrome on Android:</p><ol><li>Tap the three-dot menu (⋮) in Chrome.</li><li>Choose <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Confirm the install prompt.</li></ol>

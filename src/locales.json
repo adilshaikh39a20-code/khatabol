@@ -555,7 +555,8 @@
     "Haath me Cash = abhi dukaan ke paas cash. Online / Bank me Paisa = UPI, Card aur Bank ka jama paisa.": "Cash at hand = cash currently with you. Online / Bank = money in UPI, card and bank.",
     "Bachat = Kul Aaya me se Kul Gaya ghata kar.": "Savings = Total In minus Total Out.",
     "Shuru ka Paisa = App shuru karne se pehle aapke paas jitna paisa tha.": "Starting Money = the money you already had before using the app.",
-    "QR ban raha hai...": "Generating QR..."
+    "QR ban raha hai...": "Generating QR...",
+    "Aap offline hain — data is device par safe hai.": "You’re offline — data is still safe on this device."
   },
   "ur": {
     "0": "0",
@@ -1162,7 +1163,8 @@
     "Haath me Cash = abhi dukaan ke paas cash. Online / Bank me Paisa = UPI, Card aur Bank ka jama paisa.": "ہاتھ میں نقد = اس وقت آپ کے پاس نقد رقم۔ آن لائن / بینک = UPI، کارڈ اور بینک میں رقم۔",
     "Bachat = Kul Aaya me se Kul Gaya ghata kar.": "بچت = کل آمد میں سے کل خرچ نکال کر۔",
     "Shuru ka Paisa = App shuru karne se pehle aapke paas jitna paisa tha.": "شروع کی رقم = ایپ شروع کرنے سے پہلے آپ کے پاس جتنی رقم تھی۔",
-    "QR ban raha hai...": "QR بنایا جا رہا ہے..."
+    "QR ban raha hai...": "QR بنایا جا رہا ہے...",
+    "Aap offline hain — data is device par safe hai.": "آپ آف لائن ہیں — آپ کا ڈیٹا اسی ڈیوائس پر محفوظ ہے۔"
   },
   "hi": {
     "0": "०",
@@ -1774,6 +1776,7 @@
     "Haath me Cash = abhi dukaan ke paas cash. Online / Bank me Paisa = UPI, Card aur Bank ka jama paisa.": "हाथ में कैश = अभी आपके पास नकद। ऑनलाइन / बैंक = UPI, कार्ड और बैंक में जमा पैसा।",
     "Bachat = Kul Aaya me se Kul Gaya ghata kar.": "बचत = कुल आया में से कुल गया घटाकर।",
     "Shuru ka Paisa = App shuru karne se pehle aapke paas jitna paisa tha.": "शुरू का पैसा = ऐप शुरू करने से पहले आपके पास जितना पैसा था।",
-    "QR ban raha hai...": "QR बनाया जा रहा है..."
+    "QR ban raha hai...": "QR बनाया जा रहा है...",
+    "Aap offline hain — data is device par safe hai.": "आप ऑफ़लाइन हैं — आपका डेटा इसी डिवाइस पर सुरक्षित है।"
   }
 }
