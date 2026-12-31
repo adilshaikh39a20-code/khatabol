@@ -1,4 +1,4 @@
-name: "Generate Lockfile + Audit"
+name: "KhataPro Strict Lockfile Security Audit"
 
 on:
   workflow_dispatch:
@@ -6,11 +6,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: write
-
-concurrency:
-  group: khatapro-lockfile-audit
-  cancel-in-progress: false
+  contents: read
 
 jobs:
   lockfile-and-audit:
@@ -19,44 +15,36 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          ref: main
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
 
-      - name: Generate package lockfile
-        run: npm install --package-lock-only
+      - name: Install exact lockfile dependencies
+        run: npm ci
 
-      - name: Run npm security audit
-        shell: bash
-        run: npm audit --json > audit-report.json || true
-
-      - name: Upload lockfile and audit report
-        uses: actions/upload-artifact@v4
-        with:
-          name: khatapro-lockfile-and-audit
-          path: |
-            package-lock.json
-            audit-report.json
-          if-no-files-found: error
-          retention-days: 90
-
-      - name: Commit and push package-lock.json
+      - name: Run strict npm security audit
+        id: audit
         shell: bash
         run: |
-          if [ ! -s package-lock.json ]; then
-            echo "package-lock.json was not generated or is empty."
-            exit 1
+          set +e
+          npm audit --json > audit-report.json
+          audit_status=$?
+          set -e
+          echo "exit_code=$audit_status" >> "$GITHUB_OUTPUT"
+          if [ "$audit_status" -ne 0 ]; then
+            echo "npm audit reported vulnerabilities. See the uploaded audit-report.json artifact."
+            exit "$audit_status"
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add package-lock.json
-          if git diff --cached --quiet; then
-            echo "package-lock.json is unchanged; no commit needed."
-          else
-            git commit -m "Add: package-lock.json for reproducible builds"
-            git push origin HEAD:main
-          fi
+          echo "npm audit passed."
+
+      - name: Upload audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: khatapro-lockfile-security-audit
+          path: audit-report.json
+          if-no-files-found: warn
+          retention-days: 90
