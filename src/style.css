@@ -5327,3 +5327,78 @@ body {
 .app[dir="rtl"] :is(.balance,.cash-top,.report-pending-head>strong) { text-align: end; }
 .app[dir="rtl"] :is(.primary,.secondary,.category-chip,.seg button) { direction: rtl; }
 .app[dir="rtl"] .install-help-modal { direction: rtl; text-align: start; }
+
+
+/* Mera Hisaab: keep the single history action menu above card boundaries. */
+.app .my-ledger-page,
+.app .my-ledger-page .my-ledger-entries,
+.app .my-ledger-page .my-ledger-entry-row {
+  overflow: visible !important;
+}
+.app .my-ledger-page .my-ledger-entries {
+  position: relative !important;
+  z-index: 1 !important;
+}
+.app .my-ledger-page .my-ledger-entry-row {
+  position: relative !important;
+  isolation: auto !important;
+}
+.app .my-ledger-page .my-ledger-entry-row:has(.my-ledger-entry-menu[open]) {
+  z-index: 30 !important;
+}
+.app .my-ledger-page .my-ledger-entry-menu {
+  position: relative !important;
+  z-index: 31 !important;
+}
+.app .my-ledger-page .my-ledger-entry-menu-options {
+  position: absolute !important;
+  z-index: 2147483000 !important;
+  top: calc(100% + 4px) !important;
+  right: 0 !important;
+  left: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 112px !important;
+  padding: 4px !important;
+  border: 1.2px solid #2E7D32 !important;
+  border-radius: 10px !important;
+  background: #FFFFFF !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  box-shadow: 0 6px 18px rgba(25,55,25,.18) !important;
+}
+.app .my-ledger-page .my-ledger-entry-menu-options button,
+.app .my-ledger-page .my-ledger-entry-menu-options button::before,
+.app .my-ledger-page .my-ledger-entry-menu-options button::after {
+  content: none !important;
+}
+.app .my-ledger-page .my-ledger-entry-menu-options button {
+  display: flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  width: 100% !important;
+  min-height: 36px !important;
+  margin: 0 !important;
+  padding: 7px 9px !important;
+  border: 0 !important;
+  border-radius: 7px !important;
+  background: #FFFFFF !important;
+  color: #294B2A !important;
+  font-size: 11px !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+  text-align: start !important;
+  box-shadow: none !important;
+}
+.app .my-ledger-page .my-ledger-entry-menu-options button + button {
+  border-top: 1px solid #EDF2EA !important;
+}
+.app .my-ledger-page .my-ledger-entry-menu-options button svg {
+  width: 14px !important;
+  height: 14px !important;
+  flex: 0 0 14px !important;
+}
+.app[dir="rtl"] .my-ledger-page .my-ledger-entry-menu-options {
+  right: auto !important;
+  left: 0 !important;
+}
