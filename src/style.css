@@ -2816,3 +2816,60 @@ body > .new-entry-overlay > .new-entry-screen,
   .app > nav.main-bottom-nav > button { padding-left: 0 !important; padding-right: 0 !important; }
   .app > nav.main-bottom-nav > button small { font-size: 8px !important; }
 }
+
+
+/* KHATAPRO Batch A — consistent typography, readable helper text, nav labels. */
+.app,
+.app *,
+.reminder-overlay,
+.reminder-overlay *,
+.customer-profile-overlay,
+.customer-profile-overlay *,
+.new-entry-overlay,
+.new-entry-overlay *,
+.payment-qr-dialog,
+.payment-qr-dialog *,
+.report-income-dialog,
+.report-income-dialog *,
+.report-share-modal,
+.report-share-modal *,
+.report-receipt-modal,
+.report-receipt-modal *,
+.customer-bill-modal,
+.customer-bill-modal *,
+.install-help-modal,
+.install-help-modal * {
+  font-family: Inter, sans-serif !important;
+}
+.app,
+.reminder-screen {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+.app small,
+.app .field-hint,
+.app .credit,
+.app .muted,
+.app .eyebrow,
+.app .demo-link,
+.app .demo-note,
+.app .photo-picker small,
+.app .setting-row small,
+.app .entry small,
+.app .pname small,
+.app .balance small,
+.app .install-app-copy small,
+.reminder-screen small,
+.reminder-screen .reminder-meta b {
+  font-size: max(11px, 1em) !important;
+  line-height: 1.35;
+}
+.app > nav.main-bottom-nav > button small {
+  font-size: 9.5px !important;
+  line-height: 1.2 !important;
+}
+@media (max-width: 380px) {
+  .app > nav.main-bottom-nav > button small {
+    font-size: 9.5px !important;
+  }
+}
