@@ -4082,3 +4082,11 @@ body:has(.app.theme-fresh) .app .search:focus-within {
   text-align: center !important;
   box-sizing: border-box !important;
 }
+
+
+/* KHATAPRO bottom navigation fit fix — all five buttons stay inside the bar. */
+.app nav.main-bottom-nav{display:flex!important;align-items:center!important;justify-content:space-around!important;box-sizing:border-box!important;overflow:visible!important;padding:6px 7px calc(6px + env(safe-area-inset-bottom))!important}
+.app nav.main-bottom-nav>button{flex:1 1 0!important;min-width:0!important;width:auto!important;height:54px!important;min-height:54px!important;max-height:54px!important;margin:0!important;padding:4px 1px!important;box-sizing:border-box!important;align-self:center!important;border-radius:11px!important;overflow:visible!important}
+.app nav.main-bottom-nav>.nav-add-button{flex:1 1 0!important;height:54px!important;min-height:54px!important;max-height:54px!important;margin:0!important;padding:4px 1px!important;border-radius:11px!important;box-shadow:none!important}
+.app nav.main-bottom-nav>button svg{flex:0 0 auto!important}
+.app nav.main-bottom-nav>button small{display:block!important;line-height:1.15!important;max-width:100%!important;overflow:visible!important}
