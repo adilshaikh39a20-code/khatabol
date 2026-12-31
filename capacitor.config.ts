@@ -5,7 +5,7 @@ const config: CapacitorConfig = {
   appName: 'KhataPro',
   webDir: 'dist',
   plugins: {
-    StatusBar: { backgroundColor: '#1B5E20', style: 'LIGHT' },
+    StatusBar: { overlaysWebView: false, backgroundColor: '#1B5E20', style: 'LIGHT' },
     SplashScreen: { launchShowDuration: 1500, launchAutoHide: true, backgroundColor: '#F7F6F2', showSpinner: false }
   }
 };
