@@ -3046,3 +3046,28 @@ body > .new-entry-overlay > .new-entry-screen,
   min-width: 20px !important;
   min-height: 20px !important;
 }
+
+
+/* KHATAPRO Batch D — uniform section headings, card edges and Urdu text sizing. */
+:where(.app, .customer-profile-overlay, .new-entry-overlay, .reminder-screen, .payment-qr-dialog, .report-income-dialog, .report-share-modal, .report-receipt-modal, .customer-bill-modal, .install-help-modal)
+:is(.section h2, .reports-page-head h1, .report-card-head h2, .report-add-heading h2, .settings-page .settings-group-title, .customer-profile-sheet .profile-heading h2, .new-entry-screen .entry-modal-head h2, .reminder-screen h2, .reminder-screen h3) {
+  font-size: 16px !important;
+  line-height: 1.3 !important;
+  font-weight: 600 !important;
+  color: #202820 !important;
+}
+:where(.app, .customer-profile-overlay, .new-entry-overlay, .reminder-screen, .payment-qr-dialog, .report-income-dialog, .report-share-modal, .report-receipt-modal, .customer-bill-modal, .install-help-modal)
+:is(.home-totals > div, .self-home-summary > div, .self-ledger-summary > div, .my-ledger-summary > div, .report-summary > div, .report-card, .report-add-section, .simple-add-card, .add-action-card, .feature-card, .cash-panel, .expense-panel, .self-ledger-panel, .settings-group, .setting, .setting-row, .profile-details, .balancebox, .payment-qr-card, .backup-reminder-card, .backup-safety-note, .customer-profile-empty, .customer-profile-history, .customer-profile-balance) {
+  border: 1px solid #E4E7E4 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+.app[dir="rtl"] :is(
+  .section h2, .reports-page-head h1, .report-card-head h2,
+  .report-add-heading h2, .profile-heading h2, .setting b,
+  .setting small, .pname b, .pname small, .balance b, .balance small,
+  .profile-details p, .entry b, .entry small, .dialog label,
+  .field-hint, .muted, .empty p
+) {
+  font-size: calc(1em + 1px) !important;
+}
