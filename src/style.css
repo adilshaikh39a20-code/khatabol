@@ -5189,3 +5189,31 @@ body {
   outline: 0 !important;
   box-shadow: none !important;
 }
+
+
+/* KHATAPRO — remove the outer page/content frame; keep inner primary cards intact. */
+.app,
+.app > main,
+.app > main > .my-ledger-page,
+.app > main > .settings-page,
+.app > main > .reports-page {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+.app::before,
+.app::after,
+.app > main::before,
+.app > main::after,
+.app > main > .my-ledger-page::before,
+.app > main > .my-ledger-page::after,
+.app > main > .settings-page::before,
+.app > main > .settings-page::after,
+.app > main > .reports-page::before,
+.app > main > .reports-page::after {
+  content: none !important;
+  display: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
