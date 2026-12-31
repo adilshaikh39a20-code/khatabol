@@ -4372,3 +4372,19 @@ body {
 @media (max-width: 340px) {
   .app .wallet-quick-actions { grid-template-columns: 1fr; }
 }
+
+
+/* KHATAPRO four-tab bottom navigation — equal widths with consistent gaps. */
+.app nav.main-bottom-nav {
+  display: flex !important;
+  justify-content: stretch !important;
+  gap: 9px !important;
+}
+.app nav.main-bottom-nav > button,
+.app nav.main-bottom-nav > .nav-add-button {
+  flex: 1 1 0 !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
