@@ -5602,3 +5602,12 @@ body {
 .app .kamai-notice-card p{margin:10px 0 0;color:#4b573f;white-space:pre-wrap;overflow-wrap:anywhere;}
 .app .kamai-support-link{display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:42px;}
 .app .kamai-deals-grid a{overflow-wrap:anywhere;}
+
+/* Bazaar live owner-config fields */
+.app .kamai-ad-link{display:flex;flex-direction:column;align-items:center;gap:8px;color:#245d28;text-decoration:none;font-size:15px;font-weight:800;overflow-wrap:anywhere}
+.app .kamai-ad-link span{color:#267b30;font-size:10px}
+.app .kamai-deals-grid a.kamai-deal-top-pick{border-color:#d5b45e;background:#fffdf5}
+.app .kamai-deal-image{display:block;width:100%;height:104px;object-fit:cover;border-radius:8px;background:#f2f5ef}
+.app .kamai-deal-emoji{font-size:25px;line-height:1.2}
+.app .kamai-deals-grid a em{align-self:flex-start;padding:3px 7px;border-radius:20px;background:#fff0c9;color:#805b13;font-size:8px;font-style:normal;font-weight:800;letter-spacing:.03em}
+.app .kamai-deal-price{color:#1b5e20;font-size:12px}
