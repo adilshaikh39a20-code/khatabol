@@ -4049,3 +4049,16 @@ body:has(.app.theme-fresh) .app .search:focus-within {
     line-height: 1.35 !important;
   }
 }
+
+
+/* Share App button — Settings only. */
+.app .settings-page .share-app-setting {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 9px;
+  text-align: left;
+}
+.app .settings-page .share-app-setting > span {
+  min-width: 0;
+  flex: 1 1 auto;
+}
