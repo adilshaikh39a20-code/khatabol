@@ -4492,3 +4492,15 @@ body {
 .new-entry-screen .new-entry-footer .primary.full:disabled {
   opacity: .55 !important;
 }
+
+
+/* KHATAPRO date picker readability — use the app's light surface and dark text. */
+.new-entry-screen input[type="date"],
+.new-entry-screen select,
+.dialog input[type="date"],
+.dialog select {
+  color-scheme: light !important;
+  color: #20251F !important;
+  background-color: #FFFFFF !important;
+  border-color: #2E7D32 !important;
+}
