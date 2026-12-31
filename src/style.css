@@ -4419,3 +4419,55 @@ body {
   .app .customer-heading-row { gap: 6px; }
   .app .customer-heading-row .customer-add-button { padding: 7px 9px; font-size: 11px; }
 }
+
+/* KHATAPRO final responsive pass: three equal nav items and reachable report sharing. */
+.app nav.main-bottom-nav > button {
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 5px 2px;
+  overflow: visible;
+}
+.app nav.main-bottom-nav > button small {
+  display: block;
+  max-width: 100%;
+  font-size: 9px;
+  line-height: 1.2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.app .customer-heading-row > div {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.app .customer-heading-row .customer-add-button {
+  flex: 0 1 auto;
+  max-width: 52%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+  text-align: center;
+}
+.app .reports-page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.app .reports-page-head > div { min-width: 0; flex: 1 1 150px; }
+.app .report-open-share {
+  flex: 0 1 auto;
+  min-height: 40px;
+  padding: 9px 12px;
+  white-space: normal;
+  line-height: 1.2;
+}
+@media (max-width: 370px) {
+  .app nav.main-bottom-nav { gap: 6px !important; }
+  .app nav.main-bottom-nav > button small { font-size: 8.5px; }
+  .app .customer-heading-row { gap: 6px; }
+  .app .customer-heading-row .customer-add-button { max-width: 55%; padding: 7px 8px; font-size: 10.5px; }
+  .app .reports-page-head { align-items: stretch; }
+  .app .report-open-share { flex: 1 1 100%; }
+}
