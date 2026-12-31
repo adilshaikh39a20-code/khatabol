@@ -577,7 +577,9 @@
     "Is customer ka pending amount nahi hai, QR nahi banega.": "This customer has no pending amount, so a payment QR cannot be created.",
     "Customer bill nahi ban saka. Dobara try karein.": "Could not generate the customer bill. Please try again.",
     "Bill download nahi hua.": "Bill could not be downloaded.",
-    "Bill image download ho gayi. WhatsApp mein image attach karein.": "Bill image downloaded. Attach it in WhatsApp."
+    "Bill image download ho gayi. WhatsApp mein image attach karein.": "Bill image downloaded. Attach it in WhatsApp.",
+    "Mujhe lena hai (Customer se)": "To take from customer",
+    "Mujhe dena hai (Customer ko)": "To give to customer"
   },
   "ur": {
     "0": "0",
@@ -1206,7 +1208,9 @@
     "Is customer ka pending amount nahi hai, QR nahi banega.": "اس گاہک کی کوئی بقایا رقم نہیں، اس لیے QR نہیں بنے گا۔",
     "Customer bill nahi ban saka. Dobara try karein.": "گاہک کا بل نہیں بن سکا، دوبارہ کوشش کریں۔",
     "Bill download nahi hua.": "بل ڈاؤن لوڈ نہیں ہو سکا۔",
-    "Bill image download ho gayi. WhatsApp mein image attach karein.": "بل کی تصویر ڈاؤن لوڈ ہو گئی۔ واٹس ایپ میں منسلک کریں۔"
+    "Bill image download ho gayi. WhatsApp mein image attach karein.": "بل کی تصویر ڈاؤن لوڈ ہو گئی۔ واٹس ایپ میں منسلک کریں۔",
+    "Mujhe lena hai (Customer se)": "گاہک سے وصول کرنا ہے",
+    "Mujhe dena hai (Customer ko)": "گاہک کو ادا کرنا ہے"
   },
   "hi": {
     "0": "०",
@@ -1840,6 +1844,8 @@
     "Is customer ka pending amount nahi hai, QR nahi banega.": "इस ग्राहक की कोई बाकी रकम नहीं है, QR नहीं बनेगा।",
     "Customer bill nahi ban saka. Dobara try karein.": "ग्राहक बिल नहीं बन सका। दोबारा कोशिश करें।",
     "Bill download nahi hua.": "बिल डाउनलोड नहीं हुआ।",
-    "Bill image download ho gayi. WhatsApp mein image attach karein.": "बिल की इमेज डाउनलोड हो गई। WhatsApp में अटैच करें।"
+    "Bill image download ho gayi. WhatsApp mein image attach karein.": "बिल की इमेज डाउनलोड हो गई। WhatsApp में अटैच करें।",
+    "Mujhe lena hai (Customer se)": "ग्राहक से लेना है",
+    "Mujhe dena hai (Customer ko)": "ग्राहक को देना है"
   }
 }
