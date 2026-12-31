@@ -20,7 +20,7 @@ button{border:0;border-radius:9px;background:#2e7d32;color:white;font-weight:750
 @media(max-width:400px){body{padding:12px 9px 28px}.card{padding:12px}.stat b{font-size:23px}}
 </style></head>
 <body><main class="wrap">
-<header><div><h1>KhataPro Owner</h1><small>Private control dashboard · No PIN / login</small></div><button class="secondary" id="refresh">Refresh</button></header>
+<header><div><h1>KhataPro Owner</h1><small>Private control dashboard · No PIN / login</small></div><div class="row"><button id="installApp">Install Owner App</button><button class="secondary" id="refresh">Refresh</button></div></header>
 <div id="status">Connecting securely…</div><div id="error" class="notice hidden"></div>
 <section class="card"><h2>Usage</h2><div class="stats"><div class="stat"><b id="total">—</b><span>Total installs</span></div><div class="stat"><b id="active">—</b><span>Active in last 7 days</span></div></div><p class="muted" id="versions">App versions: —</p></section>
 <section class="card"><h2>UPI Support</h2><label for="upi">UPI ID</label><input id="upi" type="text" placeholder="shop@bank" autocomplete="off"><label for="upiName">Display name</label><input id="upiName" type="text" placeholder="KhataPro" autocomplete="off"></section>
@@ -37,6 +37,13 @@ let token=new URLSearchParams(location.hash.slice(1)).get("token")||sessionStora
 if(token){sessionStorage.setItem("khatapro-owner-token",token);history.replaceState(null,"",location.pathname+location.search)}
 let config={upiId:"",upiName:"KhataPro",adEnabled:true,deals:[],notice:""};
 const $=id=>document.getElementById(id);
+let installPrompt=null;
+const installButton=$("installApp");
+const isInstalled=()=>window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+if(isInstalled()){installButton.classList.add("hidden")}
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();installPrompt=event;if(!isInstalled()){installButton.classList.remove("hidden");installButton.textContent="Install Owner App"}});
+window.addEventListener("appinstalled",()=>{installPrompt=null;installButton.classList.add("hidden");status("Owner App installed successfully.")});
+installButton.onclick=async()=>{if(isInstalled()){installButton.classList.add("hidden");return}if(!installPrompt){status("Install guide: Chrome menu (⋮) → Install app / Add to Home screen.");return}installPrompt.prompt();const choice=await installPrompt.userChoice;installPrompt=null;if(choice.outcome==="accepted"){installButton.classList.add("hidden");status("Owner App installation started.")}else{status("Install cancelled. Tap Install Owner App to try again.")}};
 function status(message,bad=false){$("status").textContent=message;$("status").style.color=bad?"#a42c20":"#52664e"}
 function showError(message){$("error").textContent=message;$("error").classList.remove("hidden")}
 function renderDeals(){const root=$("deals");root.replaceChildren();config.deals.forEach((deal,index)=>{const card=document.createElement("div");card.className="deal";const head=document.createElement("div");head.className="deal-head";const label=document.createElement("b");label.textContent="Deal "+(index+1);const remove=document.createElement("button");remove.className="danger";remove.textContent="Delete";remove.onclick=()=>{config.deals.splice(index,1);renderDeals()};head.append(label,remove);card.append(head);for(const [key,placeholder] of [["icon","🛍️"],["title","Deal title"],["description","Short description"],["url","https://…"]]){const input=document.createElement("input");input.type=key==="url"?"url":"text";input.placeholder=placeholder;input.value=deal[key]||"";input.dataset.key=key;input.addEventListener("input",()=>{deal[key]=input.value});card.append(input)}root.append(card)})}
