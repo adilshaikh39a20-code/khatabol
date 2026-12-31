@@ -2046,3 +2046,133 @@ html,body,#root,.app{background:var(--kp-page)}
 .app[dir="rtl"] .icon-arrow {
   transform: scaleX(-1);
 }
+
+
+/* Batch 2: targeted MED responsive and touch-size corrections only. */
+/* 1. Preserve semantic report summary tints over alternating-card styling. */
+.reports-page .report-card .report-summary > div:has(.green),
+.reports-page .report-summary > div:has(.green) {
+  background: var(--kp-positive-soft);
+  border-color: #C9DFC7;
+}
+.reports-page .report-card .report-summary > div:has(.red),
+.reports-page .report-summary > div:has(.red) {
+  background: var(--kp-negative-soft);
+  border-color: #EBCFCB;
+}
+.reports-page .report-card .report-summary > div:has(.amber),
+.reports-page .report-summary > div:has(.amber) {
+  background: var(--kp-warning-soft);
+  border-color: #EAD9A9;
+}
+
+/* 2. Prevent Settings rows and actions from crowding narrow screens. */
+.settings-page .setting-row {
+  min-width: 0;
+  gap: 8px;
+}
+.settings-page .setting-row label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.settings-page .setting-row select {
+  max-width: 100%;
+  min-width: 0;
+}
+.settings-page .setting-actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.settings-page .setting-actions button {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 340px) {
+  .settings-page .setting-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 3. Keep Customer Profile actions readable and comfortably tappable. */
+.customer-profile-sheet .customer-profile-actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.customer-profile-sheet .customer-profile-actions .secondary {
+  min-width: 0;
+  min-height: 44px;
+  padding: 7px 6px;
+  font-size: 11px;
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 360px) {
+  .customer-profile-sheet .customer-profile-actions .secondary {
+    font-size: 10px;
+  }
+}
+
+/* 4. Increase expense/category and amount chips to a consistent touch target. */
+.expense-panel .expense-category-chips .category-chip,
+.expense-panel .amount-chips .category-chip,
+.new-entry-screen .expense-category-chips .category-chip,
+.new-entry-screen .amount-chips .category-chip {
+  min-height: 44px;
+  padding-top: 9px;
+  padding-bottom: 9px;
+}
+
+/* 5–6. Reminder snooze and pause controls meet the 44px touch target. */
+.snooze-options button {
+  min-height: 44px;
+}
+.pause-reminder {
+  min-height: 44px;
+}
+
+/* 7. Reports period tabs meet the 44px touch target. */
+.reports-page .reports-period .period-tabs button {
+  min-height: 44px;
+  padding-top: 9px;
+  padding-bottom: 9px;
+}
+
+/* 8–9. Keep Mera Hisaab history actions and long values within narrow rows. */
+.self-entry-row {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+}
+.self-entry-row > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.self-entry-row strong {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: end;
+}
+.self-entry-row .text-button {
+  min-width: 0;
+  min-height: 36px;
+  padding: 6px 5px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 380px) {
+  .self-entry-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+  .self-entry-row > div {
+    grid-column: 1;
+  }
+  .self-entry-row > strong {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .self-entry-row .text-button {
+    grid-column: auto;
+    justify-self: start;
+  }
+}
