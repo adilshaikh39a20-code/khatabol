@@ -3092,3 +3092,31 @@ html, body, #root, .app, .app > main,
   border: 1.1px solid #2E7D32 !important;
   box-sizing: border-box !important;
 }
+
+
+/* KHATAPRO — non-Home pages and Add/Modal primary surfaces: one green outline only.
+   Home/Customers and Customer Profile are deliberately excluded; nested controls stay flat. */
+:where(.my-ledger-page, .settings-page, .reports-page,
+  .new-entry-overlay, .overlay, .fullpage-modal-overlay,
+  .report-share-overlay, .payment-qr-dialog, .install-help-backdrop) :is(
+  .new-entry-screen, .dialog, .sheet, .report-share-modal,
+  .report-receipt-modal, .report-receipt-paper, .payment-qr-card,
+  .customer-bill-preview, .install-help-modal
+) {
+  border: 1.1px solid #2E7D32 !important;
+  border-radius: 12px !important;
+  box-sizing: border-box !important;
+  box-shadow: none !important;
+}
+/* Keep modal internals, fields and action rows from forming nested/double boxes. */
+:where(.new-entry-overlay, .overlay, .fullpage-modal-overlay,
+  .report-share-overlay, .payment-qr-dialog, .install-help-backdrop) :is(
+  .report-share-head, .report-share-body, .report-share-period,
+  .report-share-checks > label, .report-share-select,
+  .report-share-footer, .report-receipt-actions,
+  .report-card-head, .report-card-subsection,
+  .setting-row, .setting-note, .photo-picker, .photo-actions
+) {
+  outline: 0 !important;
+  box-shadow: none !important;
+}
