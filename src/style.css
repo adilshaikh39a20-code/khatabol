@@ -3876,3 +3876,65 @@ body:has(.app.theme-fresh) .app .search:focus-within {
   min-width: 0;
   overflow-wrap: anywhere;
 }
+
+
+/* KHATAPRO spacing audit fix — separate adjacent cards and rows in both themes. */
+/* Customer list: keep a full 9px gap, including the first row after search. */
+.app main > .search + .person,
+.app main > .person + .person,
+.app .reminder-screen > .person + .person {
+  margin-top: 9px !important;
+}
+.app :is(.customer-list,.expense-list,.cash-list,.report-list,.report-detail-list,.category-report-list,.payment-list,.transaction-list,.customer-profile-history-list) {
+  gap: 9px !important;
+}
+
+/* Summary grids and report sections. */
+.app :is(.totals,.home-totals,.self-home-summary,.self-ledger-summary,.my-ledger-summary,.report-summary) {
+  gap: 9px !important;
+}
+.app .reports-page {
+  gap: 9px !important;
+}
+.app .reports-page > .report-card + .report-card {
+  margin-top: 9px !important;
+}
+
+/* Detail rows that sit inside a single report card. */
+.app .report-details-card .report-detail-row + .report-detail-row,
+.app .report-payment-card .report-payment-row + .report-payment-row,
+.app .category-report-card .category-report-row + .category-report-row,
+.app .report-customer-pending .report-pending-customer + .report-pending-customer {
+  margin-top: 9px !important;
+}
+
+/* Settings groups and their individual rows. */
+.app .settings-page .settings-group {
+  margin-bottom: 9px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 9px !important;
+}
+.app .settings-page :is(.setting,.setting-row) {
+  margin-top: 0 !important;
+}
+.app .settings-page :is(.setting,.setting-row) + :is(.setting,.setting-row) {
+  margin-top: 9px !important;
+}
+.app .settings-page .setting-actions {
+  gap: 9px !important;
+}
+
+/* Add page cards and profile sections. */
+.app .simple-add-grid {
+  gap: 9px !important;
+}
+.app .add-page :is(.simple-add-card,.add-action-card,.feature-card,.demo-card) + :is(.simple-add-card,.add-action-card,.feature-card,.demo-card) {
+  margin-top: 9px !important;
+}
+.app .customer-profile-sheet {
+  gap: 9px !important;
+}
+.app .customer-profile-sheet .customer-profile-actions {
+  gap: 9px !important;
+}
