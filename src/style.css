@@ -4615,3 +4615,33 @@ body {
   outline:0 !important;
   box-shadow:none !important;
 }
+
+
+/* KHATAPRO My Accounts: balance cards are direct grid children; no outer wrapper/frame. */
+.app .my-ledger-page .my-ledger-summary > .my-ledger-balance-card {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  grid-column:auto !important;
+  min-width:0 !important;
+  min-height:70px !important;
+  margin:0 !important;
+  padding:10px 11px !important;
+  border:1.1px solid #B58A2A !important;
+  border-radius:12px !important;
+  outline:0 !important;
+  background:#FFFFFF !important;
+  box-shadow:0 2px 7px rgba(30,65,31,.06) !important;
+}
+.app .my-ledger-page .my-ledger-summary > .my-ledger-balance-card::before,
+.app .my-ledger-page .my-ledger-summary > .my-ledger-balance-card::after {
+  content:none !important;
+  display:none !important;
+}
+@media(max-width:360px) {
+  .app .my-ledger-page .my-ledger-summary > .my-ledger-balance-card {
+    min-height:65px !important;
+    padding:9px !important;
+  }
+}
