@@ -1726,3 +1726,145 @@ button:disabled {
 
 .customer-profile-balance h2.green { color: #21833b; }
 .customer-profile-balance h2.red { color: #c62828; }
+
+
+/* KHATAPRO COLOUR SYSTEM — unified semantic + brand palette */
+:root {
+  --kp-brand: #1B5E20;
+  --kp-brand-strong: #174B1B;
+  --kp-brand-soft: #EAF3E8;
+  --kp-positive: #21833B;
+  --kp-positive-soft: #EAF5EC;
+  --kp-negative: #C62828;
+  --kp-negative-soft: #FFF0EE;
+  --kp-warning: #A76508;
+  --kp-warning-soft: #FFF5DF;
+  --kp-neutral: #263228;
+  --kp-text: #20251F;
+  --kp-text-secondary: #586154;
+  --kp-text-muted: #737D70;
+  --kp-surface: #FFFFFF;
+  --kp-surface-soft: #F7F8F4;
+  --kp-border: #E1E7DF;
+  --kp-overlay: rgba(16, 24, 16, .58);
+}
+
+/* Brand and primary actions */
+.brand strong, .about h2, .demo-name, .demo-modal-title,
+.eyebrow, .text-button, .demo-link,
+nav button.selected { color: var(--kp-brand); }
+.logo, .primary, .mic { background: var(--kp-brand); color: #fff; }
+.primary:hover, .primary:focus-visible { background: var(--kp-brand-strong); }
+nav button.selected { font-weight: 700; }
+
+/* Shared semantic colours: use one meaning across every screen */
+.green, .positive, .amount-positive, .income-amount, .profit-amount,
+.cash-in, .jama, .received, .to-receive, .balance-positive {
+  color: var(--kp-positive) !important;
+}
+.red, .negative, .amount-negative, .expense-amount, .loss-amount,
+.cash-out, .diya, .given, .to-pay, .balance-negative, .danger-text,
+.photo-error, .field-error {
+  color: var(--kp-negative) !important;
+}
+.amber, .warning, .pending, .backup-due, .demo-badge {
+  color: var(--kp-warning);
+}
+.demo-badge { background: var(--kp-warning-soft); }
+
+/* Neutral zero and supporting text */
+.zero, .neutral, .balance-zero { color: var(--kp-neutral) !important; }
+.muted, .credit, footer, .field-hint, .photo-picker small,
+.setting-row small, .profile-heading small, .entry small {
+  color: var(--kp-text-muted);
+}
+body, .app, .setting, .person, .dialog, .sheet { color: var(--kp-text); }
+
+/* Calm white/off-white surfaces and consistent borders */
+body, .reminder-overlay { background: var(--kp-surface-soft); }
+header, nav, .totals div, .sheet, .dialog, .setting,
+.setting-row, .cash-panel, .expense-panel, .voice, .demo-card {
+  background-color: var(--kp-surface);
+  border-color: var(--kp-border);
+}
+.search, .profile-details, .demo-mock, .setting-row select,
+.payment-inline, .reminder-meta > div {
+  background-color: var(--kp-surface-soft);
+  border-color: var(--kp-border);
+}
+.overlay { background: var(--kp-overlay); }
+
+/* Primary / secondary / destructive controls */
+.secondary, .close, .snooze-options button {
+  border-color: var(--kp-border);
+  background: var(--kp-surface-soft);
+  color: var(--kp-brand);
+}
+.danger, .danger-button, button.danger {
+  border-color: #E8C8C5;
+  background: var(--kp-negative-soft);
+  color: var(--kp-negative);
+}
+.danger-text { color: var(--kp-negative) !important; }
+
+/* Badges, chips, toggles and selected states */
+.category-chip, .amount-chip, .date-chip {
+  border-color: var(--kp-border);
+  background: var(--kp-surface-soft);
+  color: var(--kp-text-secondary);
+}
+.category-chip.active, .category-chip.selected,
+.amount-chip.active, .date-chip.active,
+.seg .on {
+  border-color: #C9DEC9;
+  background: var(--kp-brand-soft);
+  color: var(--kp-brand);
+}
+.feature-working, .balancebox, .cash-top {
+  background: var(--kp-brand-soft);
+  color: var(--kp-brand);
+  border-color: #D3E5D2;
+}
+.balancebox small, .cash-top small { color: var(--kp-text-secondary); }
+.reminder-balance, .pause-reminder {
+  background: var(--kp-warning-soft);
+  border-color: #EAD9A9;
+}
+.reminder-balance strong { color: var(--kp-warning); }
+.pause-reminder { color: var(--kp-negative); background: var(--kp-negative-soft); border-color: #E8C8C5; }
+
+/* Contact actions keep their functional identities with readable contrast */
+.contact-call { background: #EDF3FB; color: #245A96; }
+.contact-wa, .reminder-whatsapp { background: #168044; color: #fff; }
+.contact-sms { background: #EEF0F2; color: #414A54; }
+
+/* Form controls and focus visibility */
+.dialog input, .dialog textarea, .cash-opening input, .cash-entry-grid input,
+.cash-entry-grid select, .cash-note, .expense-grid input,
+.expense-panel select, .custom-category input, .expense-note,
+.payment-inline input {
+  color: var(--kp-text);
+  border-color: var(--kp-border);
+  background: var(--kp-surface);
+}
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid #438A4A;
+  outline-offset: 2px;
+}
+
+/* Preserve positive/negative market meaning in customer balances and ledger */
+.person .balance b.green, .report-pending-head strong.amber,
+.customer-profile-history-list .entry:has(svg.lucide-arrow-down-left) > strong,
+.customer-profile-history-list .entry:has(svg.lucide-arrow-down-left) > span,
+.customer-profile-balance h2.green { color: var(--kp-positive) !important; }
+.person .balance b.red, .report-pending-head strong.green,
+.customer-profile-history-list .entry:has(svg.lucide-arrow-up-right) > strong,
+.customer-profile-history-list .entry:has(svg.lucide-arrow-up-right) > span,
+.customer-profile-balance h2.red { color: var(--kp-negative) !important; }
+
+@media (prefers-contrast: more) {
+  .muted, .credit, footer, .field-hint, .photo-picker small,
+  .setting-row small, .profile-heading small, .entry small {
+    color: #4C554B;
+  }
+}
