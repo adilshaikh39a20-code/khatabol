@@ -3953,3 +3953,99 @@ body:has(.app.theme-fresh) .app .search:focus-within {
 ) {
   border-radius: 14px !important;
 }
+
+
+/* KHATAPRO approved Batch 1 — full-width rows, single spacing source, readable mobile labels, wrapping text. */
+.app .person {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Keep one spacing mechanism: parent gap, no sibling margins. */
+.app .settings-page .settings-group {
+  gap: 9px !important;
+}
+.app .settings-page .settings-group > :is(.setting,.setting-row) {
+  margin-top: 0 !important;
+}
+.app .settings-page .settings-group > :is(.setting,.setting-row) + :is(.setting,.setting-row) {
+  margin-top: 0 !important;
+}
+.app .reports-page {
+  gap: 9px !important;
+}
+.app .reports-page > .report-card + .report-card {
+  margin-top: 0 !important;
+}
+.app .add-page {
+  row-gap: 9px;
+}
+.app .add-page > :is(.simple-add-card,.add-action-card,.feature-card,.demo-card) + :is(.simple-add-card,.add-action-card,.feature-card,.demo-card) {
+  margin-top: 0 !important;
+}
+
+/* Settings copy may wrap instead of being squeezed or clipped. */
+.app .setting-row {
+  flex-wrap: wrap !important;
+  min-width: 0 !important;
+}
+.app .setting-row label,
+.app .setting-row small {
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  min-width: 0 !important;
+}
+.app .setting-row label {
+  flex: 1 1 160px !important;
+}
+
+/* Preview content grows with its text; no fixed-height clipping. */
+.app .add-action-preview {
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+.app .add-action-preview > .mini-preview {
+  height: auto !important;
+  min-height: 112px !important;
+  flex: 0 0 auto !important;
+  overflow: visible !important;
+}
+.app .add-priority-grid .add-action-preview {
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+.app .add-priority-grid .add-action-preview > .mini-preview {
+  height: auto !important;
+  min-height: 74px !important;
+  flex-basis: auto !important;
+  overflow: visible !important;
+}
+
+@media (max-width: 360px) {
+  .app .main-bottom-nav button small,
+  .app nav button small,
+  .app .eyebrow,
+  .app .brand small,
+  .app .credit,
+  .app .setting-row small,
+  .app .setting small,
+  .app .field-hint,
+  .app .photo-picker small,
+  .app .demo-badge,
+  .app .demo-link,
+  .app .demo-note,
+  .app .add-action-preview > small,
+  .app .mini-lines small,
+  .app .reminder-head small,
+  .app .reminder-person small,
+  .app .reminder-meta small,
+  .app .cash-top small,
+  .app .cash-heading small,
+  .app .section small {
+    font-size: 10px !important;
+    line-height: 1.35 !important;
+  }
+}
