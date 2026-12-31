@@ -21,7 +21,7 @@ type BazaarConfig={upiId:string;upiName:string;tipLink?:string;adEnabled:boolean
 const safeBazaarUrl=(value?:string)=>{if(!value)return '';try{const parsed=new URL(value);return parsed.protocol==='https:'||parsed.protocol==='upi:'?parsed.href:''}catch{return ''}};
 const CONTROL_API='https://jqwdlblchqqcrvinoyav.supabase.co/functions/v1/khatapro-control';
 const CONTROL_KEY='sb_publishable_cyaaAbxB31nwI5GiUM9lhg_p_k-RVaH';
-const APP_VERSION='104';
+const APP_VERSION='105';
 const validLedgerDate=(value:string)=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;const [year,month,day]=value.split('-').map(Number);const d=new Date(Date.UTC(year,month-1,day));return d.getUTCFullYear()===year&&d.getUTCMonth()===month-1&&d.getUTCDate()===day};
 const today=()=>{const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const part=(key:string)=>parts.find(p=>p.type===key)?.value||'00';return `${part('year')}-${part('month')}-${part('day')}`};
 const normalizePhone=(v:string)=>{const d=v.replace(/\D/g,'');const ten=d.length===12&&d.startsWith('91')?d.slice(2):d.length===11&&d.startsWith('0')?d.slice(1):d;if(ten.length!==10)return null;return '+91'+ten};
