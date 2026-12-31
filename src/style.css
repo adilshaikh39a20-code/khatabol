@@ -4842,76 +4842,56 @@ body {
 }
 
 
-/* KHATAPRO — final A-to-Z border consistency: Home green standard, Mode 1 + Mode 2. */
+/* KHATAPRO — restore borders only on primary cards and panels. */
 :where(.app, .customer-profile-overlay, .new-entry-overlay, .reminder-overlay, .payment-qr-dialog, .report-income-dialog, .report-share-modal, .report-receipt-modal, .customer-bill-modal, .install-help-modal, .overlay) :is(
   .totals > div, .home-totals > div, .self-home-summary > div, .self-ledger-summary > div,
-  .my-ledger-summary > div, .report-summary > div, .person, .entry, .search,
-  .profile-details, .balancebox, .customer-profile-balance, .customer-profile-history,
-  .customer-profile-empty, .report-card, .report-card-subsection, .report-add-section,
-  .report-detail-row, .category-report-row, .report-payment-row, .report-pending-head,
-  .report-pending-customer, .cash-panel, .cash-top, .cash-list > div, .expense-panel,
-  .expense-list > div, .self-ledger-panel, .my-expense-report, .category-report-card,
-  .report-payment-card, .report-details-card, .simple-add-card, .add-action-card,
-  .add-action-preview, .mini-preview, .feature-card, .feature-working, .payment-qr-card,
-  .payment-qr-large, .customer-bill-preview, .backup-reminder-card, .backup-safety-note,
-  .recycle-settings, .customer-report-card, .self-report-card, .settings-group, .setting,
-  .setting-row, .demo-card, .demo-mock, .voice, .reminder-person, .reminder-last,
-  .reminder-meta > div, .reminder-balance, .payment-inline, .expense-report-empty,
-  .reports-period, .report-receipt-paper, .dialog, .sheet, .customer-profile-sheet,
-  .new-entry-screen, .quick-customer-screen, .reminder-screen, .report-share-modal,
-  .report-receipt-modal, .customer-bill-modal, .install-help-modal,
-  .my-ledger-entry-row, .my-ledger-entry-menu > summary, .my-ledger-entry-menu-options
+  .my-ledger-summary > div, .report-summary > div, .person,
+  .search, .settings-group, .setting, .recycle-settings,
+  .cash-panel, .expense-panel, .self-ledger-panel, .report-card,
+  .category-report-card, .report-payment-card, .report-details-card,
+  .simple-add-card, .add-action-card, .feature-card, .feature-working,
+  .payment-qr-card, .customer-bill-preview, .backup-reminder-card,
+  .backup-safety-note, .demo-card, .voice, .customer-profile-balance,
+  .customer-profile-history, .my-ledger-entry-row, .report-receipt-paper,
+  .customer-profile-sheet, .new-entry-screen, .reminder-screen,
+  .report-share-modal, .report-receipt-modal, .customer-bill-modal,
+  .install-help-modal
 ) {
   border: 1.1px solid #2E7D32 !important;
-  border-style: solid !important;
-  border-color: #2E7D32 !important;
+  border-radius: 12px !important;
   box-sizing: border-box !important;
 }
+
+/* Inner controls, chips, rows, checkboxes and menu items stay unboxed. */
 :where(.app, .customer-profile-overlay, .new-entry-overlay, .reminder-overlay, .payment-qr-dialog, .report-income-dialog, .report-share-modal, .report-receipt-modal, .customer-bill-modal, .install-help-modal, .overlay) :is(
-  button, input:not([type="hidden"]), select, textarea
+  button, input:not([type="hidden"]), select, textarea,
+  .category-chip, .amount-chip, .date-chip, .inline-check,
+  .setting-row, .setting-note, .opening-online-grid,
+  .report-detail-row, .report-card-subsection, .report-payment-row,
+  .category-report-row, .report-pending-customer,
+  .report-share-checks > label, .report-share-select,
+  .reminder-person, .reminder-balance, .reminder-last,
+  .reminder-meta > div, .payment-inline, .profile-details,
+  .selected-customer-strip, .my-ledger-entry-menu > summary,
+  .my-ledger-entry-menu-options > button, .photo-picker,
+  .photo-picker > *, .customer-profile-actions > button
 ) {
-  border: 1.1px solid #2E7D32 !important;
-  border-style: solid !important;
-  border-color: #2E7D32 !important;
-  box-sizing: border-box !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
 }
 
-/* Theme 2 has higher-specificity palette overrides; keep its border standard identical. */
-body:has(.app.theme-fresh) :is(.app, .customer-profile-overlay, .new-entry-overlay, .reminder-overlay, .payment-qr-dialog, .report-income-dialog, .report-share-modal, .report-receipt-modal, .customer-bill-modal, .install-help-modal, .overlay) :is(
-  .totals > div, .home-totals > div, .self-home-summary > div, .self-ledger-summary > div,
-  .my-ledger-summary > div, .report-summary > div, .person, .entry, .search,
-  .profile-details, .balancebox, .customer-profile-balance, .customer-profile-history,
-  .customer-profile-empty, .report-card, .report-card-subsection, .report-add-section,
-  .report-detail-row, .category-report-row, .report-payment-row, .report-pending-head,
-  .report-pending-customer, .cash-panel, .cash-top, .cash-list > div, .expense-panel,
-  .expense-list > div, .self-ledger-panel, .my-expense-report, .category-report-card,
-  .report-payment-card, .report-details-card, .simple-add-card, .add-action-card,
-  .add-action-preview, .mini-preview, .feature-card, .feature-working, .payment-qr-card,
-  .payment-qr-large, .customer-bill-preview, .backup-reminder-card, .backup-safety-note,
-  .recycle-settings, .customer-report-card, .self-report-card, .settings-group, .setting,
-  .setting-row, .demo-card, .demo-mock, .voice, .reminder-person, .reminder-last,
-  .reminder-meta > div, .reminder-balance, .payment-inline, .expense-report-empty,
-  .reports-period, .report-receipt-paper, .dialog, .sheet, .customer-profile-sheet,
-  .new-entry-screen, .quick-customer-screen, .reminder-screen, .report-share-modal,
-  .report-receipt-modal, .customer-bill-modal, .install-help-modal,
-  .my-ledger-entry-row, .my-ledger-entry-menu > summary, .my-ledger-entry-menu-options
-) {
-  border: 1.1px solid #2E7D32 !important;
-  border-style: solid !important;
-  border-color: #2E7D32 !important;
-  box-sizing: border-box !important;
+/* Keep the menu as one popup surface; its individual actions remain plain. */
+.app .my-ledger-entry-menu-options {
+  border: 1px solid #D6DED5 !important;
+  border-radius: 10px !important;
 }
-body:has(.app.theme-fresh) :is(.app, .customer-profile-overlay, .new-entry-overlay, .reminder-overlay, .payment-qr-dialog, .report-income-dialog, .report-share-modal, .report-receipt-modal, .customer-bill-modal, .install-help-modal, .overlay) :is(
-  button, input:not([type="hidden"]), select, textarea
-) {
-  border: 1.1px solid #2E7D32 !important;
-  border-style: solid !important;
-  border-color: #2E7D32 !important;
-  box-sizing: border-box !important;
+.app .my-ledger-entry-menu-options > button {
+  border: 0 !important;
+  border-radius: 0 !important;
 }
 
-
-/* KHATAPRO targeted Add Income/Expense + New Entry form finish. */
+/* Quick-entry dialog sizing and spacing only — no green borders on controls. */
 .quick-entry-dialog:has(.custom-category) {
   max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 10px) !important;
   overflow-y: auto !important;
@@ -4919,22 +4899,6 @@ body:has(.app.theme-fresh) :is(.app, .customer-profile-overlay, .new-entry-overl
   padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)) !important;
   -webkit-overflow-scrolling: touch !important;
   overscroll-behavior: contain !important;
-}
-.quick-entry-dialog:has(.custom-category) :is(
-  input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
-  select, textarea, .category-chip, .amount-chip, .date-chip,
-  .custom-category button, .expense-category-chips button
-),
-.new-entry-screen .new-entry-scroll :is(
-  .entry-amount-wrap, .entry-amount-wrap input, input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
-  select, textarea, .category-chip, .amount-chip, .date-chip,
-  .entry-kind-toggle button, .inline-check, .new-entry-scroll > .secondary
-) {
-  border: 1.1px solid #2E7D32 !important;
-  border-style: solid !important;
-  border-color: #2E7D32 !important;
-  border-radius: 10px !important;
-  box-sizing: border-box !important;
 }
 .quick-entry-dialog:has(.custom-category) .amount-chips,
 .quick-entry-dialog:has(.custom-category) .expense-category-chips,
@@ -4947,26 +4911,9 @@ body:has(.app.theme-fresh) :is(.app, .customer-profile-overlay, .new-entry-overl
 }
 .quick-entry-dialog:has(.custom-category) .custom-category input {
   min-width: 0 !important;
-  border-radius: 10px !important;
-}
-.quick-entry-dialog:has(.custom-category) .custom-category button,
-.quick-entry-dialog:has(.custom-category) .category-chip,
-.quick-entry-dialog:has(.custom-category) .amount-chip,
-.quick-entry-dialog:has(.custom-category) .date-chip {
-  border-radius: 10px !important;
 }
 .quick-entry-dialog:has(.custom-category) .primary.full {
   margin-bottom: 2px !important;
-}
-.new-entry-screen .new-entry-scroll .inline-check {
-  border: 1.1px solid #2E7D32 !important;
-  border-radius: 10px !important;
-  padding: 8px 10px !important;
-}
-.new-entry-screen .new-entry-scroll > .secondary.full,
-.new-entry-screen .new-entry-scroll .reminder-slip {
-  border: 1.1px solid #2E7D32 !important;
-  border-radius: 10px !important;
 }
 .new-entry-screen .new-entry-footer {
   padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
@@ -4978,83 +4925,10 @@ body:has(.app.theme-fresh) :is(.app, .customer-profile-overlay, .new-entry-overl
 .new-entry-screen .new-entry-footer .primary.full:disabled {
   opacity: .45 !important;
 }
-
 .report-income-dialog :is(input:not([type="hidden"]), select, textarea) {
-  border: 1.1px solid #2E7D32 !important;
-  border-color: #2E7D32 !important;
-  border-radius: 10px !important;
-  box-sizing: border-box !important;
-}
-
-
-/* KHATAPRO A-to-Z final visual consistency: rounded Home-green borders in both themes. */
-.app :is(
-  .search, .search input, .search-bar, .search-wrap,
-  .customer-profile-actions > button, .customer-profile-history-list > *,
-  .customer-profile-balance, .balancebox, .balancebox > *,
-  .settings-group, .setting-row, .setting-note, .recycle-settings,
-  .backup-reminder-card, .backup-safety-note,
-  .photo-picker, .photo-large, .photo-picker > *,
-  .payment-qr-card, .payment-qr-large, .payment-qr-actions > *,
-  .customer-bill-preview, .report-receipt-paper,
-  .report-share-checks > label, .report-share-select,
-  .reminder-person, .reminder-last, .reminder-meta > div, .reminder-balance,
-  .reminder-screen, .lock-screen,
-  .my-ledger-entry-row, .my-ledger-entry-menu > summary,
-  .report-card, .report-card-subsection, .report-detail-row,
-  .report-payment-row, .category-report-row, .report-pending-customer,
-  .cash-panel, .expense-panel, .self-ledger-panel,
-  .setting-row > select, .setting-row > input:not([type="checkbox"]),
-  .setting-row > textarea
-) {
-  border: 1.1px solid #2E7D32 !important;
-  border-color: #2E7D32 !important;
-  border-radius: 10px !important;
-  box-sizing: border-box !important;
-}
-.app :is(
-  .search, .search-bar, .search-wrap, .photo-picker, .photo-large,
-  .customer-profile-actions > button, .payment-qr-actions > *,
-  .report-share-checks > label, .reminder-screen, .lock-screen,
-  .settings-group, .setting-row, .backup-reminder-card, .backup-safety-note,
-  .recycle-settings, .customer-bill-preview, .payment-qr-card,
-  .my-ledger-entry-row, .report-card, .report-card-subsection,
-  .report-detail-row, .report-payment-row, .category-report-row
-) {
-  overflow-wrap: anywhere !important;
-}
-.app .search {
-  border-radius: 12px !important;
-  overflow: hidden !important;
-}
-.app .search input {
-  min-width: 0 !important;
   border: 0 !important;
-  border-radius: 0 !important;
+  outline: 0 !important;
   box-shadow: none !important;
-}
-.app :is(.photo-picker,.photo-large,.payment-qr-large) {
-  overflow: hidden !important;
-}
-.app .report-share-checks > label,
-.app .setting-row,
-.app .customer-profile-actions > button {
-  min-width: 0 !important;
-}
-.app .customer-profile-actions > button {
-  min-height: 40px !important;
-}
-.app .setting-row > input[type="checkbox"],
-.app .report-share-checks input[type="checkbox"] {
-  accent-color: #2E7D32 !important;
-}
-.app .my-ledger-entry-menu-options {
-  border: 1.1px solid #2E7D32 !important;
-  border-radius: 10px !important;
-}
-.app .my-ledger-entry-menu-options > button {
-  border: 0 !important;
-  border-radius: 7px !important;
 }
 
 /* Modal and full-screen sheets: content scrolls; footer/actions remain reachable. */
@@ -5228,4 +5102,24 @@ body:has(.app.theme-fresh) :is(.app, .customer-profile-overlay, .new-entry-overl
   outline: 0 !important;
   box-shadow: none !important;
   border-radius: 0 !important;
+}
+
+
+/* KHATAPRO — final guard: never draw green boxes around small interactive elements. */
+:where(.app, .customer-profile-overlay, .new-entry-overlay, .reminder-overlay, .payment-qr-dialog, .report-income-dialog, .report-share-modal, .report-receipt-modal, .customer-bill-modal, .install-help-modal, .overlay) :is(
+  input:not([type="hidden"]), select, textarea, button,
+  .category-chip, .amount-chip, .date-chip, .inline-check,
+  .setting-row, .setting-note, .opening-online-grid,
+  .report-detail-row, .report-card-subsection, .report-payment-row,
+  .category-report-row, .report-pending-customer,
+  .report-share-checks > label, .report-share-select,
+  .reminder-person, .reminder-balance, .reminder-last,
+  .reminder-meta > div, .payment-inline, .profile-details,
+  .selected-customer-strip, .my-ledger-entry-menu > summary,
+  .my-ledger-entry-menu-options > button, .photo-picker,
+  .photo-picker > *, .customer-profile-actions > button
+) {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
 }
