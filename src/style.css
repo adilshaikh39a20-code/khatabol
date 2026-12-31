@@ -4985,3 +4985,140 @@ body:has(.app.theme-fresh) :is(.app, .customer-profile-overlay, .new-entry-overl
   border-radius: 10px !important;
   box-sizing: border-box !important;
 }
+
+
+/* KHATAPRO A-to-Z final visual consistency: rounded Home-green borders in both themes. */
+.app :is(
+  .search, .search input, .search-bar, .search-wrap,
+  .customer-profile-actions > button, .customer-profile-history-list > *,
+  .customer-profile-balance, .balancebox, .balancebox > *,
+  .settings-group, .setting-row, .setting-note, .recycle-settings,
+  .backup-reminder-card, .backup-safety-note,
+  .photo-picker, .photo-large, .photo-picker > *,
+  .payment-qr-card, .payment-qr-large, .payment-qr-actions > *,
+  .customer-bill-preview, .report-receipt-paper,
+  .report-share-checks > label, .report-share-select,
+  .reminder-person, .reminder-last, .reminder-meta > div, .reminder-balance,
+  .reminder-screen, .lock-screen,
+  .my-ledger-entry-row, .my-ledger-entry-menu > summary,
+  .report-card, .report-card-subsection, .report-detail-row,
+  .report-payment-row, .category-report-row, .report-pending-customer,
+  .cash-panel, .expense-panel, .self-ledger-panel,
+  .setting-row > select, .setting-row > input:not([type="checkbox"]),
+  .setting-row > textarea
+) {
+  border: 1.1px solid #2E7D32 !important;
+  border-color: #2E7D32 !important;
+  border-radius: 10px !important;
+  box-sizing: border-box !important;
+}
+.app :is(
+  .search, .search-bar, .search-wrap, .photo-picker, .photo-large,
+  .customer-profile-actions > button, .payment-qr-actions > *,
+  .report-share-checks > label, .reminder-screen, .lock-screen,
+  .settings-group, .setting-row, .backup-reminder-card, .backup-safety-note,
+  .recycle-settings, .customer-bill-preview, .payment-qr-card,
+  .my-ledger-entry-row, .report-card, .report-card-subsection,
+  .report-detail-row, .report-payment-row, .category-report-row
+) {
+  overflow-wrap: anywhere !important;
+}
+.app .search {
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+.app .search input {
+  min-width: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.app :is(.photo-picker,.photo-large,.payment-qr-large) {
+  overflow: hidden !important;
+}
+.app .report-share-checks > label,
+.app .setting-row,
+.app .customer-profile-actions > button {
+  min-width: 0 !important;
+}
+.app .customer-profile-actions > button {
+  min-height: 40px !important;
+}
+.app .setting-row > input[type="checkbox"],
+.app .report-share-checks input[type="checkbox"] {
+  accent-color: #2E7D32 !important;
+}
+.app .my-ledger-entry-menu-options {
+  border: 1.1px solid #2E7D32 !important;
+  border-radius: 10px !important;
+}
+.app .my-ledger-entry-menu-options > button {
+  border: 0 !important;
+  border-radius: 7px !important;
+}
+
+/* Modal and full-screen sheets: content scrolls; footer/actions remain reachable. */
+.overlay, .reminder-overlay, .report-share-overlay {
+  max-height: 100dvh !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior: contain !important;
+  padding-top: max(10px, env(safe-area-inset-top, 0px)) !important;
+  padding-bottom: max(12px, env(safe-area-inset-bottom, 0px)) !important;
+}
+.overlay > .dialog,
+.overlay > .sheet,
+.reminder-overlay > .reminder-screen,
+.report-share-overlay > .report-share-modal {
+  max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 20px) !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior: contain !important;
+  box-sizing: border-box !important;
+}
+.overlay > .dialog,
+.overlay > .sheet,
+.reminder-overlay > .reminder-screen,
+.report-share-overlay > .report-share-modal,
+.customer-profile-overlay > .customer-profile-sheet {
+  border: 1.1px solid #2E7D32 !important;
+  border-radius: 14px !important;
+}
+.overlay .dialog > .section:first-child,
+.reminder-screen .reminder-head {
+  flex: 0 0 auto !important;
+}
+.overlay .dialog > .primary.full:last-child,
+.reminder-screen > .primary.full:last-child {
+  flex: 0 0 auto !important;
+  min-height: 46px !important;
+  margin-bottom: calc(4px + env(safe-area-inset-bottom, 0px)) !important;
+}
+.customer-profile-overlay > .customer-profile-sheet {
+  max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+.report-share-modal .report-share-body {
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)) !important;
+}
+.report-share-modal .report-share-footer {
+  flex: 0 0 auto !important;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+}
+.new-entry-screen .new-entry-scroll {
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)) !important;
+}
+.new-entry-screen .new-entry-footer {
+  flex: 0 0 auto !important;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+}
