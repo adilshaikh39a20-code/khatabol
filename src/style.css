@@ -4634,3 +4634,24 @@ body {
     padding-right: 9px !important;
   }
 }
+
+
+/* KHATAPRO Share Report — keep all options and Generate action in one scroll area. */
+.report-share-modal .report-share-body {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding: 4px 0 calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+}
+.report-share-modal .report-share-footer {
+  position: static !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  margin: 12px 0 0 !important;
+  padding: 10px 0 calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+  box-sizing: border-box !important;
+  background: #FFFFFF !important;
+  border-top: 1px solid #E4EAE2 !important;
+  box-shadow: none !important;
+}
