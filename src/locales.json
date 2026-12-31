@@ -671,7 +671,8 @@
     "Ad space": "Ad space",
     "Online only · No ad is currently served": "Online only · No ad is currently served",
     "Share & Grow": "Share & Grow",
-    "Share KhataPro with another shopkeeper. Help more dukandars keep simple hisaab.": "Share KhataPro with another shopkeeper and help more shopkeepers manage their accounts."
+    "Share KhataPro with another shopkeeper. Help more dukandars keep simple hisaab.": "Share KhataPro with another shopkeeper and help more shopkeepers manage their accounts.",
+    "Bazaar": "Deals"
   },
   "ur": {
     "0": "0",
@@ -1394,7 +1395,8 @@
     "Ad space": "اشتہار کی جگہ",
     "Online only · No ad is currently served": "صرف آن لائن · فی الحال کوئی اشتہار نہیں",
     "Share & Grow": "شیئر کریں اور آگے بڑھیں",
-    "Share KhataPro with another shopkeeper. Help more dukandars keep simple hisaab.": "خاتاپرو دوسرے دکانداروں کے ساتھ شیئر کریں اور ان کا حساب آسان بنائیں۔"
+    "Share KhataPro with another shopkeeper. Help more dukandars keep simple hisaab.": "خاتاپرو دوسرے دکانداروں کے ساتھ شیئر کریں اور ان کا حساب آسان بنائیں۔",
+    "Bazaar": "بازار"
   },
   "hi": {
     "0": "०",
@@ -2122,6 +2124,7 @@
     "Ad space": "विज्ञापन की जगह",
     "Online only · No ad is currently served": "सिर्फ ऑनलाइन · अभी कोई विज्ञापन नहीं",
     "Share & Grow": "शेयर करें और आगे बढ़ें",
-    "Share KhataPro with another shopkeeper. Help more dukandars keep simple hisaab.": "KhataPro दूसरे दुकानदारों के साथ शेयर करें और उनका हिसाब आसान बनाएँ।"
+    "Share KhataPro with another shopkeeper. Help more dukandars keep simple hisaab.": "KhataPro दूसरे दुकानदारों के साथ शेयर करें और उनका हिसाब आसान बनाएँ।",
+    "Bazaar": "बाज़ार"
   }
 }
