@@ -5153,3 +5153,43 @@ body:has(.app.theme-fresh) :is(.app, .customer-profile-overlay, .new-entry-overl
   position: relative !important;
   z-index: 12001 !important;
 }
+
+
+/* KHATAPRO — remove redundant nested borders while preserving outer card borders. */
+.settings-group > :is(.setting-row,.setting-note,.opening-online-grid,.recycle-settings),
+.settings-group .setting-row > :is(input:not([type="checkbox"]),select,textarea),
+.settings-group .opening-online-grid > label,
+.settings-group .opening-online-grid input,
+.report-share-modal :is(.report-share-period,.report-share-checks > label,.report-share-select,.report-share-footer),
+.report-share-modal .report-share-period input,
+.report-share-modal .report-share-select > button,
+.report-share-modal .report-share-checks input,
+.reminder-screen :is(.reminder-person,.reminder-balance,.reminder-last,.reminder-meta > div,.payment-inline),
+.reminder-screen .payment-inline input,
+.customer-profile-sheet > .profile-details,
+.customer-profile-sheet > .customer-profile-balance,
+.new-entry-screen .entry-amount-wrap input,
+.new-entry-screen .selected-customer-strip,
+.my-ledger-entry-row .my-ledger-entry-menu > summary,
+.report-card .report-detail-row,
+.report-card .category-report-row,
+.report-card .report-payment-row,
+.report-card .report-pending-customer {
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.settings-group > .setting-row,
+.settings-group > .setting-note,
+.report-share-modal .report-share-checks > label,
+.reminder-screen .reminder-meta > div,
+.report-card .report-detail-row,
+.report-card .category-report-row,
+.report-card .report-payment-row,
+.report-card .report-pending-customer {
+  background: transparent !important;
+}
+.new-entry-screen .entry-amount-wrap {
+  border: 1.1px solid #2E7D32 !important;
+  border-radius: 10px !important;
+}
