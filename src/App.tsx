@@ -62,9 +62,10 @@ export default function App(){
     let installationId=localStorage.getItem('khatapro-install-id');
     if(!installationId){installationId=crypto.randomUUID();localStorage.setItem('khatapro-install-id',installationId)}
     const lastPing=Number(localStorage.getItem('khatapro-last-heartbeat')||0);
-    if(Date.now()-lastPing>86400000){
+    const lastHeartbeatVersion=localStorage.getItem('khatapro-heartbeat-version')||'';
+    if(lastHeartbeatVersion!==APP_VERSION||Date.now()-lastPing>86400000){
      const ping=await fetch(CONTROL_API+'?action=heartbeat',{method:'POST',headers:{apikey:CONTROL_KEY,'Content-Type':'application/json'},body:JSON.stringify({installationId,appVersion:APP_VERSION})});
-     if(ping.ok)localStorage.setItem('khatapro-last-heartbeat',String(Date.now()));
+     if(ping.ok){localStorage.setItem('khatapro-last-heartbeat',String(Date.now()));localStorage.setItem('khatapro-heartbeat-version',APP_VERSION)}
     }
    }catch{}
   };
