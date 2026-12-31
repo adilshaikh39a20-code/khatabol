@@ -5209,3 +5209,50 @@ body {
     padding:10px !important;
   }
 }
+/* KHATAPRO final PWA viewport pass v86 — Reports, bill, QR, reminders and recycle. */
+.report-share-overlay{display:flex!important;align-items:center!important;justify-content:center!important;width:100vw!important;height:100dvh!important;max-height:100dvh!important;padding:calc(8px + env(safe-area-inset-top)) 8px calc(8px + env(safe-area-inset-bottom))!important;overflow-x:hidden!important;overflow-y:auto!important;box-sizing:border-box!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important}
+.report-share-overlay .report-share-modal{display:flex!important;flex:0 1 600px!important;flex-direction:column!important;width:min(100%,600px)!important;max-width:600px!important;min-width:0!important;height:auto!important;min-height:0!important;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px)!important;margin:auto!important;padding:calc(12px + env(safe-area-inset-top)) 14px calc(8px + env(safe-area-inset-bottom))!important;overflow:hidden!important;box-sizing:border-box!important;border:1.2px solid #2E7D32!important;border-radius:16px!important;background:#F8FBF6!important}
+.report-share-head{flex:0 0 auto!important;min-width:0!important;gap:8px!important;overflow-wrap:anywhere!important;background:#F8FBF6!important}
+.report-share-head>div{min-width:0!important;flex:1 1 auto!important}
+.report-share-body{flex:1 1 auto!important;min-height:0!important;overflow-x:hidden!important;overflow-y:auto!important;padding:6px 0 12px!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important}
+.report-share-period,.report-share-checks,.report-share-select{min-width:0!important;max-width:100%!important;overflow:visible!important}
+.report-share-period .period-tabs{display:flex!important;flex-wrap:wrap!important;gap:6px!important}
+.report-share-period .period-tabs button{flex:1 1 76px!important;min-width:0!important;max-width:100%!important;min-height:38px!important;white-space:normal!important}
+.report-share-checks label{display:flex!important;align-items:flex-start!important;gap:8px!important;min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important}
+.report-share-checks label input{flex:0 0 auto!important;margin-top:2px!important}
+.report-share-checks label span{flex:1 1 auto!important;min-width:0!important;overflow-wrap:anywhere!important}
+.report-share-select,.report-share-footer{display:flex!important;flex-wrap:wrap!important;gap:8px!important;min-width:0!important}
+.report-share-select button{flex:1 1 120px!important;min-width:0!important;max-width:100%!important;min-height:40px!important}
+.report-share-footer{flex:0 0 auto!important;padding-top:8px!important;background:#F8FBF6!important}
+.report-share-generate{width:100%!important;min-height:46px!important;margin:0!important}
+.report-receipt-modal .report-receipt-paper{flex:1 1 auto!important;min-height:0!important;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important}
+.report-receipt-actions{display:flex!important;flex:0 0 auto!important;flex-wrap:wrap!important;gap:7px!important;min-width:0!important;max-width:100%!important;padding:8px 0 calc(8px + env(safe-area-inset-bottom))!important;background:#F8FBF6!important}
+.report-receipt-actions button{flex:1 1 145px!important;min-width:0!important;max-width:100%!important;min-height:44px!important;white-space:normal!important;overflow-wrap:anywhere!important}
+.customer-bill-modal{width:min(100%,600px)!important;max-width:600px!important;min-width:0!important;height:auto!important;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px)!important;padding:calc(12px + env(safe-area-inset-top)) 12px calc(8px + env(safe-area-inset-bottom))!important;overflow:hidden!important;box-sizing:border-box!important}
+.customer-bill-preview{flex:1 1 auto!important;min-height:0!important;max-width:100%!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important}
+.customer-bill-preview img{display:block!important;width:100%!important;max-width:520px!important;height:auto!important;max-height:none!important;object-fit:contain!important}
+.customer-bill-modal .report-receipt-actions{flex:0 0 auto!important;padding-bottom:calc(8px + env(safe-area-inset-bottom))!important}
+.payment-qr-dialog{width:min(100%,440px)!important;max-width:440px!important;min-width:0!important;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px)!important;padding:calc(14px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom))!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important}
+.payment-qr-dialog .section{flex:0 0 auto!important;min-width:0!important;gap:8px!important}
+.payment-qr-dialog .section h2{min-width:0!important;overflow-wrap:anywhere!important}
+.payment-qr-large{display:block!important;width:min(100%,280px)!important;height:auto!important;max-height:42dvh!important;object-fit:contain!important;margin:8px auto!important}
+.payment-qr-actions{display:flex!important;flex-wrap:wrap!important;gap:8px!important;width:100%!important;min-width:0!important}
+.payment-qr-actions button{flex:1 1 145px!important;min-width:0!important;max-width:100%!important;min-height:44px!important;white-space:normal!important;overflow-wrap:anywhere!important}
+.reminder-overlay{width:100vw!important;height:100dvh!important;min-height:0!important;max-height:100dvh!important;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;box-sizing:border-box!important}
+.reminder-screen{width:min(100%,600px)!important;min-width:0!important;min-height:100%!important;height:auto!important;max-height:none!important;margin:0 auto!important;padding:14px 14px calc(18px + env(safe-area-inset-bottom))!important;overflow:visible!important;box-sizing:border-box!important}
+.reminder-head,.reminder-person,.reminder-last,.reminder-meta,.reminder-action-wrap,.payment-inline{min-width:0!important;max-width:100%!important}
+.reminder-head h2,.reminder-person b,.reminder-meta b,.reminder-last small{min-width:0!important;overflow-wrap:anywhere!important}
+.reminder-meta{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.reminder-whatsapp,.payment-qr-reminder,.reminder-screen button{max-width:100%!important;min-width:0!important;box-sizing:border-box!important;white-space:normal!important;overflow-wrap:anywhere!important}
+.reminder-whatsapp,.payment-qr-reminder{width:100%!important;min-height:44px!important}
+.snooze-options{grid-template-columns:repeat(4,minmax(0,1fr))!important;min-width:0!important}
+.snooze-options button{min-width:0!important;padding-left:3px!important;padding-right:3px!important}
+.payment-inline input{width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+.app .settings-page .recycle-settings{width:100%!important;min-width:0!important;max-width:100%!important;overflow:visible!important;box-sizing:border-box!important}
+.app .settings-page .recycle-settings>.section{flex-wrap:wrap!important;align-items:flex-start!important;min-width:0!important;gap:6px!important}
+.app .settings-page .recycle-settings>.section>small{min-width:0!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important}
+.app .settings-page .recycle-settings .expense-list{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+.app .settings-page .recycle-settings .expense-list>div{flex:1 1 150px!important;min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important}
+.app .settings-page .recycle-settings .expense-list button{flex:0 1 auto!important;min-width:0!important;max-width:100%!important;min-height:40px!important;white-space:normal!important;overflow-wrap:anywhere!important}
+@media(max-width:480px){.report-share-overlay .report-share-modal{width:100%!important;max-width:600px!important;padding-left:11px!important;padding-right:11px!important;border-radius:14px!important}.report-receipt-actions button{flex:1 1 125px!important}.customer-bill-modal{width:100%!important;max-width:600px!important;border-radius:14px!important}.payment-qr-dialog{width:100%!important;max-width:440px!important;padding-left:11px!important;padding-right:11px!important}.reminder-meta{gap:6px!important}}
+@media(max-width:360px){.report-share-overlay,.reminder-overlay{padding-left:0!important;padding-right:0!important}.report-share-overlay .report-share-modal,.customer-bill-modal,.payment-qr-dialog{padding-left:9px!important;padding-right:9px!important}.reminder-screen{padding-left:10px!important;padding-right:10px!important}.reminder-meta,.snooze-options{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
