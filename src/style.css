@@ -3689,3 +3689,48 @@ body:has(.app.theme-fresh) .app .search {
 body:has(.app.theme-fresh) .app .search:focus-within {
   border-color:#8FCBD2 !important;
 }
+
+
+/* KHATAPRO approved border uniformity pass — both themes. */
+:where(.app, .customer-profile-overlay, .new-entry-overlay, .reminder-overlay, .payment-qr-dialog, .report-income-dialog, .report-share-modal, .report-receipt-modal, .customer-bill-modal, .install-help-modal, .overlay) :is(
+  .person, .entry, .search, .profile-details, .balancebox, .customer-profile-balance,
+  .customer-profile-history, .customer-profile-empty, .customer-profile-history-list .entry,
+  .totals > div, .home-totals > div, .self-home-summary > div, .self-ledger-summary > div,
+  .my-ledger-summary > div, .report-summary > div, .report-card, .report-add-section,
+  .report-detail-row, .category-report-row, .report-payment-row, .report-pending-head,
+  .cash-panel, .expense-panel, .self-ledger-panel, .my-expense-report,
+  .category-report-card, .report-payment-card, .report-details-card,
+  .simple-add-card, .add-action-card, .feature-card, .feature-working,
+  .payment-qr-card, .payment-qr-large, .customer-bill-preview,
+  .backup-reminder-card, .backup-safety-note, .recycle-settings,
+  .customer-report-card, .self-report-card, .settings-group, .setting, .setting-row,
+  .demo-card, .demo-mock, .voice, .reminder-person, .reminder-last,
+  .reminder-meta > div, .reminder-balance, .payment-inline,
+  .expense-report-empty, .empty, .reports-period, .report-receipt-paper,
+  .dialog, .sheet, .customer-profile-sheet, .new-entry-screen, .quick-customer-screen,
+  .reminder-screen, .payment-qr-dialog, .report-income-dialog, .report-share-modal,
+  .report-receipt-modal, .customer-bill-modal, .install-help-modal,
+  input, select, textarea, button, .primary, .secondary, .close,
+  .category-chip, .amount-chip, .date-chip, .period-tabs button,
+  .snooze-options button, .contact-actions a, .reminder-whatsapp, .pause-reminder,
+  .report-share-trigger, .install-app-card, .offline-banner, .storage-quota-banner
+) {
+  border-width: 1px !important;
+  border-style: solid !important;
+  border-color: #E5E7E5 !important;
+}
+:where(.app, .customer-profile-overlay, .new-entry-overlay, .reminder-overlay, .payment-qr-dialog, .report-income-dialog, .report-share-modal, .report-receipt-modal, .customer-bill-modal, .install-help-modal, .overlay) :is(
+  .search input, .search input:focus, .search input:focus-visible,
+  .seg button, nav button, .text-button, .logo, .avatar, .mic
+) {
+  border: 0 !important;
+}
+:where(.app, .customer-profile-overlay, .new-entry-overlay, .reminder-overlay, .payment-qr-dialog, .report-income-dialog, .report-share-modal, .report-receipt-modal, .customer-bill-modal, .install-help-modal, .overlay) :is(
+  .category-chip.active, .category-chip.selected, .amount-chip.active, .date-chip.active,
+  .seg .on, .period-tabs button.active, nav button.selected,
+  .main-bottom-nav button.selected
+) {
+  border-width: 1px !important;
+  border-style: solid !important;
+  border-color: #D9DEDA !important;
+}
