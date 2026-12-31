@@ -3796,7 +3796,7 @@ body:has(.app.theme-fresh) .app .search:focus-within {
 }
 
  
-/* KHATAPRO multi-colour gradient borders — Mode 1 + Mode 2. */
+/* KHATAPRO clean green borders — Mode 1 + Mode 2. */
 :where(.app, .customer-profile-overlay, .new-entry-overlay, .reminder-overlay, .payment-qr-dialog, .report-income-dialog, .report-share-modal, .report-receipt-modal, .customer-bill-modal, .install-help-modal, .overlay) :is(
   .person, .entry, .search, .profile-details, .balancebox, .customer-profile-balance,
   .customer-profile-history, .customer-profile-empty, .totals > div, .home-totals > div,
@@ -3815,7 +3815,7 @@ body:has(.app.theme-fresh) .app .search:focus-within {
 ) {
   position: relative !important;
   isolation: isolate !important;
-  border: 1.25px solid transparent !important;
+  border: 1.1px solid transparent !important;
   box-sizing: border-box !important;
 }
 :where(.app, .customer-profile-overlay, .new-entry-overlay, .reminder-overlay, .payment-qr-dialog, .report-income-dialog, .report-share-modal, .report-receipt-modal, .customer-bill-modal, .install-help-modal, .overlay) :is(
@@ -3836,10 +3836,10 @@ body:has(.app.theme-fresh) .app .search:focus-within {
 )::after {
   content: "";
   position: absolute;
-  inset: -1.25px;
-  padding: 1.25px;
+  inset: -1.1px;
+  padding: 1.1px;
   border-radius: inherit;
-  background: linear-gradient(135deg, rgba(46,155,120,.6) 0%, rgba(85,169,216,.6) 35%, rgba(154,121,216,.6) 68%, rgba(229,164,92,.6) 100%);
+  background: #2E7D32;
   pointer-events: none;
   z-index: 2;
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
