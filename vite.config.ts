@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig({
-  // Vite 5 uses the stable Rollup-based production bundler.
+  // Vite 8 uses the Rolldown-based production bundler.
   build: {
     minify: true,
     cssMinify: true
