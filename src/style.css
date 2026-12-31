@@ -1647,3 +1647,79 @@ button:disabled {
 .customer-bill-modal .report-share-head > .secondary {
   min-height: 40px;
 }
+
+
+/* Deep-check corrections: full-height profile, empty details and unclamped actions */
+.customer-profile-overlay > .customer-profile-sheet {
+  height: 100dvh;
+  min-height: 100dvh;
+  max-height: 100dvh;
+  box-sizing: border-box;
+}
+.customer-profile-sheet .profile-details:empty {
+  display: none;
+}
+.customer-profile-sheet .customer-profile-actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+}
+.customer-profile-sheet .customer-profile-actions .secondary {
+  min-width: 0;
+  min-height: 44px;
+  height: auto;
+  padding: 7px 8px;
+  font-size: 10px;
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.customer-profile-sheet .customer-profile-history-head .secondary {
+  min-height: 44px;
+  height: auto;
+  white-space: normal;
+  line-height: 1.2;
+}
+@media (max-width: 360px) {
+  .customer-profile-sheet .customer-profile-actions {
+    gap: 5px;
+  }
+  .customer-profile-sheet .customer-profile-actions .secondary {
+    min-height: 44px;
+    padding: 6px;
+    font-size: 9.5px;
+  }
+}
+
+/* Market-style amount colours, mapped to the existing presentational classes */
+.person .balance b.red,
+.person .balance b.green {
+  color: #21833b;
+}
+.person .balance b.green {
+  color: #c62828;
+}
+.report-pending-head strong.amber {
+  color: #21833b;
+}
+.report-pending-head strong.green {
+  color: #c62828;
+}
+/* Customer ledger: Diya is credit/udhaar; Liya is received/jama */
+.customer-profile-history-list .entry:has(svg.lucide-arrow-up-right) > strong {
+  color: #c62828;
+}
+.customer-profile-history-list .entry:has(svg.lucide-arrow-down-left) > strong {
+  color: #21833b;
+}
+.customer-profile-history-list .entry:has(svg.lucide-arrow-up-right) > span {
+  color: #c62828;
+}
+.customer-profile-history-list .entry:has(svg.lucide-arrow-down-left) > span {
+  color: #21833b;
+}
+/* Keep customer balance numerals neutral where markup has no sign class */
+.customer-profile-balance h2 {
+  color: #20251f;
+  font-variant-numeric: tabular-nums;
+}
