@@ -31,7 +31,14 @@ jobs:
           cache: npm
 
       - name: Apply non-breaking dependency security fixes
-        run: npm audit fix
+        shell: bash
+        run: |
+          set +e
+          npm audit fix
+          fix_status=$?
+          set -e
+          echo "npm audit fix exit code: $fix_status"
+          echo "Continuing to build and produce a complete audit report for any advisories requiring manual major-version review."
 
       - name: Verify clean install and production build
         run: |
