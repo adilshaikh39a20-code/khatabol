@@ -4525,3 +4525,66 @@ body {
   border: 1px solid #1B5E20 !important;
   opacity: 1 !important;
 }
+
+
+/* KHATAPRO Mera Hisaab + Reports spacing/overflow correction. */
+.app .my-ledger-page,
+.app .reports-page {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  overflow: visible !important;
+}
+.app .my-ledger-page > *,
+.app .reports-page > *,
+.app .wallet-report-section,
+.app .wallet-report-section > .reports-page {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+.app .my-ledger-page > :is(.report-summary,.wallet-quick-actions,.report-card),
+.app .reports-page > :is(.report-card,.reports-period) {
+  width: 100% !important;
+  margin: 0 !important;
+  overflow: visible !important;
+}
+.app .my-ledger-page .report-summary,
+.app .reports-page .report-summary {
+  display: grid !important;
+  grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  gap: 10px !important;
+  margin: 0 !important;
+}
+.app .my-ledger-page .report-summary > div,
+.app .reports-page .report-summary > div {
+  min-width: 0 !important;
+  margin: 0 !important;
+  overflow-wrap: anywhere !important;
+}
+.app .reports-page .report-card,
+.app .reports-page .report-card-subsection,
+.app .wallet-report-section {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+.app .reports-page .report-details-card .report-detail-row + .report-detail-row,
+.app .reports-page .report-payment-card .report-payment-row + .report-payment-row,
+.app .reports-page .category-report-card .category-report-row + .category-report-row,
+.app .reports-page .report-customer-pending .report-pending-customer + .report-pending-customer {
+  margin-top: 9px !important;
+}
+.app .reports-page .report-range-error {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  border: 1px solid #C62828 !important;
+}
+.app .reports-page .report-open-share {
+  margin: 0 0 0 auto !important;
+}
