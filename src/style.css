@@ -4840,3 +4840,72 @@ body {
   top: auto !important;
   bottom: calc(100% + 5px) !important;
 }
+
+
+/* KHATAPRO — final A-to-Z border consistency: Home green standard, Mode 1 + Mode 2. */
+:where(.app, .customer-profile-overlay, .new-entry-overlay, .reminder-overlay, .payment-qr-dialog, .report-income-dialog, .report-share-modal, .report-receipt-modal, .customer-bill-modal, .install-help-modal, .overlay) :is(
+  .totals > div, .home-totals > div, .self-home-summary > div, .self-ledger-summary > div,
+  .my-ledger-summary > div, .report-summary > div, .person, .entry, .search,
+  .profile-details, .balancebox, .customer-profile-balance, .customer-profile-history,
+  .customer-profile-empty, .report-card, .report-card-subsection, .report-add-section,
+  .report-detail-row, .category-report-row, .report-payment-row, .report-pending-head,
+  .report-pending-customer, .cash-panel, .cash-top, .cash-list > div, .expense-panel,
+  .expense-list > div, .self-ledger-panel, .my-expense-report, .category-report-card,
+  .report-payment-card, .report-details-card, .simple-add-card, .add-action-card,
+  .add-action-preview, .mini-preview, .feature-card, .feature-working, .payment-qr-card,
+  .payment-qr-large, .customer-bill-preview, .backup-reminder-card, .backup-safety-note,
+  .recycle-settings, .customer-report-card, .self-report-card, .settings-group, .setting,
+  .setting-row, .demo-card, .demo-mock, .voice, .reminder-person, .reminder-last,
+  .reminder-meta > div, .reminder-balance, .payment-inline, .expense-report-empty,
+  .reports-period, .report-receipt-paper, .dialog, .sheet, .customer-profile-sheet,
+  .new-entry-screen, .quick-customer-screen, .reminder-screen, .report-share-modal,
+  .report-receipt-modal, .customer-bill-modal, .install-help-modal,
+  .my-ledger-entry-row, .my-ledger-entry-menu > summary, .my-ledger-entry-menu-options
+) {
+  border: 1.1px solid #2E7D32 !important;
+  border-style: solid !important;
+  border-color: #2E7D32 !important;
+  box-sizing: border-box !important;
+}
+:where(.app, .customer-profile-overlay, .new-entry-overlay, .reminder-overlay, .payment-qr-dialog, .report-income-dialog, .report-share-modal, .report-receipt-modal, .customer-bill-modal, .install-help-modal, .overlay) :is(
+  button, input:not([type="hidden"]), select, textarea
+) {
+  border: 1.1px solid #2E7D32 !important;
+  border-style: solid !important;
+  border-color: #2E7D32 !important;
+  box-sizing: border-box !important;
+}
+
+/* Theme 2 has higher-specificity palette overrides; keep its border standard identical. */
+body:has(.app.theme-fresh) :is(.app, .customer-profile-overlay, .new-entry-overlay, .reminder-overlay, .payment-qr-dialog, .report-income-dialog, .report-share-modal, .report-receipt-modal, .customer-bill-modal, .install-help-modal, .overlay) :is(
+  .totals > div, .home-totals > div, .self-home-summary > div, .self-ledger-summary > div,
+  .my-ledger-summary > div, .report-summary > div, .person, .entry, .search,
+  .profile-details, .balancebox, .customer-profile-balance, .customer-profile-history,
+  .customer-profile-empty, .report-card, .report-card-subsection, .report-add-section,
+  .report-detail-row, .category-report-row, .report-payment-row, .report-pending-head,
+  .report-pending-customer, .cash-panel, .cash-top, .cash-list > div, .expense-panel,
+  .expense-list > div, .self-ledger-panel, .my-expense-report, .category-report-card,
+  .report-payment-card, .report-details-card, .simple-add-card, .add-action-card,
+  .add-action-preview, .mini-preview, .feature-card, .feature-working, .payment-qr-card,
+  .payment-qr-large, .customer-bill-preview, .backup-reminder-card, .backup-safety-note,
+  .recycle-settings, .customer-report-card, .self-report-card, .settings-group, .setting,
+  .setting-row, .demo-card, .demo-mock, .voice, .reminder-person, .reminder-last,
+  .reminder-meta > div, .reminder-balance, .payment-inline, .expense-report-empty,
+  .reports-period, .report-receipt-paper, .dialog, .sheet, .customer-profile-sheet,
+  .new-entry-screen, .quick-customer-screen, .reminder-screen, .report-share-modal,
+  .report-receipt-modal, .customer-bill-modal, .install-help-modal,
+  .my-ledger-entry-row, .my-ledger-entry-menu > summary, .my-ledger-entry-menu-options
+) {
+  border: 1.1px solid #2E7D32 !important;
+  border-style: solid !important;
+  border-color: #2E7D32 !important;
+  box-sizing: border-box !important;
+}
+body:has(.app.theme-fresh) :is(.app, .customer-profile-overlay, .new-entry-overlay, .reminder-overlay, .payment-qr-dialog, .report-income-dialog, .report-share-modal, .report-receipt-modal, .customer-bill-modal, .install-help-modal, .overlay) :is(
+  button, input:not([type="hidden"]), select, textarea
+) {
+  border: 1.1px solid #2E7D32 !important;
+  border-style: solid !important;
+  border-color: #2E7D32 !important;
+  box-sizing: border-box !important;
+}
