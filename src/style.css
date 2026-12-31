@@ -4572,3 +4572,38 @@ body {
   outline:0 !important;
   box-shadow:none !important;
 }
+
+
+/* KHATAPRO My Accounts — Cash and Online balances share one equal-width row. */
+.app .my-ledger-page .my-ledger-summary > .my-ledger-balance-summary {
+  display:grid !important;
+  grid-column:1 / -1 !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:8px !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+.app .my-ledger-page .my-ledger-summary > .my-ledger-balance-summary > div {
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:center !important;
+  gap:5px !important;
+  min-width:0 !important;
+  min-height:70px !important;
+  margin:0 !important;
+  padding:10px 11px !important;
+  border:1.1px solid #B58A2A !important;
+  border-radius:12px !important;
+  background:#FFFFFF !important;
+  box-shadow:0 2px 7px rgba(30,65,31,.06) !important;
+}
+@media(max-width:360px) {
+  .app .my-ledger-page .my-ledger-summary > .my-ledger-balance-summary { gap:6px !important; }
+  .app .my-ledger-page .my-ledger-summary > .my-ledger-balance-summary > div { min-height:65px !important; padding:9px !important; }
+}
