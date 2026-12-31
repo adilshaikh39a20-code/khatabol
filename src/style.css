@@ -5193,3 +5193,39 @@ body:has(.app.theme-fresh) :is(.app, .customer-profile-overlay, .new-entry-overl
   border: 1.1px solid #2E7D32 !important;
   border-radius: 10px !important;
 }
+
+
+/* KHATAPRO targeted cleanup: modal footer and Add Customer wrapper must not draw nested outlines. */
+.new-entry-screen .new-entry-footer,
+.new-entry-screen .new-entry-footer::before,
+.new-entry-screen .new-entry-footer::after {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background-image: none !important;
+}
+.fullpage-modal-overlay > .dialog > .photo-picker,
+.fullpage-modal-overlay > .dialog > .section {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+.fullpage-modal-overlay > .dialog > .photo-picker {
+  background: transparent !important;
+}
+.settings-group > .setting-row,
+.settings-group > .setting-note,
+.settings-group > .opening-online-grid,
+.settings-group > .recycle-settings {
+  box-shadow: none !important;
+}
+.app .search,
+.app .search:focus-within {
+  box-shadow: none !important;
+}
+.app .search > input {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
