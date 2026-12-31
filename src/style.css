@@ -2967,3 +2967,82 @@ body > .new-entry-overlay > .new-entry-screen,
     padding: 11px !important;
   }
 }
+
+
+/* KHATAPRO Batch C — minimum 44px touch targets for search, chips, buttons and action rows. */
+.search {
+  height: 44px !important;
+  min-height: 44px !important;
+}
+.search input {
+  min-height: 42px !important;
+}
+.category-chip,
+.amount-chip,
+.date-chip,
+.expense-category-chips .category-chip,
+.period-tabs button,
+.date-shortcuts button,
+.amount-chips button,
+.snooze-options button {
+  min-height: 44px !important;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+  box-sizing: border-box !important;
+}
+.app button,
+.dialog button,
+.reminder-screen button,
+.customer-profile-overlay button,
+.new-entry-overlay button,
+.report-share-modal button,
+.customer-bill-modal button {
+  min-height: 44px !important;
+  box-sizing: border-box !important;
+}
+.app nav.main-bottom-nav > button {
+  min-height: 58px !important;
+}
+.app .close,
+.dialog .close,
+.reminder-screen .close {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+}
+.app .setting,
+.app .setting-row,
+.app .person,
+.app .contact-actions a,
+.customer-profile-overlay .customer-profile-actions a,
+.customer-profile-overlay .customer-profile-actions button {
+  min-height: 44px !important;
+}
+.app .text-button {
+  min-height: 44px !important;
+  padding: 8px 6px !important;
+}
+.app .setting-actions button,
+.app .photo-actions button,
+.app .custom-category button,
+.app .custom-entry-category button,
+.app .pause-reminder,
+.reminder-screen .pause-reminder,
+.reminder-screen .reminder-whatsapp {
+  min-height: 44px !important;
+}
+.app input:not([type=checkbox]):not([type=radio]),
+.app select,
+.app textarea,
+.dialog input:not([type=checkbox]):not([type=radio]),
+.dialog select,
+.dialog textarea {
+  min-height: 44px !important;
+  box-sizing: border-box !important;
+}
+.app input[type=checkbox],
+.dialog input[type=checkbox] {
+  min-width: 20px !important;
+  min-height: 20px !important;
+}
