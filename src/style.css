@@ -4781,3 +4781,62 @@ body {
 .app .my-ledger-page .my-ledger-entry-menu-options > button.danger-text {
   color: #C62828 !important;
 }
+
+/* KHATAPRO — enforce visible Simple History card spacing and unclipped menu. */
+.app .my-ledger-page .my-ledger-entries {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 11px !important;
+  overflow: visible !important;
+}
+.app .my-ledger-page .my-ledger-entries > .my-ledger-entry-row {
+  margin: 0 !important;
+  width: 100% !important;
+  position: relative !important;
+  overflow: visible !important;
+  isolation: isolate;
+}
+.app .my-ledger-page .my-ledger-entries > .my-ledger-entry-row:has(.my-ledger-entry-menu[open]) {
+  z-index: 10000 !important;
+  isolation: auto;
+}
+.app .my-ledger-page .my-ledger-entry-menu-options {
+  position: absolute !important;
+  z-index: 10001 !important;
+  top: calc(100% + 5px) !important;
+  right: 0 !important;
+  min-width: 142px !important;
+  width: max-content !important;
+  max-width: calc(100vw - 24px) !important;
+  background: #FFFFFF !important;
+  border: 1px solid #C9D5C8 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.22) !important;
+  color: #20251F !important;
+  padding: 6px !important;
+  overflow: visible !important;
+  white-space: nowrap !important;
+}
+.app .my-ledger-page .my-ledger-entry-menu-options > button {
+  min-width: 128px !important;
+  min-height: 38px !important;
+  width: 100% !important;
+  padding: 8px 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  background: #FFFFFF !important;
+  color: #20251F !important;
+}
+.app .my-ledger-page .my-ledger-entry-menu-options > button.danger-text {
+  color: #C62828 !important;
+}
+.app .my-ledger-page .my-ledger-entries > .my-ledger-entry-row:last-child .my-ledger-entry-menu-options {
+  top: auto !important;
+  bottom: calc(100% + 5px) !important;
+}
