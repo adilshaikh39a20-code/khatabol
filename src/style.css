@@ -3158,141 +3158,49 @@ body > .new-entry-overlay > .new-entry-screen,
 }
 
 
-/* KHATAPRO Theme 2 — fresh light blue/teal palette; Theme 1 remains the default. */
-body:has(.app.theme-fresh) { background:#F1F6FB !important; color:#172B43 !important; }
-body:has(.app.theme-fresh) .app { background:#F1F6FB !important; color:#172B43 !important; }
-body:has(.app.theme-fresh) .app header,
-body:has(.app.theme-fresh) .app nav.main-bottom-nav,
-body:has(.app.theme-fresh) .app .settings-group,
-body:has(.app.theme-fresh) .app .totals > div,
-body:has(.app.theme-fresh) .app .report-summary > div,
-body:has(.app.theme-fresh) .app .report-card,
-body:has(.app.theme-fresh) .app .report-period,
-body:has(.app.theme-fresh) .app .cash-panel,
-body:has(.app.theme-fresh) .app .expense-panel,
-body:has(.app.theme-fresh) .app .self-ledger-panel,
-body:has(.app.theme-fresh) .app .setting-row,
-body:has(.app.theme-fresh) .app .setting,
-body:has(.app.theme-fresh) .app .simple-add-card,
-body:has(.app.theme-fresh) .app .add-action-card,
-body:has(.app.theme-fresh) .app .feature-card,
-body:has(.app.theme-fresh) .app .demo-card,
-body:has(.app.theme-fresh) .app .voice,
-body:has(.app.theme-fresh) .app .profile-details,
-body:has(.app.theme-fresh) .app .backup-reminder-card,
-body:has(.app.theme-fresh) .app .backup-safety-note,
-body:has(.app.theme-fresh) .app .customer-profile-history,
-body:has(.app.theme-fresh) .app .customer-profile-balance {
-  background:#FFFFFF !important;
-  color:#172B43 !important;
-  border-color:#D8E4EF !important;
-}
-body:has(.app.theme-fresh) .app .brand strong,
-body:has(.app.theme-fresh) .app .settings-group > h2,
-body:has(.app.theme-fresh) .app .about h2,
-body:has(.app.theme-fresh) .app .add-action b,
-body:has(.app.theme-fresh) .app .demo-name,
-body:has(.app.theme-fresh) .app .demo-modal-title,
-body:has(.app.theme-fresh) .app .section h2,
-body:has(.app.theme-fresh) .app .reports-page-head h1,
-body:has(.app.theme-fresh) .app .settings-page h1,
-body:has(.app.theme-fresh) .app .my-ledger-page h1 {
-  color:#174A70 !important;
-}
-body:has(.app.theme-fresh) .app .eyebrow { color:#47728F !important; }
-body:has(.app.theme-fresh) .app :is(.muted,.field-hint,.credit,.setting small,.setting-row small,.pname small,.balance small,.entry small,.report-summary small,.report-detail-row small,.report-payment-row small,.demo-note,.demo-card p,.photo-picker small,.section small) {
-  color:#52677B !important;
-}
-body:has(.app.theme-fresh) .app :is(p,b,strong,label,span,small,h1,h2,h3) { text-shadow:none; }
+/* KHATAPRO Theme 2 — clean fresh light blue / teal; Theme 1 untouched. */
+body:has(.app.theme-fresh), body:has(.app.theme-fresh) .app { background:#F7FBFF !important; color:#18324A !important; }
+body:has(.app.theme-fresh) .app :is(header,nav.main-bottom-nav,.settings-group,.totals>div,.home-totals>div,.self-home-summary>div,.self-ledger-summary>div,.my-ledger-summary>div,.report-summary>div,.report-card,.report-period,.cash-panel,.expense-panel,.self-ledger-panel,.setting-row,.setting,.simple-add-card,.add-action-card,.feature-card,.demo-card,.voice,.profile-details,.backup-reminder-card,.backup-safety-note,.customer-profile-history,.customer-profile-balance,.customer-profile-empty,.customer-bill-preview,.payment-qr-card) { background:#fff !important; color:#18324A !important; border-color:#DCEAF4 !important; }
+body:has(.app.theme-fresh) .app :is(h1,h2,h3,.brand strong,.settings-group>h2,.about h2,.add-action b,.demo-name,.demo-modal-title,.section h2,.reports-page-head h1,.settings-page h1,.my-ledger-page h1,.report-card-head h2) { color:#174D70 !important; }
+body:has(.app.theme-fresh) .app .eyebrow { color:#477B99 !important; }
+body:has(.app.theme-fresh) .app :is(.muted,.field-hint,.credit,.setting small,.setting-row small,.pname small,.balance small,.entry small,.report-summary small,.report-detail-row small,.report-payment-row small,.demo-note,.demo-card p,.photo-picker small,.section small,.profile-heading small,.reminder-meta small) { color:#526B80 !important; }
+body:has(.app.theme-fresh) .app :is(p,b,strong,label,span,small,h1,h2,h3) { text-shadow:none !important; }
 body:has(.app.theme-fresh) .app .green { color:#087F8C !important; }
-body:has(.app.theme-fresh) .app .red { color:#C43D4B !important; }
-body:has(.app.theme-fresh) .app .amber { color:#94630B !important; }
-body:has(.app.theme-fresh) .app .primary,
-body:has(.app.theme-fresh) .app .new-hisaab,
-body:has(.app.theme-fresh) .app .nav-add-button {
-  background:#176B87 !important;
-  color:#FFFFFF !important;
-  border-color:#176B87 !important;
-}
-body:has(.app.theme-fresh) .app .secondary,
-body:has(.app.theme-fresh) .app .period-tabs button,
-body:has(.app.theme-fresh) .app .category-chip,
-body:has(.app.theme-fresh) .app .amount-chip,
-body:has(.app.theme-fresh) .app .date-chip {
-  background:#EAF3F8 !important;
-  color:#174A70 !important;
-  border-color:#C9DCE9 !important;
-}
-body:has(.app.theme-fresh) .app .period-tabs button.active,
-body:has(.app.theme-fresh) .app .seg .on {
-  background:#D8EEF1 !important;
-  color:#075B68 !important;
-  border-color:#70B8C2 !important;
-}
-body:has(.app.theme-fresh) .app .seg,
-body:has(.app.theme-fresh) .app .search,
-body:has(.app.theme-fresh) .app input:not([type=checkbox]):not([type=radio]),
-body:has(.app.theme-fresh) .app select,
-body:has(.app.theme-fresh) .app textarea {
-  background:#FFFFFF !important;
-  color:#172B43 !important;
-  border-color:#C9D8E5 !important;
-}
-body:has(.app.theme-fresh) .app input::placeholder,
-body:has(.app.theme-fresh) .app textarea::placeholder { color:#667B8E !important; opacity:1 !important; }
-body:has(.app.theme-fresh) .app .setting-row input[type=checkbox] { accent-color:#176B87 !important; }
-body:has(.app.theme-fresh) .app nav.main-bottom-nav { border-top-color:#D8E4EF !important; }
-body:has(.app.theme-fresh) .app nav.main-bottom-nav button { color:#52677B !important; }
+body:has(.app.theme-fresh) .app .red { color:#B83245 !important; }
+body:has(.app.theme-fresh) .app .amber { color:#805600 !important; }
+body:has(.app.theme-fresh) .app :is(.primary,.new-hisaab,.nav-add-button,.install-app-cta) { background:#087E96 !important; color:#fff !important; border-color:#087E96 !important; }
+body:has(.app.theme-fresh) .app :is(.secondary,.period-tabs button,.category-chip,.amount-chip,.date-chip,.snooze-options button) { background:#EAF5FC !important; color:#174D70 !important; border:1px solid #C9DFEF !important; }
+body:has(.app.theme-fresh) .app :is(.period-tabs button.active,.seg .on) { background:#DDF3F5 !important; color:#075B68 !important; border-color:#79C1CA !important; }
+body:has(.app.theme-fresh) .app :is(.seg,.search,input:not([type=checkbox]):not([type=radio]),select,textarea,.cash-entry-grid input,.cash-entry-grid select,.expense-grid input,.expense-panel select,.custom-category input,.expense-note,.cash-note) { background:#fff !important; color:#18324A !important; border-color:#C9DCEB !important; }
+body:has(.app.theme-fresh) .app :is(input,textarea)::placeholder { color:#60798D !important; opacity:1 !important; }
+body:has(.app.theme-fresh) .app input:focus,body:has(.app.theme-fresh) .app select:focus,body:has(.app.theme-fresh) .app textarea:focus { outline-color:#168AA0 !important; }
+body:has(.app.theme-fresh) .app .setting-row input[type=checkbox] { accent-color:#087E96 !important; }
+body:has(.app.theme-fresh) .app nav.main-bottom-nav { border-top-color:#DCEAF4 !important; background:#fff !important; }
+body:has(.app.theme-fresh) .app nav.main-bottom-nav button { color:#526B80 !important; }
 body:has(.app.theme-fresh) .app nav.main-bottom-nav button.selected { color:#087F8C !important; }
-body:has(.app.theme-fresh) .app .logo { background:#176B87 !important; color:#FFFFFF !important; }
-body:has(.app.theme-fresh) .app .avatar { background:#E1F0F3 !important; color:#087F8C !important; }
-body:has(.app.theme-fresh) .app .balancebox,
-body:has(.app.theme-fresh) .app .cash-top,
-body:has(.app.theme-fresh) .app .feature-working,
-body:has(.app.theme-fresh) .app .demo-mock,
-body:has(.app.theme-fresh) .app .mini-preview,
-body:has(.app.theme-fresh) .app .ref-code {
-  background:#EAF3F8 !important;
-  color:#174A70 !important;
-  border-color:#C9DCE9 !important;
-}
-body:has(.app.theme-fresh) .app .report-card-head,
-body:has(.app.theme-fresh) .app .report-card-subsection,
-body:has(.app.theme-fresh) .app .category-summary,
-body:has(.app.theme-fresh) .app .person,
-body:has(.app.theme-fresh) .app .entry,
-body:has(.app.theme-fresh) .app .expense-list > div {
-  border-color:#E0E9F0 !important;
-}
-body:has(.app.theme-fresh) .app .bar-track { background:#E2EBF2 !important; }
+body:has(.app.theme-fresh) .app .logo { background:#087E96 !important; color:#fff !important; }
+body:has(.app.theme-fresh) .app .avatar { background:#E2F3F6 !important; color:#087F8C !important; }
+body:has(.app.theme-fresh) .app :is(.balancebox,.cash-top,.feature-working,.demo-mock,.mini-preview,.ref-code,.reminder-person,.reminder-meta>div,.payment-inline) { background:#EAF5FC !important; color:#174D70 !important; border-color:#C9DFEF !important; }
+body:has(.app.theme-fresh) .app :is(.report-card-head,.report-card-subsection,.category-summary,.person,.entry,.expense-list>div) { border-color:#E1EBF2 !important; }
+body:has(.app.theme-fresh) .app .bar-track { background:#E5EFF6 !important; }
 body:has(.app.theme-fresh) .app .bar-in { background:#1495A2 !important; }
-body:has(.app.theme-fresh) .app .bar-out { background:#C85A63 !important; }
-body:has(.app.theme-fresh) .app .demo-badge,
-body:has(.app.theme-fresh) .app .mini-pill,
-body:has(.app.theme-fresh) .app .mini-share-tag,
-body:has(.app.theme-fresh) .app .mini-copy-tag { background:#DDF1F2 !important; color:#075B68 !important; }
-body:has(.app.theme-fresh) .app .contact-call { background:#E7F1FC !important; color:#175A91 !important; }
-body:has(.app.theme-fresh) .app .contact-wa { background:#E2F3ED !important; color:#176B50 !important; }
-body:has(.app.theme-fresh) .app .contact-sms { background:#EDF1F5 !important; color:#42576A !important; }
-body:has(.app.theme-fresh) .app .report-share-trigger { color:#174A70 !important; border-color:#C9DCE9 !important; }
-body:has(.app.theme-fresh) .app .install-app-card { background:#FFFFFF !important; border-color:#D8E4EF !important; color:#172B43 !important; }
-body:has(.app.theme-fresh) .app .install-app-cta { background:#176B87 !important; color:#FFFFFF !important; }
-body:has(.app.theme-fresh) .app .offline-banner,
-body:has(.app.theme-fresh) .app .storage-quota-banner { background:#EAF3F8 !important; color:#174A70 !important; border-color:#C9DCE9 !important; }
-
-/* Keep portal overlays readable in either theme, including full-screen dialogs. */
-body:has(.app.theme-fresh) :is(.customer-profile-overlay,.new-entry-overlay,.reminder-overlay,.payment-qr-dialog,.report-income-dialog,.report-share-modal,.report-receipt-modal,.customer-bill-modal,.install-help-modal,.overlay) :is(.dialog,.sheet,.customer-profile-sheet,.new-entry-screen,.reminder-screen,.payment-qr-card,.report-share-card,.customer-bill-preview,.install-help-modal) {
-  background:#FFFFFF !important;
-  color:#172B43 !important;
-  border-color:#D8E4EF !important;
-}
-body:has(.app.theme-fresh) :is(.customer-profile-overlay,.new-entry-overlay,.reminder-overlay,.payment-qr-dialog,.report-income-dialog,.report-share-modal,.report-receipt-modal,.customer-bill-modal,.install-help-modal,.overlay) :is(h1,h2,h3,b,strong,label,p,small,span) { text-shadow:none; }
-body:has(.app.theme-fresh) :is(.customer-profile-overlay,.new-entry-overlay,.reminder-overlay,.payment-qr-dialog,.report-income-dialog,.report-share-modal,.report-receipt-modal,.customer-bill-modal,.install-help-modal,.overlay) :is(.muted,.field-hint,small) { color:#52677B; }
-body:has(.app.theme-fresh) :is(.customer-profile-overlay,.new-entry-overlay,.reminder-overlay,.payment-qr-dialog,.report-income-dialog,.report-share-modal,.report-receipt-modal,.customer-bill-modal,.install-help-modal,.overlay) :is(input,select,textarea) { background:#FFFFFF !important; color:#172B43 !important; border-color:#C9D8E5 !important; }
-body:has(.app.theme-fresh) :is(.customer-profile-overlay,.new-entry-overlay,.reminder-overlay,.payment-qr-dialog,.report-income-dialog,.report-share-modal,.report-receipt-modal,.customer-bill-modal,.install-help-modal,.overlay) .primary { background:#176B87 !important; color:#FFFFFF !important; }
-body:has(.app.theme-fresh) .reminder-overlay { background:#F1F6FB !important; }
-body:has(.app.theme-fresh) .reminder-screen .reminder-person,
-body:has(.app.theme-fresh) .reminder-screen .reminder-meta > div,
-body:has(.app.theme-fresh) .reminder-screen .payment-inline { background:#EAF3F8 !important; color:#172B43 !important; }
-body:has(.app.theme-fresh) .reminder-screen .reminder-balance { background:#FCEDEF !important; color:#8E2733 !important; }
-body:has(.app.theme-fresh) .reminder-screen .reminder-whatsapp { background:#168B59 !important; color:#FFFFFF !important; }
+body:has(.app.theme-fresh) .app .bar-out { background:#D05A68 !important; }
+body:has(.app.theme-fresh) .app :is(.demo-badge,.mini-pill,.mini-share-tag,.mini-copy-tag) { background:#DDF3F5 !important; color:#075B68 !important; }
+body:has(.app.theme-fresh) .app .contact-call { background:#E7F2FC !important; color:#175A91 !important; }
+body:has(.app.theme-fresh) .app .contact-wa { background:#E2F4ED !important; color:#176B50 !important; }
+body:has(.app.theme-fresh) .app .contact-sms { background:#EDF2F6 !important; color:#42576A !important; }
+body:has(.app.theme-fresh) .app .report-share-trigger { color:#174D70 !important; border-color:#C9DFEF !important; }
+body:has(.app.theme-fresh) .app .install-app-card { background:#fff !important; border-color:#DCEAF4 !important; color:#18324A !important; }
+body:has(.app.theme-fresh) .app :is(.offline-banner,.storage-quota-banner) { background:#EAF5FC !important; color:#174D70 !important; border-color:#C9DFEF !important; }
+body:has(.app.theme-fresh) :is(.customer-profile-overlay,.new-entry-overlay,.reminder-overlay,.payment-qr-dialog,.report-income-dialog,.report-share-modal,.report-receipt-modal,.customer-bill-modal,.install-help-modal,.overlay) { color:#18324A !important; }
+body:has(.app.theme-fresh) :is(.customer-profile-overlay,.new-entry-overlay,.reminder-overlay,.payment-qr-dialog,.report-income-dialog,.report-share-modal,.report-receipt-modal,.customer-bill-modal,.install-help-modal,.overlay) :is(.dialog,.sheet,.customer-profile-sheet,.new-entry-screen,.reminder-screen,.payment-qr-card,.report-share-card,.customer-bill-preview,.install-help-modal) { background:#fff !important; color:#18324A !important; border-color:#DCEAF4 !important; }
+body:has(.app.theme-fresh) :is(.customer-profile-overlay,.new-entry-overlay,.reminder-overlay,.payment-qr-dialog,.report-income-dialog,.report-share-modal,.report-receipt-modal,.customer-bill-modal,.install-help-modal,.overlay) :is(h1,h2,h3,b,strong,label,p,small,span) { text-shadow:none !important; }
+body:has(.app.theme-fresh) :is(.customer-profile-overlay,.new-entry-overlay,.reminder-overlay,.payment-qr-dialog,.report-income-dialog,.report-share-modal,.report-receipt-modal,.customer-bill-modal,.install-help-modal,.overlay) :is(.muted,.field-hint,small) { color:#526B80 !important; }
+body:has(.app.theme-fresh) :is(.customer-profile-overlay,.new-entry-overlay,.reminder-overlay,.payment-qr-dialog,.report-income-dialog,.report-share-modal,.report-receipt-modal,.customer-bill-modal,.install-help-modal,.overlay) :is(input,select,textarea) { background:#fff !important; color:#18324A !important; border-color:#C9DCEB !important; }
+body:has(.app.theme-fresh) :is(.customer-profile-overlay,.new-entry-overlay,.reminder-overlay,.payment-qr-dialog,.report-income-dialog,.report-share-modal,.report-receipt-modal,.customer-bill-modal,.install-help-modal,.overlay) .primary { background:#087E96 !important; color:#fff !important; }
+body:has(.app.theme-fresh) .reminder-overlay { background:#F7FBFF !important; }
+body:has(.app.theme-fresh) .reminder-screen { background:#fff !important; color:#18324A !important; }
+body:has(.app.theme-fresh) .reminder-screen .reminder-balance { background:#E8F5FA !important; color:#174D70 !important; }
+body:has(.app.theme-fresh) .reminder-screen .reminder-whatsapp { background:#168B59 !important; color:#fff !important; }
+body:has(.app.theme-fresh) :is(.app,.customer-profile-overlay,.new-entry-overlay,.reminder-overlay,.payment-qr-dialog,.report-income-dialog,.report-share-modal,.report-receipt-modal,.customer-bill-modal,.install-help-modal,.overlay) :is(.person,.entry,.report-detail-row,.category-report-row,.report-payment-row,.report-pending-head,.expense-list>div,.setting-row,.setting,.report-card,.report-summary>div,.cash-panel,.expense-panel,.profile-details,.dialog,.sheet,.customer-profile-sheet,.new-entry-screen,.reminder-screen) { min-width:0 !important; overflow-wrap:anywhere !important; }
+body:has(.app.theme-fresh) :is(.app,.customer-profile-overlay,.new-entry-overlay,.reminder-overlay,.payment-qr-dialog,.report-income-dialog,.report-share-modal,.report-receipt-modal,.customer-bill-modal,.install-help-modal,.overlay) :is(button,input,select,textarea,.primary,.secondary,.category-chip,.amount-chip,.date-chip) { min-width:0; max-width:100%; overflow-wrap:anywhere; line-height:1.35; }
