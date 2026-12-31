@@ -5123,3 +5123,69 @@ body {
   outline: 0 !important;
   box-shadow: none !important;
 }
+
+
+/* KHATAPRO — final A-to-Z nested-box cleanup for both visual modes.
+   Keep the approved outer cards/panels; remove borders from their inner wrappers and controls. */
+:where(.app, .customer-profile-overlay, .new-entry-overlay, .reminder-overlay, .payment-qr-dialog, .report-income-dialog, .report-share-modal, .report-receipt-modal, .customer-bill-modal, .install-help-modal, .overlay) :is(
+  .report-card-head, .report-card-subsection, .report-detail-row, .report-payment-row,
+  .category-report-row, .report-pending-customer, .report-share-period,
+  .report-share-checks > label, .report-share-select, .report-share-footer,
+  .settings-group > *, .settings-group .opening-online-grid > *,
+  .setting-row, .setting-note, .opening-online-grid, .recycle-empty,
+  .profile-details, .customer-profile-empty, .customer-profile-history-list .entry,
+  .reminder-person, .reminder-balance, .reminder-last, .reminder-meta > div,
+  .payment-inline, .selected-customer-strip, .entry-amount-wrap,
+  .amount-chips, .expense-category-chips, .date-shortcuts,
+  .category-chip, .amount-chip, .date-chip, .inline-check,
+  .photo-picker, .photo-picker > *, .photo-actions,
+  .my-ledger-entry-menu > summary, .my-ledger-entry-menu-options > button,
+  .demo-mock, .feature-working, .backup-safety-note, .backup-reminder-card
+) {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Inner rows/wrappers remain visually flat in Mode 1 and Mode 2. */
+:where(.app, .customer-profile-overlay, .new-entry-overlay, .reminder-overlay, .payment-qr-dialog, .report-income-dialog, .report-share-modal, .report-receipt-modal, .customer-bill-modal, .install-help-modal, .overlay) :is(
+  .report-card-head, .report-card-subsection, .report-detail-row, .report-payment-row,
+  .category-report-row, .report-pending-customer, .settings-group > *,
+  .setting-row, .setting-note, .opening-online-grid, .recycle-empty,
+  .profile-details, .customer-profile-empty, .reminder-person,
+  .reminder-balance, .reminder-last, .reminder-meta > div, .payment-inline,
+  .selected-customer-strip, .entry-amount-wrap, .amount-chips,
+  .expense-category-chips, .date-shortcuts, .photo-picker,
+  .demo-mock, .feature-working
+) {
+  border-radius: 0 !important;
+  background-image: none !important;
+}
+
+/* Re-assert only the primary single-line card/panel surfaces. */
+:where(.app, .customer-profile-overlay, .new-entry-overlay, .reminder-overlay, .payment-qr-dialog, .report-income-dialog, .report-share-modal, .report-receipt-modal, .customer-bill-modal, .install-help-modal, .overlay) :is(
+  .totals > div, .home-totals > div, .self-home-summary > div,
+  .self-ledger-summary > div, .my-ledger-summary > div, .report-summary > div,
+  .person, .search, .settings-group, .setting, .recycle-settings,
+  .cash-panel, .expense-panel, .self-ledger-panel, .report-card,
+  .category-report-card, .report-payment-card, .report-details-card,
+  .simple-add-card, .add-action-card, .feature-card, .payment-qr-card,
+  .customer-bill-preview, .demo-card, .voice, .customer-profile-balance,
+  .customer-profile-history, .my-ledger-entry-row, .report-receipt-paper,
+  .customer-profile-sheet, .new-entry-screen, .reminder-screen,
+  .report-share-modal, .report-receipt-modal, .customer-bill-modal,
+  .install-help-modal
+) {
+  border: 1.1px solid var(--kp-card-border, #E4E7E4) !important;
+  border-radius: 12px !important;
+  box-sizing: border-box !important;
+}
+
+/* Controls never add a second outline inside a primary surface. */
+:where(.app, .customer-profile-overlay, .new-entry-overlay, .reminder-overlay, .payment-qr-dialog, .report-income-dialog, .report-share-modal, .report-receipt-modal, .customer-bill-modal, .install-help-modal, .overlay) :is(
+  input:not([type="hidden"]), select, textarea, button,
+  .category-chip, .amount-chip, .date-chip, .inline-check
+) {
+  outline: 0 !important;
+  box-shadow: none !important;
+}
