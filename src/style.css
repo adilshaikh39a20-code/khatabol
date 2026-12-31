@@ -5137,3 +5137,19 @@ body:has(.app.theme-fresh) :is(.app, .customer-profile-overlay, .new-entry-overl
   border-bottom: 0 !important;
   box-shadow: none !important;
 }
+
+
+/* KHATAPRO — Customer Profile reminder must stack above the profile sheet. */
+.reminder-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 12000 !important;
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+.reminder-overlay > .reminder-screen {
+  position: relative !important;
+  z-index: 12001 !important;
+}
