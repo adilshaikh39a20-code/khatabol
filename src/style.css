@@ -2176,3 +2176,63 @@ html,body,#root,.app{background:var(--kp-page)}
     justify-self: start;
   }
 }
+
+
+/* Batch 3: targeted LOW-severity touch targets and empty-state consistency. */
+/* 1–2. Home install CTA and customer empty-state surface. */
+.install-app-cta{min-height:44px;padding:9px 18px}
+.app main>.empty{min-height:132px;margin:14px 0;padding:22px 16px;gap:8px;background:var(--kp-card);border:1px solid var(--kp-card-border);border-radius:14px;box-shadow:0 2px 9px rgba(30,65,31,.045)}
+.app main>.empty>svg{width:26px;height:26px;color:var(--kp-positive);margin-bottom:2px}
+.app main>.empty>b{color:var(--kp-text,#243328);font-size:13px}
+.app main>.empty>small{color:var(--kp-muted,#687568);font-size:11px;line-height:1.45}
+/* 3. Keep all six Add Hub cards readable at 320px. */
+.simple-add-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.simple-add-card{min-width:0;overflow:hidden}
+.simple-add-card b,.simple-add-card small{max-width:100%;overflow-wrap:anywhere;word-break:normal}
+@media(max-width:340px){.simple-add-grid{gap:7px}.simple-add-card{padding:9px;gap:7px}.simple-add-card>span{width:36px;height:36px;flex-basis:36px}.simple-add-card b{font-size:11px}.simple-add-card small{font-size:9px}}
+/* 4. Report breakdowns use the same icon, heading and helper structure. */
+.report-breakdown-empty{margin:10px 0;padding:16px 12px!important;gap:6px!important}
+.report-breakdown-empty>svg{color:var(--kp-positive)}
+.report-breakdown-empty>b{font-size:12px;color:var(--kp-text,#243328)}
+.report-breakdown-empty>small{font-size:10px;color:var(--kp-muted,#687568)}
+/* 5. New Entry form controls meet the 44px touch target. */
+.new-entry-screen .new-entry-scroll>select,
+.new-entry-screen .new-entry-scroll>input:not([type=checkbox]),
+.new-entry-screen .entry-amount-wrap,
+.new-entry-screen .entry-amount-wrap input,
+.new-entry-screen .new-entry-scroll input[type=date],
+.new-entry-screen .entry-reason-chips .category-chip,
+.new-entry-screen .amount-chips .category-chip,
+.new-entry-screen .date-shortcuts .category-chip{min-height:44px}
+.new-entry-screen .entry-amount-wrap input{height:44px}
+.new-entry-screen .new-entry-scroll>label.inline-check{min-height:44px;display:flex;align-items:center;gap:8px}
+/* 6–7. Photo removal and UPI edit/remove controls. */
+.photo-picker .text-button,.payment-qr-actions .text-button{min-height:44px;padding:8px 10px;display:inline-flex;align-items:center;justify-content:center}
+.payment-qr-actions button{min-height:44px}
+/* 8. Modal/header close controls meet 44px. */
+.close{width:44px;height:44px;min-width:44px;min-height:44px}
+.customer-profile-sheet>.section:first-child .close{width:44px;height:44px;min-width:44px;min-height:44px}
+/* 9. Backup/Restore device validation remains a documented manual test; no behavior change. */
+/* 10. App Lock has a dedicated selector, separate from payment reminders. */
+.lock-screen-overlay{z-index:9999}
+.lock-screen{width:min(100%,600px);min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.lock-screen h2{margin:0}
+.lock-screen p{line-height:1.5}
+/* 11. Recycle Bin empty state. */
+.recycle-settings .recycle-empty{margin:12px 0;padding:20px 14px;gap:8px;background:var(--kp-card-green,var(--kp-card));border:1px solid var(--kp-card-border);border-radius:12px}
+.recycle-empty>svg{color:var(--kp-positive)}
+.recycle-empty>b{color:var(--kp-text,#243328)}
+.recycle-empty>small{color:var(--kp-muted,#687568);line-height:1.45}
+/* 12. Header and bottom navigation interactive controls. */
+header button,header a{min-width:44px;min-height:44px}
+.main-bottom-nav button{min-height:54px;min-width:44px}
+.main-bottom-nav .nav-add-button{min-height:54px}
+/* 13. Shared empty-state icon, heading and helper rhythm. */
+.empty{align-content:center;text-align:center}
+.empty>svg{flex:none}
+.empty>b{display:block;line-height:1.35}
+.empty>small{display:block;line-height:1.45;max-width:36ch}
+.customer-profile-empty{display:grid;justify-items:center;gap:7px;padding:18px 12px;border:1px dashed var(--kp-card-border);border-radius:12px;background:var(--kp-card)}
+.customer-profile-empty>svg{color:var(--kp-positive)}
+.customer-profile-empty>b{font-size:12px}
+.customer-profile-empty>small{font-size:10px;line-height:1.45;color:var(--kp-muted,#687568)}
