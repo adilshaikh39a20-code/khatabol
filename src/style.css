@@ -2873,3 +2873,97 @@ body > .new-entry-overlay > .new-entry-screen,
     font-size: 9.5px !important;
   }
 }
+
+
+/* KHATAPRO Batch B — compact card sizing on Home, Add, Reports, Settings and Profile. */
+@media (max-width: 600px) {
+  /* Home summary and customer list */
+  .home-totals > div,
+  .self-home-summary > div,
+  .self-ledger-summary > div,
+  .my-ledger-summary > div {
+    padding: 8px 7px !important;
+    min-height: 0 !important;
+    gap: 3px !important;
+  }
+  .home-totals,
+  .self-home-summary,
+  .self-ledger-summary,
+  .my-ledger-summary {
+    gap: 6px !important;
+    margin-top: 12px !important;
+    margin-bottom: 14px !important;
+  }
+  .person { padding-top: 7px !important; padding-bottom: 7px !important; }
+
+  /* Add page action cards */
+  .add-page .simple-add-card,
+  .add-page .add-action-card,
+  .add-page .feature-card,
+  .add-page .demo-card {
+    padding: 9px 10px !important;
+    margin-top: 6px !important;
+    margin-bottom: 6px !important;
+    min-height: 0 !important;
+    gap: 6px !important;
+  }
+  .add-page .simple-add-card .add-card-icon,
+  .add-page .add-action-card .add-card-icon { margin-bottom: 2px !important; }
+
+  /* Reports cards, summaries and sections */
+  .reports-page .report-summary > div,
+  .reports-page .report-card,
+  .reports-page .report-details-card,
+  .reports-page .report-payment-card,
+  .reports-page .category-report-card,
+  .reports-page .customer-report-card,
+  .reports-page .self-report-card,
+  .reports-page .my-expense-report {
+    padding: 9px !important;
+    margin-top: 7px !important;
+    margin-bottom: 7px !important;
+    min-height: 0 !important;
+    gap: 5px !important;
+  }
+  .reports-page .report-summary { gap: 6px !important; margin-bottom: 10px !important; }
+  .reports-page .report-card-head,
+  .reports-page .report-card-subsection { padding-top: 7px !important; padding-bottom: 7px !important; }
+
+  /* Settings groups and rows */
+  .settings-page .settings-group { padding: 8px !important; margin-bottom: 9px !important; }
+  .settings-page .setting,
+  .settings-page .setting-row {
+    padding: 9px 10px !important;
+    margin-top: 7px !important;
+    min-height: 0 !important;
+    gap: 7px !important;
+  }
+  .settings-page .setting-actions { margin-top: 8px !important; gap: 6px !important; }
+
+  /* Customer Profile */
+  .customer-profile-sheet { padding: 12px !important; }
+  .customer-profile-sheet .balancebox,
+  .customer-profile-sheet .profile-details,
+  .customer-profile-sheet .customer-profile-balance,
+  .customer-profile-sheet .customer-profile-history,
+  .customer-profile-sheet .customer-profile-history-list {
+    padding: 9px !important;
+    margin-top: 8px !important;
+    margin-bottom: 8px !important;
+  }
+  .customer-profile-sheet .entry { padding-top: 6px !important; padding-bottom: 6px !important; }
+  .customer-profile-sheet .contact-actions { margin-top: 8px !important; margin-bottom: 9px !important; }
+}
+@media (min-width: 601px) {
+  .home-totals > div, .self-home-summary > div,
+  .self-ledger-summary > div, .my-ledger-summary > div,
+  .add-page .simple-add-card, .add-page .add-action-card,
+  .reports-page .report-summary > div, .reports-page .report-card,
+  .reports-page .report-details-card,
+  .settings-page .settings-group, .settings-page .setting,
+  .settings-page .setting-row,
+  .customer-profile-sheet .balancebox,
+  .customer-profile-sheet .profile-details {
+    padding: 11px !important;
+  }
+}
