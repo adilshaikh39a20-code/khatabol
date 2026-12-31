@@ -377,7 +377,7 @@
     "Net Balance": "Net Balance",
     "Detailed Entries": "Detailed Entries",
     "All Categories": "All Categories",
-    "Udhaar": "Customer Ledger",
+    "Udhaar": "Due",
     "Cash": "Cash",
     "All": "All",
     "No entries in this period.": "No entries in this period.",
@@ -564,7 +564,20 @@
     "Confirm the install prompt.": "Confirm the install prompt.",
     "iPhone par is page ko Safari mein kholein, Share tap karein, phir Add to Home Screen chunein.": "On iPhone, open this page in Safari, tap Share, then choose Add to Home Screen.",
     "Samajh gaya": "Got it",
-    "Storage almost full — please backup and remove old photos": "Storage almost full — please back up your data and remove old photos."
+    "Storage almost full — please backup and remove old photos": "Storage almost full — please back up your data and remove old photos.",
+    "Customer Bill": "Customer Bill",
+    "Share Bill": "Share Bill",
+    "Bill No": "Bill No",
+    "Pending Amount": "Pending Amount",
+    "Last 5 Entries": "Last 5 Entries",
+    "Scan to Pay": "Scan to Pay",
+    "Jama": "Received",
+    "Generating Bill...": "Generating Bill...",
+    "Pehle Settings mein valid UPI ID save karein.": "Save a valid UPI ID in Settings first.",
+    "Is customer ka pending amount nahi hai, QR nahi banega.": "This customer has no pending amount, so a payment QR cannot be created.",
+    "Customer bill nahi ban saka. Dobara try karein.": "Could not generate the customer bill. Please try again.",
+    "Bill download nahi hua.": "Bill could not be downloaded.",
+    "Bill image download ho gayi. WhatsApp mein image attach karein.": "Bill image downloaded. Attach it in WhatsApp."
   },
   "ur": {
     "0": "0",
@@ -1180,7 +1193,20 @@
     "Confirm the install prompt.": "انسٹال کرنے کی درخواست کی تصدیق کریں۔",
     "iPhone par is page ko Safari mein kholein, Share tap karein, phir Add to Home Screen chunein.": "iPhone پر یہ صفحہ Safari میں کھولیں، Share پر ٹیپ کریں، پھر Add to Home Screen منتخب کریں۔",
     "Samajh gaya": "سمجھ گیا",
-    "Storage almost full — please backup and remove old photos": "اسٹوریج تقریباً بھر گئی ہے — براہِ کرم بیک اپ لیں اور پرانی تصاویر ہٹائیں۔"
+    "Storage almost full — please backup and remove old photos": "اسٹوریج تقریباً بھر گئی ہے — براہِ کرم بیک اپ لیں اور پرانی تصاویر ہٹائیں۔",
+    "Customer Bill": "گاہک کا بل",
+    "Share Bill": "بل شیئر کریں",
+    "Bill No": "بل نمبر",
+    "Pending Amount": "بقایا رقم",
+    "Last 5 Entries": "آخری 5 اندراجات",
+    "Scan to Pay": "ادائیگی کے لیے اسکین کریں",
+    "Jama": "جمع",
+    "Generating Bill...": "بل بن رہا ہے...",
+    "Pehle Settings mein valid UPI ID save karein.": "پہلے سیٹنگز میں درست UPI ID محفوظ کریں۔",
+    "Is customer ka pending amount nahi hai, QR nahi banega.": "اس گاہک کی کوئی بقایا رقم نہیں، اس لیے QR نہیں بنے گا۔",
+    "Customer bill nahi ban saka. Dobara try karein.": "گاہک کا بل نہیں بن سکا، دوبارہ کوشش کریں۔",
+    "Bill download nahi hua.": "بل ڈاؤن لوڈ نہیں ہو سکا۔",
+    "Bill image download ho gayi. WhatsApp mein image attach karein.": "بل کی تصویر ڈاؤن لوڈ ہو گئی۔ واٹس ایپ میں منسلک کریں۔"
   },
   "hi": {
     "0": "०",
@@ -1801,6 +1827,19 @@
     "Confirm the install prompt.": "इंस्टॉल करने के संदेश की पुष्टि करें।",
     "iPhone par is page ko Safari mein kholein, Share tap karein, phir Add to Home Screen chunein.": "iPhone पर इस पेज को Safari में खोलें, Share पर टैप करें, फिर Add to Home Screen चुनें।",
     "Samajh gaya": "समझ गया",
-    "Storage almost full — please backup and remove old photos": "स्टोरेज लगभग भर गया है — कृपया बैकअप लें और पुरानी फ़ोटो हटाएँ।"
+    "Storage almost full — please backup and remove old photos": "स्टोरेज लगभग भर गया है — कृपया बैकअप लें और पुरानी फ़ोटो हटाएँ।",
+    "Customer Bill": "ग्राहक बिल",
+    "Share Bill": "बिल शेयर करें",
+    "Bill No": "बिल नंबर",
+    "Pending Amount": "बाकी रकम",
+    "Last 5 Entries": "आखिरी 5 एंट्री",
+    "Scan to Pay": "भुगतान के लिए स्कैन करें",
+    "Jama": "जमा",
+    "Generating Bill...": "बिल बन रहा है...",
+    "Pehle Settings mein valid UPI ID save karein.": "पहले सेटिंग्स में सही UPI ID सेव करें।",
+    "Is customer ka pending amount nahi hai, QR nahi banega.": "इस ग्राहक की कोई बाकी रकम नहीं है, QR नहीं बनेगा।",
+    "Customer bill nahi ban saka. Dobara try karein.": "ग्राहक बिल नहीं बन सका। दोबारा कोशिश करें।",
+    "Bill download nahi hua.": "बिल डाउनलोड नहीं हुआ।",
+    "Bill image download ho gayi. WhatsApp mein image attach karein.": "बिल की इमेज डाउनलोड हो गई। WhatsApp में अटैच करें।"
   }
 }
