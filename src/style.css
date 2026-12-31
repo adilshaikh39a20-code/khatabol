@@ -5122,3 +5122,18 @@ body:has(.app.theme-fresh) :is(.app, .customer-profile-overlay, .new-entry-overl
   flex: 0 0 auto !important;
   padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
 }
+
+
+/* KHATAPRO — remove duplicate horizontal wrapper lines around Save actions only. */
+.new-entry-screen .new-entry-footer {
+  border: 0 !important;
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+.quick-entry-dialog:has(.custom-category),
+.report-income-dialog {
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
