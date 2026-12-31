@@ -4735,3 +4735,49 @@ body {
   text-align: left !important;
 }
 .app .my-ledger-entry-menu-options > button.danger-text { color: var(--kp-negative, #C62828) !important; }
+
+/* KHATAPRO — Simple History card spacing and visible overflow menu. */
+.app .my-ledger-page .my-ledger-entries > .my-ledger-entry-row {
+  box-sizing: border-box !important;
+  margin: 0 0 11px !important;
+  padding: 10px 9px !important;
+  border: 1px solid var(--kp-card-border, #DCE5D8) !important;
+  border-radius: 10px !important;
+  background: #FFFFFF !important;
+  overflow: visible !important;
+}
+.app .my-ledger-page .my-ledger-entries > .my-ledger-entry-row:last-of-type {
+  margin-bottom: 0 !important;
+}
+.app .my-ledger-page .my-ledger-entry-row:has(.my-ledger-entry-menu[open]) {
+  z-index: 1000 !important;
+}
+.app .my-ledger-page .my-ledger-entry-menu {
+  z-index: 1001 !important;
+}
+.app .my-ledger-page .my-ledger-entry-menu-options {
+  box-sizing: border-box !important;
+  z-index: 1002 !important;
+  min-width: 136px !important;
+  width: max-content !important;
+  max-width: min(180px, calc(100vw - 28px)) !important;
+  padding: 6px !important;
+  border: 1px solid #D6DED5 !important;
+  border-radius: 10px !important;
+  background: #FFFFFF !important;
+  color: #20251F !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.20) !important;
+  white-space: nowrap !important;
+}
+.app .my-ledger-page .my-ledger-entry-menu-options > button {
+  box-sizing: border-box !important;
+  min-width: 122px !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  color: #20251F !important;
+  background: #FFFFFF !important;
+}
+.app .my-ledger-page .my-ledger-entry-menu-options > button.danger-text {
+  color: #C62828 !important;
+}
