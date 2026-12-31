@@ -72,8 +72,8 @@ jobs:
           path = Path("android/app/build.gradle")
           text = path.read_text()
           run_number = os.environ["RUN_NUMBER"]
-          text, count_code = re.subn(r'versionCode\\s+\\d+', f'versionCode {run_number}', text, count=1)
-          text, count_name = re.subn(r'versionName\\s+["\\'][^"\\']+["\\']', f'versionName "1.0.{run_number}"', text, count=1)
+          text, count_code = re.subn(r"versionCode\s+\d+", f"versionCode {run_number}", text, count=1)
+          text, count_name = re.subn(r"""versionName\s+["'][^"']+["']""", f'versionName "1.0.{run_number}"', text, count=1)
           if count_code != 1 or count_name != 1:
               raise SystemExit("Could not safely locate generated versionCode/versionName in build.gradle")
           path.write_text(text)
@@ -110,10 +110,10 @@ jobs:
           '''
           if "signingConfigs {" in text:
               raise SystemExit("Unexpected existing signingConfigs block; refusing to overwrite it.")
-          text, count = re.subn(r'(?m)^\\s*buildTypes\\s*\\{', signing + '\\n            buildTypes {', text, count=1)
+          text, count = re.subn(r"(?m)^(\s*)buildTypes\s*\{", signing + "\n            buildTypes {", text, count=1)
           if count != 1:
               raise SystemExit("Could not safely add release signing config to generated build.gradle")
-          text, count = re.subn(r'(?m)^(\\s*)release\\s*\\{', r'\\1release {\\n\\1    signingConfig signingConfigs.release', text, count=1)
+          text, count = re.subn(r"(?m)^(\s*)release\s*\{", lambda m: m.group(1) + "release {\n" + m.group(1) + "    signingConfig signingConfigs.release", text, count=1)
           if count != 1:
               raise SystemExit("Could not safely attach release signing config to release build type")
           path.write_text(text)
