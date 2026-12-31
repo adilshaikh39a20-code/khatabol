@@ -2879,3 +2879,11 @@ html, body, #root, .app, .app > main,
   outline: 0 !important;
   box-shadow: none !important;
 }
+
+
+/* KHATAPRO — final primary-panel border parity: period filter and main empty-state card. */
+:where(.app, .overlay, .fullpage-modal-overlay) :is(.report-period, main > .empty) {
+  border: 1.1px solid #2E7D32 !important;
+  border-radius: 12px !important;
+  box-sizing: border-box !important;
+}
