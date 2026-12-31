@@ -4607,3 +4607,11 @@ body {
   .app .my-ledger-page .my-ledger-summary > .my-ledger-balance-summary { gap:6px !important; }
   .app .my-ledger-page .my-ledger-summary > .my-ledger-balance-summary > div { min-height:65px !important; padding:9px !important; }
 }
+
+
+/* Remove only the unintended gold frame around the Cash/Online balance pair. */
+.app .my-ledger-page .my-ledger-summary > div.my-ledger-balance-summary {
+  border:0 !important;
+  outline:0 !important;
+  box-shadow:none !important;
+}
