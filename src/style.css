@@ -3647,3 +3647,45 @@ body:has(.app.theme-fresh) .app .setting-row input[type=checkbox] { accent-color
 body:has(.app.theme-fresh) .app main > .person + .person {
   border-color: #DCEBF0 !important;
 }
+
+
+/* KHATAPRO search bar: one outer border only, no nested input box (both themes). */
+.app .search {
+  display:flex !important;
+  align-items:center !important;
+  width:100% !important;
+  max-width:100% !important;
+  min-width:0 !important;
+  box-sizing:border-box !important;
+  border:1px solid #D9E2DC !important;
+  border-radius:12px !important;
+  background:#FFFFFF !important;
+  box-shadow:none !important;
+  overflow:hidden !important;
+}
+.app .search input,
+.app .search input:focus,
+.app .search input:focus-visible {
+  flex:1 1 0% !important;
+  width:0 !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  box-sizing:border-box !important;
+  border:0 !important;
+  outline:0 !important;
+  box-shadow:none !important;
+  background:transparent !important;
+  border-radius:0 !important;
+}
+.app .search:focus-within {
+  border-color:#9DBDB0 !important;
+  outline:0 !important;
+  box-shadow:none !important;
+}
+body:has(.app.theme-fresh) .app .search {
+  border-color:#CFE4ED !important;
+  background:#FFFFFF !important;
+}
+body:has(.app.theme-fresh) .app .search:focus-within {
+  border-color:#8FCBD2 !important;
+}
