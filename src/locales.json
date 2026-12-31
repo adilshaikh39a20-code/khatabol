@@ -556,7 +556,14 @@
     "Bachat = Kul Aaya me se Kul Gaya ghata kar.": "Savings = Total In minus Total Out.",
     "Shuru ka Paisa = App shuru karne se pehle aapke paas jitna paisa tha.": "Starting Money = the money you already had before using the app.",
     "QR ban raha hai...": "Generating QR...",
-    "Aap offline hain — data is device par safe hai.": "You’re offline — data is still safe on this device."
+    "Aap offline hain — data is device par safe hai.": "You’re offline — data is still safe on this device.",
+    "Install KhataPro": "Install KhataPro",
+    "Chrome on Android:": "Chrome on Android:",
+    "Chrome ke three-dot menu (⋮) par tap karein.": "Tap the three-dot menu (⋮) in Chrome.",
+    "Choose Install app or Add to Home screen.": "Choose Install app or Add to Home screen.",
+    "Confirm the install prompt.": "Confirm the install prompt.",
+    "iPhone par is page ko Safari mein kholein, Share tap karein, phir Add to Home Screen chunein.": "On iPhone, open this page in Safari, tap Share, then choose Add to Home Screen.",
+    "Samajh gaya": "Got it"
   },
   "ur": {
     "0": "0",
@@ -1164,7 +1171,14 @@
     "Bachat = Kul Aaya me se Kul Gaya ghata kar.": "بچت = کل آمد میں سے کل خرچ نکال کر۔",
     "Shuru ka Paisa = App shuru karne se pehle aapke paas jitna paisa tha.": "شروع کی رقم = ایپ شروع کرنے سے پہلے آپ کے پاس جتنی رقم تھی۔",
     "QR ban raha hai...": "QR بنایا جا رہا ہے...",
-    "Aap offline hain — data is device par safe hai.": "آپ آف لائن ہیں — آپ کا ڈیٹا اسی ڈیوائس پر محفوظ ہے۔"
+    "Aap offline hain — data is device par safe hai.": "آپ آف لائن ہیں — آپ کا ڈیٹا اسی ڈیوائس پر محفوظ ہے۔",
+    "Install KhataPro": "KhataPro انسٹال کریں",
+    "Chrome on Android:": "Android پر Chrome:",
+    "Chrome ke three-dot menu (⋮) par tap karein.": "Chrome کے تین نقطوں والے مینو (⋮) پر ٹیپ کریں۔",
+    "Choose Install app or Add to Home screen.": "Install app یا Add to Home screen منتخب کریں۔",
+    "Confirm the install prompt.": "انسٹال کرنے کی درخواست کی تصدیق کریں۔",
+    "iPhone par is page ko Safari mein kholein, Share tap karein, phir Add to Home Screen chunein.": "iPhone پر یہ صفحہ Safari میں کھولیں، Share پر ٹیپ کریں، پھر Add to Home Screen منتخب کریں۔",
+    "Samajh gaya": "سمجھ گیا"
   },
   "hi": {
     "0": "०",
@@ -1777,6 +1791,13 @@
     "Bachat = Kul Aaya me se Kul Gaya ghata kar.": "बचत = कुल आया में से कुल गया घटाकर।",
     "Shuru ka Paisa = App shuru karne se pehle aapke paas jitna paisa tha.": "शुरू का पैसा = ऐप शुरू करने से पहले आपके पास जितना पैसा था।",
     "QR ban raha hai...": "QR बनाया जा रहा है...",
-    "Aap offline hain — data is device par safe hai.": "आप ऑफ़लाइन हैं — आपका डेटा इसी डिवाइस पर सुरक्षित है।"
+    "Aap offline hain — data is device par safe hai.": "आप ऑफ़लाइन हैं — आपका डेटा इसी डिवाइस पर सुरक्षित है।",
+    "Install KhataPro": "KhataPro इंस्टॉल करें",
+    "Chrome on Android:": "Android पर Chrome:",
+    "Chrome ke three-dot menu (⋮) par tap karein.": "Chrome के तीन-बिंदु वाले मेनू (⋮) पर टैप करें।",
+    "Choose Install app or Add to Home screen.": "Install app या Add to Home screen चुनें।",
+    "Confirm the install prompt.": "इंस्टॉल करने के संदेश की पुष्टि करें।",
+    "iPhone par is page ko Safari mein kholein, Share tap karein, phir Add to Home Screen chunein.": "iPhone पर इस पेज को Safari में खोलें, Share पर टैप करें, फिर Add to Home Screen चुनें।",
+    "Samajh gaya": "समझ गया"
   }
 }
