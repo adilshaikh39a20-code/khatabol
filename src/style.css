@@ -3938,3 +3938,18 @@ body:has(.app.theme-fresh) .app .search:focus-within {
 .app .customer-profile-sheet .customer-profile-actions {
   gap: 9px !important;
 }
+
+
+/* KHATAPRO customer/user box radius consistency — both themes. */
+.app :is(
+  .person,
+  .reminder-person,
+  .report-pending-customer,
+  .customer-profile-balance,
+  .customer-profile-history,
+  .profile-details,
+  .balancebox,
+  .selected-customer-strip
+) {
+  border-radius: 14px !important;
+}
