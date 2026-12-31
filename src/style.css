@@ -1992,3 +1992,50 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   left: 0 !important;
   right: 0 !important;
 }
+
+/* KHATAPRO UI RICHNESS — CSS-only surface and colour hierarchy pass */
+:root{--kp-page:#F1F6F0;--kp-card:#FBFDF9;--kp-card-green:#EAF4E8;--kp-card-blue:#EEF3F8;--kp-card-amber:#FFF6E6;--kp-card-red:#FFF0EE;--kp-card-border:#DCE7D9}
+html,body,#root,.app{background:var(--kp-page)}
+.app{color:var(--kp-text)}
+.app>header{background:linear-gradient(110deg,#E4F0E2 0%,#F5F8F1 72%,#EDF4EA 100%);border-bottom:1px solid #C9DCC7;box-shadow:0 2px 10px rgba(27,94,32,.07)}
+.app>main{background:transparent}
+.app>nav.main-bottom-nav{background:#FBFDF9;border-top:1px solid #D8E4D5;box-shadow:0 -3px 14px rgba(27,64,30,.08)}
+.main-bottom-nav button.selected{background:#E8F3E6;border-radius:12px}
+.home-totals>div,.totals>div{background:linear-gradient(145deg,#FBFDF9,#F0F6EE);border:1px solid #D5E5D2;box-shadow:0 2px 8px rgba(27,94,32,.055)}
+.home-totals>div:nth-child(1),.self-home-summary>div:nth-child(1),.report-summary>div:nth-child(1){background:var(--kp-card-green);border-color:#C9DFC7}
+.home-totals>div:nth-child(2),.self-home-summary>div:nth-child(2),.report-summary>div:nth-child(2){background:var(--kp-card-red);border-color:#EBCFCB}
+.home-totals>div:nth-child(3),.self-home-summary>div:nth-child(3),.report-summary>div:nth-child(3){background:var(--kp-card-blue);border-color:#D5E0EA}
+.person,.setting,.setting-row,.report-card,.report-add-section,.cash-panel,.expense-panel,.self-ledger-panel,.my-expense-report,.category-report-card,.report-payment-card,.report-details-card,.simple-add-card,.add-action-card,.feature-card,.payment-qr-card,.backup-reminder-card,.backup-safety-note,.recycle-settings,.customer-report-card,.self-report-card{border:1px solid var(--kp-card-border);border-radius:13px;background:var(--kp-card);box-shadow:0 2px 9px rgba(30,65,31,.055)}
+.person{background:#FBFDF9;border-bottom:1px solid #E1EADF}
+.person:active,.setting:active,.simple-add-card:active{background:#EAF4E8}
+.add-page .simple-add-card,.add-page .add-action-card{background:linear-gradient(145deg,#FBFDF9,#EDF5EA);border-color:#D0E2CD}
+.add-page .simple-add-card:nth-child(3n+2),.add-page .add-action-card:nth-child(3n+2){background:linear-gradient(145deg,#F8FBFE,#EDF3F8);border-color:#D6E1EB}
+.settings-page .settings-group{background:#EAF3E8;border:1px solid #D2E2CF;border-radius:14px}
+.settings-page .setting-row,.settings-page .setting{background:#FBFDF9;border-color:#E0E9DE}
+.reports-page .reports-period,.reports-page .report-card,.reports-page .report-add-section{background:#FBFDF9;border-color:#D8E5D5;box-shadow:0 2px 9px rgba(30,65,31,.055)}
+.reports-page .report-card-head,.reports-page .report-card-subsection{background:#F0F6EE;border-radius:9px}
+.reports-page .report-summary>div,.self-report-summary>div,.my-expense-summary>div{background:#EFF5ED;border:1px solid #D8E6D5;border-radius:10px}
+.reports-page .report-summary>div:nth-child(2n){background:#F0F4F8;border-color:#DCE4EC}
+.search,.profile-details,.selected-customer-strip,.payment-inline,.reminder-meta>div,.customer-profile-empty{background:#F0F5EE;border-color:#D9E5D6}
+.customer-profile-sheet,.new-entry-screen,.quick-customer-screen,.payment-qr-dialog,.report-income-dialog,.report-share-modal,.report-receipt-modal,.customer-bill-modal,.install-help-modal,.reminder-screen{background:#F8FBF6}
+.customer-profile-sheet .balancebox,.customer-profile-balance{background:linear-gradient(120deg,#E8F4E6,#F3F7EF);border-color:#CFE2CC}
+.new-entry-screen .selected-customer-strip{border:1px solid #D1E2CE;border-radius:12px}
+.new-entry-screen .entry-amount-wrap{background:#EAF4E8;border-color:#CFE1CC}
+.new-entry-screen .entry-kind-toggle button:first-child{background:#F0F7EE;border-color:#D4E6D0}
+.new-entry-screen .entry-kind-toggle button:last-child{background:#FFF3EC;border-color:#EED7C9}
+.payment-qr-dialog,.customer-bill-modal,.report-share-modal,.report-receipt-modal{border:1px solid #D6E4D2}
+.payment-qr-large,.customer-bill-preview{background:#EDF4EA;border-color:#D4E2D0}
+.reminder-screen{background:linear-gradient(180deg,#F5F9F2,#FBFCF9)}
+.reminder-person,.reminder-last,.reminder-meta{background:#EEF5EC;border:1px solid #D9E6D5;border-radius:12px}
+.reminder-balance{background:var(--kp-card-amber);border-color:#EAD9A9}
+.expense-report-empty,.empty{background:#F0F5EE;border:1px dashed #D4E2D0;border-radius:12px;padding:14px}
+.category-chip,.amount-chip,.date-chip{background:#EDF4EA;border-color:#D2E2CE}
+.category-chip.selected,.category-chip.active,.seg .on{background:#DDEED9;border-color:#AFCFAB}
+.danger,.danger-button,button.danger,.pause-reminder{background:var(--kp-card-red);border-color:#E9C8C4;color:var(--kp-negative)}
+/* Remove old forced pure-white full-screen modal fills without changing sizing. */
+.fullpage-modal-overlay>.dialog,.overlay:has(.payment-qr-dialog)>.dialog,.overlay:has(.report-income-dialog)>.dialog,.overlay:has(.quick-entry-dialog):not(.quick-customer-overlay):not(.new-entry-overlay)>.dialog{background:#F8FBF6!important}
+.fullpage-modal-overlay>.dialog>.section{background:#F8FBF6!important}
+.report-share-overlay{background:#EDF4EA!important}
+.report-share-modal{background:#F8FBF6!important}
+.customer-profile-overlay>.customer-profile-sheet{background:#F8FBF6}
+@media(max-width:380px){.home-totals>div,.self-home-summary>div,.report-summary>div{box-shadow:none}.settings-page .settings-group{padding:7px}}
