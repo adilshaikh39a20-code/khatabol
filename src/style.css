@@ -4207,3 +4207,21 @@ body:has(.app.theme-fresh) .app .search:focus-within {
   border-color: #2E7D32 !important;
   box-sizing: border-box !important;
 }
+
+
+/* KHATAPRO Add cards — exact shared green border + safe text wrapping in both themes. */
+.app .add-page :is(.simple-add-card,.add-action-card,.add-action-preview,.mini-preview) {
+  border: 1.1px solid #2E7D32 !important;
+  border-color: #2E7D32 !important;
+  box-sizing: border-box !important;
+}
+.app .add-page .simple-add-card :is(b,small,span),
+.app .add-page .add-action-card :is(b,small,span),
+.app .add-page .add-action-preview :is(b,small,span),
+.app .add-page .mini-preview :is(b,small,span) {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+}
