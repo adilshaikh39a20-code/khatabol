@@ -105,10 +105,14 @@ jobs:
         shell: bash
         run: npm audit --json > audit-report.json || true
 
+      - name: Preview npm audit fixes without changing dependencies
+        shell: bash
+        run: npm audit fix --dry-run --json > audit-fix-plan.json || true
+
       - name: Upload final audit report
         uses: actions/upload-artifact@v4
         with:
           name: khatapro-security-audit-after-transitive-fixes
-          path: audit-report.json
+          path: |\n            audit-report.json\n            audit-fix-plan.json
           if-no-files-found: error
           retention-days: 90
