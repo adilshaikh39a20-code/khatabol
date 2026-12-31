@@ -2002,9 +2002,11 @@ html,body,#root,.app{background:var(--kp-page)}
 .app>nav.main-bottom-nav{background:#FBFDF9;border-top:1px solid #D8E4D5;box-shadow:0 -3px 14px rgba(27,64,30,.08)}
 .main-bottom-nav button.selected{background:#E8F3E6;border-radius:12px}
 .home-totals>div,.totals>div{background:linear-gradient(145deg,#FBFDF9,#F0F6EE);border:1px solid #D5E5D2;box-shadow:0 2px 8px rgba(27,94,32,.055)}
-.home-totals>div:nth-child(1),.self-home-summary>div:nth-child(1),.report-summary>div:nth-child(1){background:var(--kp-card-green);border-color:#C9DFC7}
-.home-totals>div:nth-child(2),.self-home-summary>div:nth-child(2),.report-summary>div:nth-child(2){background:var(--kp-card-red);border-color:#EBCFCB}
-.home-totals>div:nth-child(3),.self-home-summary>div:nth-child(3),.report-summary>div:nth-child(3){background:var(--kp-card-blue);border-color:#D5E0EA}
+/* Semantic summary fills: colour follows the actual amount class, never card position. */
+.home-totals>div,.self-home-summary>div,.report-summary>div{background:#F0F5EE;border-color:#D9E5D6}
+.home-totals>div:has(.green),.self-home-summary>div:has(.green),.report-summary>div:has(.green){background:#EAF5EC;border-color:#C9DFC7}
+.home-totals>div:has(.red),.self-home-summary>div:has(.red),.report-summary>div:has(.red){background:#FFF0EE;border-color:#EBCFCB}
+.home-totals>div:has(.amber),.self-home-summary>div:has(.amber),.report-summary>div:has(.amber){background:#FFF6E6;border-color:#EAD9A9}
 .person,.setting,.setting-row,.report-card,.report-add-section,.cash-panel,.expense-panel,.self-ledger-panel,.my-expense-report,.category-report-card,.report-payment-card,.report-details-card,.simple-add-card,.add-action-card,.feature-card,.payment-qr-card,.backup-reminder-card,.backup-safety-note,.recycle-settings,.customer-report-card,.self-report-card{border:1px solid var(--kp-card-border);border-radius:13px;background:var(--kp-card);box-shadow:0 2px 9px rgba(30,65,31,.055)}
 .person{background:#FBFDF9;border-bottom:1px solid #E1EADF}
 .person:active,.setting:active,.simple-add-card:active{background:#EAF4E8}
