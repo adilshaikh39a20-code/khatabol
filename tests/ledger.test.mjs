@@ -25,6 +25,7 @@ test('goods entries never affect Cash or online balances, including legacy test 
   input.openingOnline = { upi: 100, card: 50, bank: 25 };
   input.all = [
     { kind: 'given', givenType: 'goods', amount: 300, paymentMode: 'Udhaar' },
+    { kind: 'given', givenType: 'goods', amount: 45, paymentMode: 'Cash' },
     { kind: 'given', givenType: 'goods', amount: 90 },
     { kind: 'given', givenType: 'money', amount: 20, paymentMode: 'Udhaar' },
   ];
