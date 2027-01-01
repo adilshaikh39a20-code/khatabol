@@ -23,7 +23,8 @@ type Person={id:string;name:string;entries:Entry[];phone?:string;address?:string
 type BazaarDeal={id:string;title:string;description:string;url:string;icon:string;price?:string;image?:string;topPick?:boolean;visible?:boolean};
 type BazaarConfig={upiId:string;upiName:string;tipLink?:string;adEnabled:boolean;adText?:string;adLink?:string;adImage?:string;homeAdActive?:boolean;homeAdText?:string;homeAdLink?:string;homeAdImage?:string;deals:BazaarDeal[];notice:string;noticeActive?:boolean};
 const safeBazaarUrl=(value?:string)=>{if(!value)return '';try{const parsed=new URL(value);return parsed.protocol==='https:'||parsed.protocol==='upi:'?parsed.href:''}catch{return ''}};
-const CONTROL_API='https://jqwdlblchqqcrvinoyav.supabase.co/functions/v1/khatapro-control';
+const CONTROL_API=import.meta.env.VITE_KHATAPRO_CONTROL_API_URL||'https://jqwdlblchqqcrvinoyav.supabase.co/functions/v1/khatapro-control';
+const READ_ONLY_TEST=import.meta.env.VITE_KHATAPRO_READ_ONLY_TEST==='true';
 const CONTROL_KEY='sb_publishable_cyaaAbxB31nwI5GiUM9lhg_p_k-RVaH';
 const APP_VERSION='108';
 const validLedgerDate=(value:string)=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;const [year,month,day]=value.split('-').map(Number);const d=new Date(Date.UTC(year,month-1,day));return d.getUTCFullYear()===year&&d.getUTCMonth()===month-1&&d.getUTCDate()===day};
@@ -62,6 +63,7 @@ export default function App(){
      try{localStorage.setItem('khatapro-live-config-cache',JSON.stringify(payload.config))}catch{}
     }
    }catch{}
+   if(READ_ONLY_TEST)return;
    try{
     let installationId=localStorage.getItem('khatapro-install-id');
     if(!installationId){installationId=crypto.randomUUID();localStorage.setItem('khatapro-install-id',installationId)}
