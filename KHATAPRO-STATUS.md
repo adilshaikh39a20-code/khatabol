@@ -79,14 +79,21 @@
 - [x] GitHub Actions run #8 completed successfully: npm ci, npm run test:ledger, and npm run build all PASS.
 - [x] Full Vite production build completed successfully in GitHub Actions.
 - [x] Add tests for report cashflow, customer totals, payment-mode rows, monthly totals, period boundaries and expense/category totals.
-- [ ] Add tests for share-report aggregates, partial-payment allocation, restore merge invariants and remaining deleted-entry scenarios.
+- [x] Add tests for share-report aggregates, partial-payment allocation and non-destructive customer/entry restore merging.
+- [ ] Add coverage for remaining self-ledger, cash transaction, backup secondary-ledger and deleted-entry edge cases.
 - Batch status: IN PROGRESS — do not treat as release-ready until CI/build are executed.
 
 ## Current verified results
-- Local isolated ledger unit run: 10/10 PASS.
+- Local isolated ledger unit run: 13/13 PASS (includes share report, partial payment and restore merge tests).
 - GitHub Actions run #8: PASS (initial 6-test suite and build).
 - GitHub Actions run #14: PASS (10-test suite and build; npm ci, test:ledger, build all successful).
 - Full Vite build: PASS in GitHub Actions.
 - Browser/Playwright/mobile runtime: NOT TESTED.
 - Test backend isolation: NOT VERIFIED; no live Supabase writes were made.
 - Main / production / production database: untouched.
+
+
+### Latest unverified commit
+- Share-report helper and integration added on `stable-v2`; 13/13 local Node tests pass.
+- GitHub Actions run for the latest share-report commit: NOT YET RETURNED; the preceding CI run #19 passed the 12-test suite and build.
+- Current share-report integration build: NOT TESTED in CI yet.
