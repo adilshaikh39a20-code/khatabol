@@ -243,3 +243,43 @@ test('User PWA edits a customer and restores it from Recycle Bin', async ({ page
   await page.getByRole('button', { name: 'Customers' }).click();
   await expect(page.getByRole('button', { name: /After Edit/ })).toBeVisible();
 });
+
+test('production PWA copies legacy photos into IndexedDB without deleting localStorage photos', async ({ page }) => {
+  const photo = 'data:image/svg+xml;base64,PHN2Zy8+';
+  await page.addInitScript((dataUrl) => {
+    localStorage.setItem('khatapro-data', JSON.stringify([{ id: 'photo-customer', name: 'Photo Customer', photo: dataUrl, entries: [] }]));
+  }, photo);
+  await mockUserBackend(page);
+  await page.goto('http://127.0.0.1:4175/');
+  await expect.poll(() => page.evaluate(async () => {
+    const databases = await indexedDB.databases();
+    return databases.some((database) => database.name === 'khatapro-media');
+  })).toBe(true);
+  const result = await page.evaluate(() => new Promise((resolve) => {
+    const request = indexedDB.open('khatapro-media', 1);
+    request.onsuccess = () => {
+      const database = request.result;
+      const transaction = database.transaction('photos', 'readonly');
+      const get = transaction.objectStore('photos').get('customer:photo-customer');
+      get.onsuccess = () => resolve({ copied: !!get.result, mimeType: get.result?.mimeType });
+      get.onerror = () => resolve({ copied: false });
+    };
+    request.onerror = () => resolve({ copied: false });
+  }));
+  expect(result).toEqual({ copied: true, mimeType: 'image/svg+xml' });
+  expect(await page.evaluate(() => localStorage.getItem('khatapro-data'))).toContain(photo);
+});
+
+test('production PWA registers cache v111 and reloads offline from its precache', async ({ page, context }) => {
+  await mockUserBackend(page);
+  await page.goto('http://127.0.0.1:4175/');
+  await page.waitForFunction(async () => (await navigator.serviceWorker.getRegistrations()).some((registration) => !!registration.active));
+  await page.reload();
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+  const cacheNames = await page.evaluate(() => caches.keys());
+  expect(cacheNames.some((name) => name.includes('khatapro-v111'))).toBe(true);
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.getByText('KhataPro', { exact: true }).first()).toBeVisible();
+  await context.setOffline(false);
+});
