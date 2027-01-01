@@ -203,3 +203,22 @@
 - [ ] Deployed Owner exact-hostname no-query read-only behavior still needs an actual browser request-capture check. Local mocked tests confirm the query-based read-only path and zero POST writes.
 - Main, production Render services, and production Supabase data remain untouched.
 - Resume point: inspect run #73 (`53120741838`) for the latest 12-scenario suite; continue remaining User PWA button-by-button tests; do not mark PASS without logs.
+
+
+### Batch 6 — Submit-guard bug found by E2E
+- [x] Root cause: one shared `submitGuard` blocked a second, unrelated form action for 900 ms. Creating a customer and quickly adding a ledger entry or editing the customer could silently return without saving.
+- [x] Split guards by customer, ledger entry, partial payment, Cash transaction and expense forms.
+- [x] Release each guard immediately after its synchronous save completes; validation failures do not leave a form locked.
+- [x] Added E2E coverage for customer edit/recycle-bin restore, goods entry storage and Mera Hisaab income/expense.
+- [x] GitHub Actions run #76: PASS — 24 Node tests, 12 Playwright tests, Vite build and Deno check.
+- [x] Added a Vite preview server for production-mode PWA tests.
+- [x] Added browser test proving legacy customer photo is copied to IndexedDB and original localStorage photo remains unchanged.
+- [x] Added browser test proving service worker cache v111 is registered and PWA reloads offline from precache.
+- [x] GitHub Actions run #79: PASS — 24 Node tests, 14 Playwright mobile tests, Vite build and Deno check all successful.
+- [x] User test site LIVE: https://khatapro-stable-v2-test.onrender.com (deployment `dep-dcrncr40916s73bqp8p0`, commit `ac3a2782cec1ee7b89d7bfbe40a01724c023f534`).
+- [x] Owner test site LIVE: https://khatapro-owner-stable-v2-test.onrender.com/?readonly=1 (deployment `dep-dcrn6itbedkc73dbj8e0`, commit `340b62ea84f2820f9062c8a96631cf8c724d9a8e`). Owner test host blocks all non-GET requests regardless of query string.
+- [x] Test APIs in Playwright are mocked; no test writes go to Supabase.
+- [x] Production User/Owner Render services remain on `main` and latest production deployment remains commit `b6548fb75087d01de9cdc3ba675eae3738706a65`. `stable-v2` is 84 commits ahead, 0 behind; no merge, production deploy, or Supabase data change performed.
+- [ ] Physical Android phone testing: NOT TESTED.
+- [ ] Full update/auto-update from one deployed service-worker version to another: NOT TESTED (cache v111 registration and offline reload PASS).
+- [ ] Error-boundary crash recovery test and complete every-button/page coverage remain outstanding.
