@@ -119,3 +119,46 @@ export function calculateMonthTotals({ monthCustomerEntries, monthCashTxns, mont
     + monthExpenseTotal;
   return { monthAaya, monthGaya };
 }
+
+export function normalizePartialPayment(currentBalance, rawAmount) {
+  const paid = Number(rawAmount);
+  if (!Number.isFinite(paid) || paid <= 0 || !Number.isSafeInteger(Math.round((paid + Number.EPSILON) * 100))) return null;
+  const amount = Math.round((paid + Number.EPSILON) * 100) / 100;
+  return amount > 0 && amount <= currentBalance ? amount : null;
+}
+
+export function mergeCustomerPeople(currentPeople, incomingPeople) {
+  const uniqueIncoming = [];
+  for (const incoming of incomingPeople) {
+    const found = uniqueIncoming.find((person) => person.id === incoming.id);
+    if (found) {
+      const ids = new Set(found.entries.map((entry) => entry.id));
+      for (const entry of incoming.entries) if (!ids.has(entry.id)) {
+        found.entries.push(entry);
+        ids.add(entry.id);
+      }
+    } else {
+      const entries = new Map();
+      for (const entry of incoming.entries) if (!entries.has(entry.id)) entries.set(entry.id, entry);
+      uniqueIncoming.push({ ...incoming, entries: [...entries.values()] });
+    }
+  }
+  const merged = currentPeople.map((existing) => {
+    const incoming = uniqueIncoming.find((person) => person.id === existing.id);
+    if (!incoming) return existing;
+    const entries = new Map(existing.entries.map((entry) => [entry.id, entry]));
+    for (const entry of incoming.entries) if (!entries.has(entry.id)) entries.set(entry.id, entry);
+    return {
+      ...incoming,
+      ...existing,
+      phone: existing.phone ?? incoming.phone,
+      address: existing.address ?? incoming.address,
+      notes: existing.notes ?? incoming.notes,
+      photo: existing.photo ?? incoming.photo,
+      deletedAt: existing.deletedAt ?? incoming.deletedAt,
+      entries: [...entries.values()],
+    };
+  });
+  for (const incoming of uniqueIncoming) if (!currentPeople.some((person) => person.id === incoming.id)) merged.push(incoming);
+  return merged;
+}
