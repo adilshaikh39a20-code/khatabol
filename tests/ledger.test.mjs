@@ -85,7 +85,7 @@ test('UPI/Card/Bank balances include only matching modes and exclude goods', () 
   assert.equal(result.modeBalance('UPI'), 200);
   assert.equal(result.modeBalance('Card'), 55);
   assert.equal(result.modeBalance('Bank'), 50);
-  assert.equal(result.onlineBalance, 255);
+  assert.equal(result.onlineBalance, 305);
 });
 
 test('calculation does not mutate original ledger records', () => {
