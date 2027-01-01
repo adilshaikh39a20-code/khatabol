@@ -121,7 +121,7 @@ test('User PWA backup export downloads a JSON backup without clearing local data
   await page.goto('/');
   await page.getByRole('button', { name: 'Settings' }).click();
   const downloadPromise = page.waitForEvent('download');
-  await page.getByRole('button', { name: /^Backup$/ }).click();
+  await page.locator('button.setting').filter({ hasText: '1 tap JSON backup download' }).click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toMatch(/^KhataPro_Backup_.*\.json$/);
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]').length)).toBe(1);
