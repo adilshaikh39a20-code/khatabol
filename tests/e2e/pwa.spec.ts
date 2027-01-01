@@ -196,7 +196,8 @@ test('User PWA creates a customer ledger entry and stores goods credit separatel
   await page.getByRole('button', { name: /Save Customer/ }).click();
   await page.getByRole('button', { name: /Ledger Flow Customer/ }).click();
   await page.getByRole('button', { name: /^Add Entry$/ }).click();
-  await page.getByRole('button', { name: 'Maal udhaar' }).click();
+  await page.getByRole('button', { name: /Diya \(Customer ko diya\)|Given \(I gave\)/ }).click();
+  await page.getByRole('button', { name: /Maal udhaar|Goods on credit/ }).click();
   await page.locator('.new-entry-screen input[type="number"]').fill('125');
   await page.getByRole('button', { name: /Save \/ Add Entry/ }).click();
   await expect.poll(() => page.evaluate(() => {
