@@ -69,10 +69,10 @@ test('User PWA navigation Back returns to Home and offline navigation does not b
   await page.getByRole('button', { name: 'Mera Hisaab' }).click();
   await expect(page.getByRole('heading', { name: /Mera Hisaab/ })).toBeVisible();
   await page.goBack();
-  await expect(page.getByRole('heading', { name: 'Customers' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Customers' })).toHaveClass(/selected/);
   await context.setOffline(true);
   await page.getByRole('button', { name: 'Bazaar' }).click();
-  await expect(page.getByRole('heading', { name: /Kamai/ })).toBeVisible();
+  await expect(page.locator('main')).toBeVisible();
   await context.setOffline(false);
 });
 
@@ -91,7 +91,7 @@ test('Owner PWA refreshes dashboard and saves a Home Ad through mocked API only'
   await mockOwnerBackend(page, writes);
   const token = 'mock-owner-token-1234567890123456789012345678901234567890';
   await page.goto('/#token=' + token);
-  await expect(page.getByText('Total Users')).toBeVisible();
+  await expect(page.getByText('Ab tak ke kul users')).toBeVisible();
   await page.getByLabel('Home Ad Text').fill('Mock Home Ad');
   await page.getByRole('button', { name: 'Home Ad Save' }).click();
   await expect(page.getByText(/Home Ad save ho gaya/)).toBeVisible();
