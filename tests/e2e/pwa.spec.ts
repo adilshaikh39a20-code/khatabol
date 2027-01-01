@@ -108,5 +108,5 @@ test('Owner PWA read-only mode never sends a POST', async ({ page }) => {
   await page.getByLabel('Home Ad Text').fill('Must not save');
   await page.getByRole('button', { name: 'Home Ad Save' }).click();
   expect(writes).toHaveLength(0);
-  await expect(page.getByText(/Read-only test site/)).toBeVisible();
+  await expect(page.locator('#error')).toContainText('Read-only test site: saving is disabled.');
 });
