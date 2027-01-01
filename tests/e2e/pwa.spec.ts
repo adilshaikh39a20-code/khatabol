@@ -298,3 +298,20 @@ test('User PWA ErrorBoundary shows recovery UI instead of a blank screen', async
   await expect(page.getByText('Injected render failure')).toBeVisible();
   expect(await page.evaluate(() => localStorage.getItem('khatapro-data'))).toBe('[]');
 });
+
+test('Mera Hisaab Cash Balance opens Cash In/Out and records both directions', async ({ page }) => {
+  await mockUserBackend(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Mera Hisaab' }).click();
+  await page.getByText('Cash Balance', { exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Cash In / Cash Out' })).toBeVisible();
+  await page.locator('.quick-entry-dialog input[type="number"]').fill('100');
+  await page.getByRole('button', { name: 'Save Cash Entry' }).click();
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-cash-ledger') || '{"transactions":[]}').transactions.length)).toBe(1);
+  await page.getByText('Cash Balance', { exact: true }).click();
+  await page.getByRole('button', { name: 'Cash Out (−)' }).click();
+  await page.locator('.quick-entry-dialog input[type="number"]').fill('30');
+  await page.getByRole('button', { name: 'Save Cash Entry' }).click();
+  const ledger = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-cash-ledger') || '{"transactions":[]}'));
+  expect(ledger.transactions.map((transaction) => [transaction.kind, transaction.amount])).toEqual([['in', 100], ['out', 30]]);
+});
