@@ -1,5 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { constantTimeEqual, isValidInstallationId, parseJsonBody } from "./security.mjs";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -29,10 +30,12 @@ Deno.serve(async (req: Request) => {
     }
 
     if (req.method === "POST" && action === "heartbeat") {
-      const body = await req.json();
+      const parsed = await parseJsonBody(req);
+      if (!parsed.ok) return json({ error: parsed.error }, parsed.status);
+      const body = parsed.value;
       const installId = String(body.installationId || "");
       const version = String(body.appVersion || "unknown").slice(0, 32);
-      if (!/^[0-9a-f-]{36}$/i.test(installId)) return json({ error: "invalid_installation_id" }, 400);
+      if (!isValidInstallationId(installId)) return json({ error: "invalid_installation_id" }, 400);
       const installHash = await sha256(installId);
       const { error } = await db.from("app_installs").upsert({
         install_hash: installHash,
@@ -48,7 +51,7 @@ Deno.serve(async (req: Request) => {
       if (bearer.length < 40) return json({ error: "unauthorized" }, 401);
       const suppliedHash = await sha256(bearer);
       const { data: access, error: accessError } = await db.from("owner_access").select("token_hash").eq("id", true).single();
-      if (accessError || !access || suppliedHash !== access.token_hash) return json({ error: "unauthorized" }, 401);
+      if (accessError || !access || !constantTimeEqual(suppliedHash, access.token_hash)) return json({ error: "unauthorized" }, 401);
 
       if (req.method === "GET") {
         const istDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
@@ -66,7 +69,9 @@ Deno.serve(async (req: Request) => {
       }
 
       if (req.method === "POST") {
-        const body = await req.json();
+        const parsed = await parseJsonBody(req);
+        if (!parsed.ok) return json({ error: parsed.error }, parsed.status);
+        const body = parsed.value;
         if (body.action === "rotateToken") {
           const newToken = crypto.randomUUID() + crypto.randomUUID();
           const { error } = await db.from("owner_access").update({ token_hash: await sha256(newToken), created_at: new Date().toISOString() }).eq("id", true);
@@ -82,7 +87,7 @@ Deno.serve(async (req: Request) => {
             (c.homeAdText !== undefined && (typeof c.homeAdText !== "string" || c.homeAdText.length > 300)) ||
             (c.homeAdLink !== undefined && (typeof c.homeAdLink !== "string" || c.homeAdLink.length > 1000)) ||
             (c.homeAdImage !== undefined && (typeof c.homeAdImage !== "string" || c.homeAdImage.length > 1000)) ||
-            !Array.isArray(c.deals) || c.deals.length > 30 ||
+            !Array.isArray(c.deals) || c.deals.length > 30 || c.deals.some((d: unknown) => !d || typeof d !== "object" || Array.isArray(d)) ||
             typeof c.notice !== "string" || c.notice.length > 1000) {
           return json({ error: "invalid_config" }, 400);
         }
