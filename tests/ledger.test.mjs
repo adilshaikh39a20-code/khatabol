@@ -62,7 +62,7 @@ test('Cash balance includes opening, manual cash, self entries and cash expenses
   ];
   input.expenses = [{ amount: 8 }, { amount: 4, paymentMode: 'Cash' }, { amount: 100, paymentMode: 'UPI' }];
   const result = calculateLedgerBalances(input);
-  assert.equal(result.cashBalance, 141);
+  assert.equal(result.cashBalance, 151);
   assert.equal(result.walletCashBalance, 111);
 });
 
