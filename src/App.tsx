@@ -11,8 +11,9 @@ import {featureRegistry} from './features-config';
 import locales from './locales.json';
 import {BookOpen,Plus,Search,UserRound,Settings,ArrowDownLeft,ArrowUpRight,Download,Upload,Check,Camera,MapPin,Phone,FileText,Edit3,MessageCircle,Copy,QrCode,UserPlus,Wallet,TrendingUp,ReceiptText,Bell,Trash2,HandHeart,Store,Share2} from 'lucide-react';
 import QRCode from 'qrcode';
+import {calculateLedgerBalances,isGoodsGiven,customerBalance} from './ledger.mjs';
 type Entry={id:string;kind:'given'|'received';givenType?:'goods'|'money';amount:number;note:string;date:string;category?:string;photo?:string;paymentMode?:'Cash'|'UPI'|'Card'|'Bank'|'Udhaar';dueDate?:string;isPartial?:boolean;deletedAt?:string};
-const isGoodsGiven=(e:Entry)=>e.kind==='given'&&e.givenType==='goods';
+
 type CashTxn={id:string;kind:'in'|'out';amount:number;date:string;note:string};
 type Expense={id:string;amount:number;date:string;category:string;note:string;paymentMode?:'Cash'|'UPI'|'Card'|'Bank'|'Udhaar'};
 type SelfEntry={id:string;kind:'income'|'expense';amount:number;date:string;paymentMode:'Cash'|'UPI'|'Card'|'Bank';category:string;note:string};
@@ -160,12 +161,7 @@ export default function App(){
  const currentDate=today();
  const {inc,out,due}=useMemo(()=>({inc:all.filter(e=>e.kind==='received'&&e.date===currentDate).reduce((s,e)=>s+e.amount,0),out:all.filter(e=>e.kind==='given'&&e.givenType!=='goods'&&e.paymentMode!=='Udhaar'&&e.date===currentDate).reduce((s,e)=>s+e.amount,0),due:all.reduce((s,e)=>s+(e.kind==='given'?e.amount:-e.amount),0)}),[all,currentDate]);
  const manualCashTxns=cash.transactions.filter(t=>! / · (Liya|Diya)$/.test(t.note||''));
- const cashEntries=all.filter(e=>!isGoodsGiven(e)&&(e.paymentMode==='Cash'||(!e.paymentMode&&e.givenType!=='goods')));
- const walletCashBalance=cash.opening+selfEntries.filter(e=>e.paymentMode==='Cash').reduce((n,e)=>n+(e.kind==='income'?e.amount:-e.amount),0)-expenses.filter(e=>!e.paymentMode||e.paymentMode==='Cash').reduce((n,e)=>n+e.amount,0);
- const walletOnlineBalance=openingOnline.upi+openingOnline.card+openingOnline.bank+selfEntries.filter(e=>e.paymentMode!=='Cash').reduce((n,e)=>n+(e.kind==='income'?e.amount:-e.amount),0)-expenses.filter(e=>['UPI','Card','Bank'].includes(e.paymentMode||'')).reduce((n,e)=>n+e.amount,0);
- const cashBalance=cash.opening+cashEntries.reduce((n,e)=>n+(e.kind==='received'?e.amount:-e.amount),0)+manualCashTxns.reduce((n,t)=>n+(t.kind==='in'?t.amount:-t.amount),0)+selfEntries.filter(e=>e.paymentMode==='Cash').reduce((n,e)=>n+(e.kind==='income'?e.amount:-e.amount),0)-expenses.filter(e=>!e.paymentMode||e.paymentMode==='Cash').reduce((n,e)=>n+e.amount,0);
- const onlineBalance=walletOnlineBalance+all.filter(e=>!isGoodsGiven(e)&&['UPI','Card','Bank'].includes(e.paymentMode||'')).reduce((n,e)=>n+(e.kind==='received'?e.amount:-e.amount),0);
- const modeBalance=(mode:'UPI'|'Card'|'Bank')=>openingOnline[mode.toLowerCase() as 'upi'|'card'|'bank']+selfEntries.filter(e=>e.paymentMode===mode).reduce((n,e)=>n+(e.kind==='income'?e.amount:-e.amount),0)-expenses.filter(e=>e.paymentMode===mode).reduce((n,e)=>n+e.amount,0)+all.filter(e=>!isGoodsGiven(e)&&e.paymentMode===mode).reduce((n,e)=>n+(e.kind==='received'?e.amount:-e.amount),0);
+ const {cashEntries,walletCashBalance,walletOnlineBalance,cashBalance,onlineBalance,modeBalance}=calculateLedgerBalances({all,cash,selfEntries,expenses,openingOnline,manualCashTxns});
  const upiBalance=modeBalance('UPI'),cardBalance=modeBalance('Card'),bankBalance=modeBalance('Bank');
  const reportRangeValid=reportPeriod!=='Custom'||(validLedgerDate(customFrom)&&validLedgerDate(customTo)&&customFrom<=customTo);const inRange=(d:string)=>{if(reportPeriod==='All Time')return true;const current=today();if(reportPeriod==='Custom')return reportRangeValid&&d>=customFrom&&d<=customTo;if(reportPeriod==='Aaj')return d===current;if(reportPeriod==='Yesterday'){const y=new Date(current+'T00:00:00Z');y.setUTCDate(y.getUTCDate()-1);return d===y.toISOString().slice(0,10)}if(reportPeriod==='Hafte'){const start=new Date(current+'T00:00:00Z');start.setUTCDate(start.getUTCDate()-6);return d>=start.toISOString().slice(0,10)&&d<=current}if(reportPeriod==='Mahine')return d.slice(0,7)===current.slice(0,7);return d.slice(0,4)===current.slice(0,4)};
  const reportEntries=all.filter(e=>inRange(e.date)),reportExpenses=expenses.filter(e=>inRange(e.date)),reportCashTxns=cash.transactions.filter(t=>inRange(t.date)&&! / · (Liya|Diya)$/.test(t.note||''));
@@ -254,7 +250,7 @@ export default function App(){
  const editExpense=(e:Expense)=>{setEditingExpenseId(e.id);setExpenseAmount(String(e.amount));setExpenseDate(e.date);setExpenseCategory(e.category);setExpenseNote(e.note||'');setExpensePaymentMode((['Cash','UPI','Bank'].includes(e.paymentMode||'')?e.paymentMode:'Cash') as 'Cash'|'UPI'|'Bank')};
  const deleteExpense=(id:string)=>{if(confirm(tr('Delete this expense?','Delete this expense?','یہ خرچ حذف کریں؟')))saveExpenses(expenses.filter(e=>e.id!==id))};
  const addCategory=()=>{const v=customCategory.trim();if(!v||categories.some(c=>c.toLowerCase()===v.toLowerCase()))return;const next=[...categories,v];if(!writeStorage('khatapro-expense-categories',JSON.stringify(next)))return;setCategories(next);setExpenseCategory(v);setCustomCategory('')};
- const active=people.find(p=>p.id===person&&!p.deletedAt),reminderActive=people.find(p=>p.id===reminderPersonId&&!p.deletedAt),bal=(p:Person)=>Math.round((p.entries.filter(e=>!e.deletedAt).reduce((s,e)=>s+(e.kind==='given'?e.amount:-e.amount),0)+Number.EPSILON)*100)/100;
+ const active=people.find(p=>p.id===person&&!p.deletedAt),reminderActive=people.find(p=>p.id===reminderPersonId&&!p.deletedAt),bal=(p:Person)=>customerBalance(p.entries);
  const resetForm=()=>{setName('');setPhone('');setAddress('');setNotes('');setPhoto('');setPhotoError('');setEditing(null)};
  const openAdd=()=>{resetForm();setNewPerson(true)};
  const openEdit=(p:Person)=>{setEditing(p.id);setName(p.name);const digits=(p.phone||'').replace(/\\D/g,'');setPhone(digits.length===12&&digits.startsWith('91')?digits.slice(2):digits.length===11&&digits.startsWith('0')?digits.slice(1):digits);setAddress(p.address||'');setNotes(p.notes||'');setPhoto(p.photo||'');setPhotoError('');setNewPerson(true)};
