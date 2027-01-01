@@ -155,3 +155,15 @@
 - [ ] Rerun CI on the corrected current stable-v2 test source; do not weaken/remove assertions.
 - Backend clarification: deployed User test site uses production Supabase config GET, with heartbeat POST skipped by VITE_KHATAPRO_READ_ONLY_TEST=true. Deployed Owner test site uses production Supabase endpoint and blocks non-GET only when opened with ?readonly=1. Playwright local tests intercept API calls with mocked responses. Deployed sites are not fully mock-backend isolated.
 - Resume point: run fresh GitHub Actions on current stable-v2 head and inspect complete logs.
+
+
+### Batch 4 — Run #52 logs / Owner test-site isolation
+- [x] Run #52 logs read: https://github.com/adilshaikh39a20-code/khatabol/actions/runs/53119835210
+- [x] Run #52 result: ledger tests/build PASS; Playwright 4 passed, 1 failed.
+- [x] Failure was a strict-mode locator matching both #toast and #error for the same read-only message; the actual read-only behavior assertion (zero POST writes) passed.
+- [x] Fixed assertion to target #error specifically in commit e6538bb323662e736d9f3c613d01c0848c2c5dd4. Assertion remains strict and still checks the exact disabled-saving message.
+- [x] Owner test app now automatically enters read-only mode when hostname is khatapro-owner-stable-v2-test.onrender.com, without a URL parameter. Production Owner hostname is not matched. Commit 340b62ea84f2820f9062c8a96631cf8c724d9a8e; Render Owner test deploy dep-dcrn6itbedkc73dbj8e0 reported LIVE.
+- [ ] Run #58 and next CI run after assertion fix must be inspected; do not mark E2E PASS until all tests complete successfully.
+- [ ] Verify Owner test URL without query in browser and confirm no POST leaves page; no live writes.
+- Main and production services remain untouched.
+- Resume point: latest stable-v2 commit e6538bb323662e736d9f3c613d01c0848c2c5dd4; monitor CI run #58 / new run from assertion fix.
