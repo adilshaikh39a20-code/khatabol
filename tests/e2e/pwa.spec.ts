@@ -283,3 +283,18 @@ test('production PWA registers cache v111 and reloads offline from its precache'
   await expect(page.getByText('KhataPro', { exact: true }).first()).toBeVisible();
   await context.setOffline(false);
 });
+
+test('User PWA ErrorBoundary shows recovery UI instead of a blank screen', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('khatapro-data', '[]'));
+  await page.route('**/src/App.tsx*', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/javascript',
+      body: 'export default function App(){throw new Error("Injected render failure")}',
+    });
+  });
+  await page.goto('/');
+  await expect(page.getByText('KhataPro load nahi ho paya')).toBeVisible();
+  await expect(page.getByText('Injected render failure')).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem('khatapro-data'))).toBe('[]');
+});
