@@ -121,3 +121,15 @@
 - [x] GitHub Actions run #38: PASS — npm ci, test:ledger and Vite build all successful.
 - [ ] Browser/device verification of recovery behavior: NOT TESTED.
 - Batch status: code/build verified; runtime storage/quota behavior remains unverified.
+
+
+### Batch 3 — Safe test-site setup
+- [x] Created User test site from `stable-v2`: https://khatapro-stable-v2-test.onrender.com
+- [x] User test build has `VITE_KHATAPRO_READ_ONLY_TEST=true`; config GET remains available, heartbeat POST is skipped.
+- [x] Created Owner test site from `stable-v2`: https://khatapro-owner-stable-v2-test.onrender.com
+- [x] Owner test site blocks every non-GET control API request when opened with `?readonly=1`.
+- [x] Both Render deployments are LIVE on commit `0c21bb4bc58a52b7cbabf00f07536102e75a1081`.
+- [x] User test Render service environment key verified present (value set to true at creation).
+- [ ] Verify test URLs in browser and test Owner private-token flow: NOT TESTED.
+- [ ] Playwright mock backend suite: NOT ADDED YET.
+- Test-site database boundary: User test and Owner test read production config only; no write path is allowed in their read-only modes. Automated Playwright tests will intercept the API with mocked responses.
