@@ -374,3 +374,25 @@ test('expense, self-entry and online-opening malformed records are preserved', (
   assert.equal(JSON.parse(storage.getItem('khatapro-recovery-snapshot-v2:khatapro-self-entries')).snapshots[0], selfRaw);
   assert.equal(JSON.parse(storage.getItem('khatapro-recovery-snapshot-v2:khatapro-opening-online')).snapshots[0], openingRaw);
 });
+
+import { constantTimeEqual, isValidInstallationId, parseJsonBody } from '../supabase/functions/khatapro-control/security.mjs';
+
+test('owner token hash comparison and heartbeat UUID validation reject malformed values', () => {
+  assert.equal(constantTimeEqual('a'.repeat(64), 'a'.repeat(64)), true);
+  assert.equal(constantTimeEqual('a'.repeat(64), 'b'.repeat(64)), false);
+  assert.equal(constantTimeEqual('a'.repeat(64), 'a'.repeat(63)), false);
+  assert.equal(isValidInstallationId('550e8400-e29b-41d4-a716-446655440000'), true);
+  assert.equal(isValidInstallationId('550e8400-e29b-01d4-a716-446655440000'), false);
+  assert.equal(isValidInstallationId('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'), false);
+});
+
+test('control API JSON parser rejects invalid and oversized bodies', async () => {
+  const valid = await parseJsonBody(new Request('https://example.test', { method: 'POST', body: JSON.stringify({ action: 'heartbeat' }) }));
+  assert.deepEqual(valid, { ok: true, value: { action: 'heartbeat' } });
+  const invalid = await parseJsonBody(new Request('https://example.test', { method: 'POST', body: '{bad json' }));
+  assert.deepEqual(invalid, { ok: false, status: 400, error: 'invalid_json' });
+  const array = await parseJsonBody(new Request('https://example.test', { method: 'POST', body: '[]' }));
+  assert.deepEqual(array, { ok: false, status: 400, error: 'invalid_json_object' });
+  const large = await parseJsonBody(new Request('https://example.test', { method: 'POST', body: 'x'.repeat(20) }), 10);
+  assert.deepEqual(large, { ok: false, status: 413, error: 'payload_too_large' });
+});
