@@ -96,3 +96,73 @@ test('calculation does not mutate original ledger records', () => {
   calculateLedgerBalances(input);
   assert.deepEqual(row, { kind: 'given', givenType: 'goods', amount: 80 });
 });
+
+import { calculateMonthTotals, calculateReportTotals, isDateInPeriod, sumExpensesForPeriod } from '../src/ledger.mjs';
+
+test('period boundaries handle today, yesterday, rolling week, month, year and custom range', () => {
+  const now = '2027-01-01';
+  assert.equal(isDateInPeriod('2027-01-01', 'Aaj', now, '', ''), true);
+  assert.equal(isDateInPeriod('2026-12-31', 'Yesterday', now, '', ''), true);
+  assert.equal(isDateInPeriod('2026-12-26', 'Hafte', now, '', ''), true);
+  assert.equal(isDateInPeriod('2026-12-25', 'Hafte', now, '', ''), false);
+  assert.equal(isDateInPeriod('2026-12-31', 'Mahine', now, '', ''), false);
+  assert.equal(isDateInPeriod('2027-01-01', 'Saal', now, '', ''), true);
+  assert.equal(isDateInPeriod('2026-12-31', 'All Time', now, '', ''), true);
+  assert.equal(isDateInPeriod('2026-12-30', 'Custom', now, '2026-12-30', '2027-01-02'), true);
+  assert.equal(isDateInPeriod('2027-01-03', 'Custom', now, '2026-12-30', '2027-01-02'), false);
+});
+
+test('expense totals respect period and category filters', () => {
+  const expenses = [
+    { date: '2027-01-01', amount: 10, category: 'Stock' },
+    { date: '2027-01-01', amount: 5, category: 'Rent' },
+    { date: '2026-12-31', amount: 7, category: 'Stock' },
+  ];
+  assert.equal(sumExpensesForPeriod(expenses, 'Aaj', '2027-01-01', '', ''), 15);
+  assert.equal(sumExpensesForPeriod(expenses, 'Aaj', '2027-01-01', '', '', 'Stock'), 10);
+  assert.equal(sumExpensesForPeriod(expenses, 'Hafte', '2027-01-01', '', ''), 22);
+});
+
+test('report totals exclude goods and Udhaar from cashflow while keeping customer dues visible', () => {
+  const reportEntries = [
+    { kind: 'received', amount: 100, paymentMode: 'Cash', date: '2027-01-01' },
+    { kind: 'received', amount: 50, paymentMode: 'Udhaar', date: '2027-01-01' },
+    { kind: 'given', amount: 30, paymentMode: 'Cash', date: '2027-01-01' },
+    { kind: 'given', givenType: 'goods', amount: 40, paymentMode: 'Udhaar', date: '2027-01-01' },
+    { kind: 'given', amount: 20, paymentMode: 'Udhaar', date: '2027-01-01' },
+  ];
+  const result = calculateReportTotals({
+    reportEntries,
+    reportExpenses: [{ amount: 7, paymentMode: 'Cash' }, { amount: 8, paymentMode: 'Udhaar' }],
+    reportManualCashTxns: [{ kind: 'in', amount: 10 }, { kind: 'out', amount: 5 }],
+    selfEntriesInRange: [{ kind: 'income', amount: 15, paymentMode: 'UPI' }, { kind: 'expense', amount: 4, paymentMode: 'Cash' }],
+    allEntries: reportEntries,
+    currentDate: '2027-01-01',
+  });
+  assert.equal(result.reportIn, 125);
+  assert.equal(result.reportOut, 46);
+  assert.equal(result.reportNet, 79);
+  assert.equal(result.customerReportIn, 150);
+  assert.equal(result.customerReportOut, 90);
+  assert.equal(result.reportTodayAaya, 150);
+  assert.equal(result.reportTodayGaya, 30);
+  assert.deepEqual(result.reportPaymentModes, [
+    { mode: 'Cash', total: 156, count: 5 },
+    { mode: 'UPI', total: 15, count: 1 },
+    { mode: 'Udhaar', total: 78, count: 3 },
+  ]);
+});
+
+test('monthly totals preserve existing customer, cash transaction and expense rules', () => {
+  const result = calculateMonthTotals({
+    monthCustomerEntries: [
+      { kind: 'received', amount: 100 },
+      { kind: 'given', amount: 30, paymentMode: 'Cash' },
+      { kind: 'given', givenType: 'goods', amount: 40 },
+      { kind: 'given', amount: 20, paymentMode: 'Udhaar' },
+    ],
+    monthCashTxns: [{ kind: 'in', amount: 10 }, { kind: 'out', amount: 5 }],
+    monthExpenseTotal: 15,
+  });
+  assert.deepEqual(result, { monthAaya: 110, monthGaya: 50 });
+});
