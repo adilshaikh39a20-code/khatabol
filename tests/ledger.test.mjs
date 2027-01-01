@@ -294,3 +294,55 @@ test('photo migration safely reports unsupported IndexedDB without changing sour
   assert.deepEqual(await mirrorPeoplePhotos(people, null), { copied: 0, failed: 1, supported: false });
   assert.equal(JSON.stringify(people), before);
 });
+
+import { getRecoverySnapshots, isStorageKeyBlocked, loadCash, loadPeople, preserveMalformedStorage } from '../src/data-safety.mjs';
+
+function createMemoryStorage(initial = {}, failKeys = []) {
+  const values = new Map(Object.entries(initial));
+  return {
+    getItem: (key) => values.has(key) ? values.get(key) : null,
+    setItem: (key, value) => { if (failKeys.includes(key)) throw new Error('quota'); values.set(key, String(value)); },
+    removeItem: (key) => values.delete(key),
+    key: (index) => [...values.keys()][index] ?? null,
+    get length() { return values.size; },
+    values,
+  };
+}
+
+test('malformed customer JSON is snapshotted before it can be overwritten', () => {
+  const raw = '{not valid json';
+  const storage = createMemoryStorage({ 'khatapro-data': raw });
+  assert.deepEqual(loadPeople(storage), []);
+  assert.equal(storage.getItem('khatapro-data'), raw);
+  assert.equal(storage.getItem('khatapro-recovery-snapshot:khatapro-data'), raw);
+  assert.deepEqual(getRecoverySnapshots(storage), { 'khatapro-data': raw });
+});
+
+test('partially invalid customer rows are preserved in a recovery snapshot while valid rows still load', () => {
+  const raw = JSON.stringify([
+    { id: 'p1', name: 'Good', entries: [{ id: 'e1', kind: 'given', amount: 25, date: '2027-01-01' }] },
+    { id: 'p2', name: 'Bad', entries: [{ id: 'broken', kind: 'unknown', amount: 1, date: '2027-01-01' }] },
+    { name: 'Missing ID', entries: [] },
+  ]);
+  const storage = createMemoryStorage({ 'khatapro-data': raw });
+  const people = loadPeople(storage);
+  assert.equal(people.length, 2);
+  assert.equal(people[1].entries.length, 0);
+  assert.equal(storage.getItem('khatapro-recovery-snapshot:khatapro-data'), raw);
+});
+
+test('malformed cash ledger is preserved before defaults are returned', () => {
+  const raw = JSON.stringify({ opening: 'bad', transactions: [{ id: 'x', kind: 'out', amount: 10, date: '2027-01-01' }, { id: '', kind: 'bad' }] });
+  const storage = createMemoryStorage({ 'khatapro-cash-ledger': raw });
+  const cash = loadCash(storage);
+  assert.equal(cash.opening, 0);
+  assert.equal(cash.transactions.length, 1);
+  assert.equal(storage.getItem('khatapro-recovery-snapshot:khatapro-cash-ledger'), raw);
+});
+
+test('when recovery snapshot cannot be written, later writes to that key are blocked', () => {
+  const storage = createMemoryStorage({ 'blocked-key': 'original' }, ['khatapro-recovery-snapshot:blocked-key']);
+  assert.equal(preserveMalformedStorage(storage, 'blocked-key'), false);
+  assert.equal(isStorageKeyBlocked('blocked-key'), true);
+  assert.equal(storage.getItem('blocked-key'), 'original');
+});
