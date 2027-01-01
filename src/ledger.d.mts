@@ -52,3 +52,13 @@ export function calculateMonthTotals(input: {
 export function normalizePartialPayment(currentBalance: number, rawAmount: string | number): number | null;
 export type CustomerRecord = {id:string;name:string;entries:LedgerEntry[];phone?:string;address?:string;notes?:string;photo?:string;deletedAt?:string;[key:string]:unknown};
 export function mergeCustomerPeople(currentPeople: CustomerRecord[], incomingPeople: CustomerRecord[]): CustomerRecord[];
+
+export function calculateShareReportTotals(input: {
+  shareRows: Array<{id:string;type:string;category:string;amount:number}>;
+  shareSelfEntries: Array<{kind:'income'|'expense';amount:number;paymentMode:string}>;
+  allEntries: LedgerEntry[];
+  expenses: Array<{id:string;amount:number;paymentMode?:string}>;
+}): {
+  shareTotalExpense:number;shareCashIn:number;shareCashOut:number;
+  sharePaymentTotals:Array<{mode:string;total:number}>;
+};
