@@ -195,8 +195,11 @@
 - [x] Added Playwright coverage for backup export, non-destructive restore, all four language selections + Urdu RTL, Owner primary actions, customer goods-credit entry, Mera Hisaab income/expense, and customer edit/recycle/restore.
 - [x] Static source inventory: 87 User PWA JSX button sites and 10 Owner PWA HTML button elements (some User sites are conditional or repeated via lists).
 - [x] Corrected test-only selectors using observed CI evidence: Owner refresh button label; Urdu direction is on .app, not body; backup button is located by its helper text.
-- [ ] Latest expanded E2E run after the backup locator correction: run #71, pending at last check.
+- [x] Run #65 expanded suite: 8/9 PASS; only backup export test locator failed. Corrected locator using the Backup setting helper text.
+- [x] Run #67 expanded suite: 9/11 PASS; backup locator and customer goods-entry test setup failed. Corrected backup locator and explicitly selected Given before Goods on credit.
+- [x] Added customer edit + Recycle Bin restore scenario; current E2E suite contains 12 scenarios (9 User workflows, 3 Owner workflows).
+- [ ] Run #71 (pre-final goods-entry correction) and run #73 (latest 12-scenario suite) are pending/in progress at last check.
 - [ ] Full per-button User PWA action coverage remains IN PROGRESS; current 12 scenarios cover major workflows but do not yet prove every one of the 87 User button sites.
 - [ ] Deployed Owner exact-hostname no-query read-only behavior still needs an actual browser request-capture check. Local mocked tests confirm the query-based read-only path and zero POST writes.
 - Main, production Render services, and production Supabase data remain untouched.
-- Resume point: inspect run #71 (`53120647055`) and continue remaining User PWA button-by-button tests; do not mark PASS without logs.
+- Resume point: inspect run #73 (`53120741838`) for the latest 12-scenario suite; continue remaining User PWA button-by-button tests; do not mark PASS without logs.
