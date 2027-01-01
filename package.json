@@ -10,7 +10,8 @@
     "android:sync": "npm run build && npx cap sync android",
     "android:debug": "npm run build && npx cap sync android && cd android && ./gradlew assembleDebug",
     "test:ledger": "node --test tests/ledger.test.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "preview": "vite preview"
   },
   "dependencies": {
     "@vitejs/plugin-react": "6.4.0",
