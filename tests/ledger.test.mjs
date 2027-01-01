@@ -216,7 +216,7 @@ test('share report totals separate goods, customer Udhaar, cash, expenses and se
   const result = calculateShareReportTotals({
     shareRows,
     shareSelfEntries: [{ kind: 'income', amount: 40, paymentMode: 'UPI' }, { kind: 'expense', amount: 12, paymentMode: 'Bank' }],
-    allEntries: [{ id: 'p1', kind: 'received', amount: 100, paymentMode: 'UPI' }, { id: 'p2', kind: 'given', amount: 20, paymentMode: 'Udhaar' }],
+    allEntries: [{ id: '1', kind: 'received', amount: 100, paymentMode: 'UPI' }, { id: '2', kind: 'given', amount: 20, paymentMode: 'Udhaar' }],
     expenses: [{ id: 'e1', amount: 30, paymentMode: 'Cash' }],
   });
   assert.equal(result.shareTotalExpense, 42);
