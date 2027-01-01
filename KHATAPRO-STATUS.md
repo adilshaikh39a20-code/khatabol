@@ -229,3 +229,14 @@
 - [x] Added Playwright fault-injection test by replacing the App module only in the test browser; verifies fallback and confirms localStorage remains intact.
 - [x] GitHub Actions run #81: PASS — 24 Node tests, 15 mobile Playwright tests, Vite production build and Deno Edge Function type-check all successful.
 - [ ] Complete exhaustive inventory/coverage of all 87 User JSX buttons, all 10 Owner static buttons, all popups/forms and all pages: IN PROGRESS. Current E2E suite covers the critical customer, ledger, wallet, backup/restore, language, offline/cache, IndexedDB, error-boundary and Owner primary flows; remaining individual actions must remain NOT TESTED until exercised.
+
+
+### Button inventory checkpoint
+- [x] Added `docs/QA-BUTTON-INVENTORY.md` from source for every JSX User button and every static Owner button.
+- User PWA: 87 button occurrences; 17 individually exercised by passing Playwright tests are PASS; remaining 70 are NOT TESTED.
+- Owner PWA: 10 static buttons are PASS from the mocked-backend Owner primary-actions test.
+- No button is labelled FAIL without a reproduced runtime failure. A passing neighbouring flow does not upgrade other buttons to PASS.
+- ErrorBoundary runtime test: PASS (Playwright run #81).
+- Production-mode photo IndexedDB copy and preservation of the original localStorage photo: PASS.
+- Production-mode cache v111 registration and offline reload: PASS.
+- Current mobile Playwright suite: 15 tests; latest fully passing run #81. Node unit suite: 24 tests PASS. Vite build PASS. Deno Edge Function type-check PASS.
