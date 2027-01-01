@@ -186,3 +186,17 @@
 - Run #59: Owner PWA 2/2 PASS (mocked Home Ad Save, read-only mode with zero POST writes).
 - This is a smoke suite, not yet every-button coverage. Remaining pages, buttons, forms, backup/restore, update/service-worker, full offline behavior, and all language combinations still need tests.
 - Browser open of deployed Render URLs via the web reader is unavailable; Render deploy records show the test deployments LIVE/building. Phone/browser verification remains pending.
+
+
+### Batch 4 — Run #59 Deno check fix and expanded UI coverage
+- [x] Run #59 result: ledger tests PASS, Vite build PASS, Playwright 5/5 PASS; only Deno check failed because the CI node_modules directory was not configured for npm: specifier auto-install.
+- [x] Updated CI Deno command to `deno check --node-modules-dir=auto supabase/functions/khatapro-control/index.ts` (commit `981d3da86f13f7837a610bc894b675a423f36761`).
+- [x] Run #63: npm ci, ledger tests, build, Playwright 5/5 and Deno check all PASS.
+- [x] Added Playwright coverage for backup export, non-destructive restore, all four language selections + Urdu RTL, Owner primary actions, customer goods-credit entry, Mera Hisaab income/expense, and customer edit/recycle/restore.
+- [x] Static source inventory: 87 User PWA JSX button sites and 10 Owner PWA HTML button elements (some User sites are conditional or repeated via lists).
+- [x] Corrected test-only selectors using observed CI evidence: Owner refresh button label; Urdu direction is on .app, not body; backup button is located by its helper text.
+- [ ] Latest expanded E2E run after the backup locator correction: run #71, pending at last check.
+- [ ] Full per-button User PWA action coverage remains IN PROGRESS; current 12 scenarios cover major workflows but do not yet prove every one of the 87 User button sites.
+- [ ] Deployed Owner exact-hostname no-query read-only behavior still needs an actual browser request-capture check. Local mocked tests confirm the query-based read-only path and zero POST writes.
+- Main, production Render services, and production Supabase data remain untouched.
+- Resume point: inspect run #71 (`53120647055`) and continue remaining User PWA button-by-button tests; do not mark PASS without logs.
