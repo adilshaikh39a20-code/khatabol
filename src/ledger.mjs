@@ -56,3 +56,66 @@ export function calculateLedgerBalances({ all, cash, selfEntries, expenses, open
 
   return { cashEntries, walletCashBalance, walletOnlineBalance, cashBalance, onlineBalance, modeBalance };
 }
+
+export function isDateInPeriod(date, period, currentDate, fromDate, toDate) {
+  if (period === 'All Time') return true;
+  if (period === 'Custom') return date >= fromDate && date <= toDate;
+  if (period === 'Aaj') return date === currentDate;
+  if (period === 'Yesterday') {
+    const yesterday = new Date(currentDate + 'T00:00:00Z');
+    yesterday.setUTCDate(yesterday.getUTCDate() - 1);
+    return date === yesterday.toISOString().slice(0, 10);
+  }
+  if (period === 'Hafte') {
+    const start = new Date(currentDate + 'T00:00:00Z');
+    start.setUTCDate(start.getUTCDate() - 6);
+    return date >= start.toISOString().slice(0, 10) && date <= currentDate;
+  }
+  if (period === 'Mahine') return date.slice(0, 7) === currentDate.slice(0, 7);
+  return date.slice(0, 4) === currentDate.slice(0, 4);
+}
+
+export function sumExpensesForPeriod(expenses, period, currentDate, fromDate, toDate, category) {
+  return sum(expenses.filter((entry) =>
+    isDateInPeriod(entry.date, period, currentDate, fromDate, toDate) &&
+    (!category || entry.category === category)
+  ), (entry) => entry.amount);
+}
+
+export function calculateReportTotals({ reportEntries, reportExpenses, reportManualCashTxns, selfEntriesInRange, allEntries, currentDate }) {
+  const reportIn = sum(reportEntries.filter((entry) => entry.kind === 'received' && entry.paymentMode !== 'Udhaar'), (entry) => entry.amount)
+    + sum(reportManualCashTxns.filter((entry) => entry.kind === 'in'), (entry) => entry.amount)
+    + sum(selfEntriesInRange.filter((entry) => entry.kind === 'income'), (entry) => entry.amount);
+  const reportOut = sum(reportEntries.filter((entry) => entry.kind === 'given' && entry.givenType !== 'goods' && entry.paymentMode !== 'Udhaar'), (entry) => entry.amount)
+    + sum(reportManualCashTxns.filter((entry) => entry.kind === 'out'), (entry) => entry.amount)
+    + sum(reportExpenses.filter((entry) => entry.paymentMode !== 'Udhaar'), (entry) => entry.amount)
+    + sum(selfEntriesInRange.filter((entry) => entry.kind === 'expense'), (entry) => entry.amount);
+  const customerReportIn = sum(reportEntries.filter((entry) => entry.kind === 'received'), (entry) => entry.amount);
+  const customerReportOut = sum(reportEntries.filter((entry) => entry.kind === 'given'), (entry) => entry.amount);
+  const reportTodayAaya = sum(allEntries.filter((entry) => entry.kind === 'received' && entry.date === currentDate), (entry) => entry.amount);
+  const reportTodayGaya = sum(allEntries.filter((entry) => entry.kind === 'given' && entry.givenType !== 'goods' && entry.paymentMode !== 'Udhaar' && entry.date === currentDate), (entry) => entry.amount);
+  const paymentRows = [
+    ...reportEntries.filter((entry) => !isGoodsGiven(entry)).map((entry) => ({ mode: entry.paymentMode || 'Udhaar', amount: entry.amount })),
+    ...reportExpenses.map((entry) => ({ mode: entry.paymentMode || 'Cash', amount: entry.amount })),
+    ...selfEntriesInRange.map((entry) => ({ mode: entry.paymentMode, amount: entry.amount })),
+    ...reportManualCashTxns.map((entry) => ({ mode: 'Cash', amount: entry.amount })),
+  ];
+  const reportPaymentModes = ['Cash', 'UPI', 'Card', 'Bank', 'Udhaar']
+    .map((mode) => ({ mode, total: sum(paymentRows.filter((row) => row.mode === mode), (row) => row.amount), count: paymentRows.filter((row) => row.mode === mode).length }))
+    .filter((row) => row.total > 0);
+  return {
+    reportIn, reportOut, reportNet: reportIn - reportOut,
+    customerReportIn, customerReportOut,
+    reportTodayAaya, reportTodayGaya,
+    reportPaymentModes,
+  };
+}
+
+export function calculateMonthTotals({ monthCustomerEntries, monthCashTxns, monthExpenseTotal }) {
+  const monthAaya = sum(monthCustomerEntries.filter((entry) => entry.kind === 'received'), (entry) => entry.amount)
+    + sum(monthCashTxns.filter((entry) => entry.kind === 'in'), (entry) => entry.amount);
+  const monthGaya = sum(monthCustomerEntries.filter((entry) => entry.kind === 'given' && entry.givenType !== 'goods' && entry.paymentMode !== 'Udhaar'), (entry) => entry.amount)
+    + sum(monthCashTxns.filter((entry) => entry.kind === 'out'), (entry) => entry.amount)
+    + monthExpenseTotal;
+  return { monthAaya, monthGaya };
+}
