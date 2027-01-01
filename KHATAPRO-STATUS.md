@@ -167,3 +167,22 @@
 - [ ] Verify Owner test URL without query in browser and confirm no POST leaves page; no live writes.
 - Main and production services remain untouched.
 - Resume point: latest stable-v2 commit e6538bb323662e736d9f3c613d01c0848c2c5dd4; monitor CI run #58 / new run from assertion fix.
+
+
+### Batch 5 — API input/security hardening
+- [x] Added bounded JSON request parsing (64 KiB max), object-only JSON validation and clear 400/413 responses.
+- [x] Owner token hash comparison now uses constant-time character comparison for equal-length hashes.
+- [x] Heartbeat install IDs now require canonical UUIDv4 format.
+- [x] Reject malformed/null/non-object entries in the deals array before mapping.
+- [x] Added Node tests for token compare, UUID validation and malformed/oversized request bodies.
+- [x] Local isolated Node suite: 24/24 PASS.
+- [x] GitHub Actions run #59: ledger tests, Vite build, and all 5 Playwright tests PASS.
+- [ ] Deno type-check failed because npm dependency resolution was not configured; added `deno.json` with `nodeModulesDir: auto`. Rerun Deno check required.
+- [ ] Robust cross-instance heartbeat rate limiting is NOT implemented; requires a durable rate-limit design and should not be improvised with in-memory counters.
+- No Supabase schema/data change and no production Edge Function deployment.
+
+### Current Playwright evidence
+- Run #59: User PWA 3/3 PASS (create customer, popup Back, tab Back/offline navigation, narrow viewport).
+- Run #59: Owner PWA 2/2 PASS (mocked Home Ad Save, read-only mode with zero POST writes).
+- This is a smoke suite, not yet every-button coverage. Remaining pages, buttons, forms, backup/restore, update/service-worker, full offline behavior, and all language combinations still need tests.
+- Browser open of deployed Render URLs via the web reader is unavailable; Render deploy records show the test deployments LIVE/building. Phone/browser verification remains pending.
