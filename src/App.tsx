@@ -12,6 +12,7 @@ import locales from './locales.json';
 import {BookOpen,Plus,Search,UserRound,Settings,ArrowDownLeft,ArrowUpRight,Download,Upload,Check,Camera,MapPin,Phone,FileText,Edit3,MessageCircle,Copy,QrCode,UserPlus,Wallet,TrendingUp,ReceiptText,Bell,Trash2,HandHeart,Store,Share2} from 'lucide-react';
 import QRCode from 'qrcode';
 import {calculateLedgerBalances,isGoodsGiven,customerBalance,isDateInPeriod,sumExpensesForPeriod,calculateReportTotals,calculateMonthTotals,normalizePartialPayment,mergeCustomerPeople,calculateShareReportTotals} from './ledger.mjs';
+import {mirrorPeoplePhotos} from './photo-store.mjs';
 type Entry={id:string;kind:'given'|'received';givenType?:'goods'|'money';amount:number;note:string;date:string;category?:string;photo?:string;paymentMode?:'Cash'|'UPI'|'Card'|'Bank'|'Udhaar';dueDate?:string;isPartial?:boolean;deletedAt?:string};
 
 type CashTxn={id:string;kind:'in'|'out';amount:number;date:string;note:string};
@@ -94,6 +95,7 @@ export default function App(){
   catch{setDeferredInstallPrompt(null);setInstallHelpOpen(true)}
  };
  const [people,setPeople]=useState<Person[]>(()=>{try{const v=JSON.parse(localStorage.getItem('khatapro-data')||'[]');if(!Array.isArray(v))return [];return v.filter((p:any)=>p&&typeof p==='object'&&typeof p.id==='string').map((p:any)=>({...p,name:typeof p.name==='string'?p.name:'',entries:Array.isArray(p.entries)?p.entries.filter((e:any)=>e&&typeof e==='object'&&typeof e.id==='string'&&['given','received'].includes(e.kind)&&(e.givenType===undefined||e.givenType===null||(e.kind==='given'&&['goods','money'].includes(e.givenType)))&&Number.isFinite(Number(e.amount))&&typeof e.date==='string').map((e:any)=>({...e,amount:Number(e.amount)})):[]}))}catch{return []}});
+ useEffect(()=>{void mirrorPeoplePhotos(people).then(result=>{if(result.failed)console.warn('KhataPro photo copy to IndexedDB incomplete:',result.failed)}).catch(error=>console.warn('KhataPro photo copy to IndexedDB failed:',error))},[people]);
  const [cash,setCash]=useState<{opening:number;transactions:CashTxn[]}>(()=>{try{const v=JSON.parse(localStorage.getItem('khatapro-cash-ledger')||'{"opening":0,"transactions":[]}');return {opening:Number.isFinite(Number(v?.opening))?Number(v.opening):0,transactions:Array.isArray(v?.transactions)?v.transactions.filter((t:any)=>t&&typeof t==='object'&&typeof t.id==='string'&&['in','out'].includes(t.kind)&&Number.isFinite(Number(t.amount))&&typeof t.date==='string').map((t:any)=>({...t,amount:Number(t.amount)})):[]}}catch{return {opening:0,transactions:[]}}});
  const [openingCashDraft,setOpeningCashDraft]=useState(()=>String(cash.opening));
  useEffect(()=>setOpeningCashDraft(String(cash.opening)),[cash.opening]);
