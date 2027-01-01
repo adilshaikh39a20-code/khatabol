@@ -77,6 +77,11 @@ Deno.serve(async (req: Request) => {
         if (typeof c.upiId !== "string" || c.upiId.length > 120 ||
             typeof c.upiName !== "string" || c.upiName.length > 100 ||
             typeof c.adEnabled !== "boolean" ||
+            (c.adImage !== undefined && (typeof c.adImage !== "string" || c.adImage.length > 1000)) ||
+            (c.homeAdActive !== undefined && typeof c.homeAdActive !== "boolean") ||
+            (c.homeAdText !== undefined && (typeof c.homeAdText !== "string" || c.homeAdText.length > 300)) ||
+            (c.homeAdLink !== undefined && (typeof c.homeAdLink !== "string" || c.homeAdLink.length > 1000)) ||
+            (c.homeAdImage !== undefined && (typeof c.homeAdImage !== "string" || c.homeAdImage.length > 1000)) ||
             !Array.isArray(c.deals) || c.deals.length > 30 ||
             typeof c.notice !== "string" || c.notice.length > 1000) {
           return json({ error: "invalid_config" }, 400);
@@ -95,6 +100,9 @@ Deno.serve(async (req: Request) => {
         const config = {
           upiId: c.upiId.trim(), upiName: c.upiName.trim(), tipLink: String(c.tipLink || "").slice(0, 1000),
           adEnabled: c.adEnabled, adText: String(c.adText || "").slice(0, 300), adLink: String(c.adLink || "").slice(0, 1000),
+          adImage: String(c.adImage || "").trim().slice(0, 1000),
+          homeAdActive: !!c.homeAdActive, homeAdText: String(c.homeAdText || "").trim().slice(0, 300),
+          homeAdLink: String(c.homeAdLink || "").trim().slice(0, 1000), homeAdImage: String(c.homeAdImage || "").trim().slice(0, 1000),
           deals, notice: c.notice.trim(), noticeActive: !!c.noticeActive,
         };
         const { error } = await db.from("app_config").upsert({ id: true, config, updated_at: new Date().toISOString() }, { onConflict: "id" });
