@@ -71,6 +71,7 @@ test('User PWA navigation Back returns to Home and offline navigation does not b
   await page.goBack();
   await expect(page.getByRole('button', { name: 'Customers' })).toHaveClass(/selected/);
   await context.setOffline(true);
+  await expect(page.getByRole('status')).toContainText('offline');
   await page.getByRole('button', { name: 'Bazaar' }).click();
   await expect(page.locator('main')).toBeVisible();
   await context.setOffline(false);
@@ -184,4 +185,36 @@ test('Owner PWA exercises every primary dashboard action with mocked backend', a
   expect(writes.length).toBeGreaterThanOrEqual(6);
   await page.getByRole('button', { name: 'App Share Link Copy' }).click();
   await expect(page.locator('#error')).toBeEmpty();
+});
+
+
+test('User PWA creates a customer ledger entry and stores goods credit separately', async ({ page }) => {
+  await mockUserBackend(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: /Add Customer/ }).click();
+  await page.getByPlaceholder('Customer name').fill('Ledger Flow Customer');
+  await page.getByRole('button', { name: /Save Customer/ }).click();
+  await page.getByRole('button', { name: /Ledger Flow Customer/ }).click();
+  await page.getByRole('button', { name: /^Add Entry$/ }).click();
+  await page.getByRole('button', { name: 'Maal udhaar' }).click();
+  await page.locator('.new-entry-screen input[type="number"]').fill('125');
+  await page.getByRole('button', { name: /Save \/ Add Entry/ }).click();
+  await expect.poll(() => page.evaluate(() => {
+    const people = JSON.parse(localStorage.getItem('khatapro-data') || '[]');
+    return people.find(p => p.name === 'Ledger Flow Customer')?.entries?.[0]?.givenType;
+  })).toBe('goods');
+});
+
+test('User PWA Mera Hisaab saves income and expense through their own forms', async ({ page }) => {
+  await mockUserBackend(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Mera Hisaab' }).click();
+  await page.getByRole('button', { name: /Kamai Add Karein/ }).click();
+  await page.locator('.report-income-dialog input[type="number"]').fill('300');
+  await page.getByRole('button', { name: /Save Kamai/ }).click();
+  await page.getByRole('button', { name: /Kharcha Add Karein/ }).click();
+  await page.locator('.quick-entry-dialog input[type="number"]').fill('75');
+  await page.getByRole('button', { name: /Save Expense/ }).click();
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-self-entries') || '[]').length)).toBe(1);
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-expenses') || '[]').length)).toBe(1);
 });
