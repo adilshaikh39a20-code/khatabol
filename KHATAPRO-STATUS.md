@@ -76,15 +76,15 @@
 - [x] Add `npm run test:ledger` and GitHub Actions workflow `.github/workflows/ci.yml` (Node 22, npm ci, ledger tests, Vite build).
 - [x] Preserve legacy missing-paymentMode Cash treatment and keep goods in customer dues while excluding goods from payment balances.
 - [x] Execute a local Node test run against the extracted module: 6 passed, 0 failed. The first run exposed a wrong expected online aggregate in the test; corrected the expected value to ₹305 and reran successfully.
-- [ ] Run the committed GitHub Actions workflow: NOT TESTED (no workflow run was returned for the stable-v2 commits).
-- [ ] Run the full project Vite build: NOT TESTED (repository checkout/network access unavailable in this execution environment).
+- [x] GitHub Actions run #8 completed successfully: npm ci, npm run test:ledger, and npm run build all PASS.
+- [x] Full Vite production build completed successfully in GitHub Actions.
 - [ ] Expand automated tests to report-period, share-report, partial-payment, restore and deleted-entry cases.
 - Batch status: IN PROGRESS — do not treat as release-ready until CI/build are executed.
 
 ## Current verified results
 - Local isolated ledger unit run: 6/6 PASS.
-- GitHub Actions: NOT TESTED.
-- Full PWA build: NOT TESTED.
+- GitHub Actions run #8: PASS (all steps successful).
+- Full Vite build: PASS in GitHub Actions.
 - Browser/Playwright/mobile runtime: NOT TESTED.
 - Test backend isolation: NOT VERIFIED; no live Supabase writes were made.
 - Main / production / production database: untouched.
