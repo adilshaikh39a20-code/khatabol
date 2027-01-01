@@ -214,7 +214,7 @@ test('User PWA Mera Hisaab saves income and expense through their own forms', as
   await page.getByRole('button', { name: /Save Kamai/ }).click();
   await page.getByRole('button', { name: /Kharcha Add Karein/ }).click();
   await page.locator('.quick-entry-dialog input[type="number"]').fill('75');
-  await page.getByRole('button', { name: /Save Expense/ }).click();
+  await page.getByRole('button', { name: /Save Kharcha|Save Expense/ }).click();
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-self-entries') || '[]').length)).toBe(1);
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-expenses') || '[]').length)).toBe(1);
 });
