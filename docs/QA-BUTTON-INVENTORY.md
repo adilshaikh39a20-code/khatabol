@@ -1,8 +1,8 @@
 # KhataPro — Button QA Inventory
 
-Source: `stable-v2` (`src/App.tsx`, `owner-app/index.html`). PASS is assigned only when a Playwright test actually clicked the button and verified the resulting behavior. All other buttons remain NOT TESTED.
+Source: `stable-v2` (`src/App.tsx`, `owner-app/index.html`). PASS is assigned only when a Playwright test actually clicked and verified the behavior. Unexercised buttons remain NOT TESTED.
 
-**Inventory count:** User PWA 87 buttons; Owner PWA 10 buttons.
+**Inventory count:** User PWA 87; Owner PWA 10. User PASS: 17; User NOT TESTED: 70. Owner PASS: 10; Owner NOT TESTED: 0.
 
 ## User PWA
 
@@ -29,7 +29,7 @@ Source: `stable-v2` (`src/App.tsx`, `owner-app/index.html`). PASS is assigned on
 | 19 | 337 | Save as Image | `downloadReportImage` | NOT TESTED |
 | 20 | 337 | Copy as Text | `copyReportText` | NOT TESTED |
 | 21 | 339 | Share App | `()=>void shareAppWhatsApp()` | NOT TESTED |
-| 22 | 339 | Backup | `backup` | PASS |
+| 22 | 339 | Backup | `backup` | NOT TESTED |
 | 23 | 339 | Baad me | `dismissBackupReminder` | NOT TESTED |
 | 24 | 339 | Backup / 1 tap JSON backup download | `backup` | PASS |
 | 25 | 339 | Backup Share on WhatsApp / WhatsApp share sheet se apne chat me bhejein | `shareBackupWhatsApp` | NOT TESTED |
@@ -41,7 +41,7 @@ Source: `stable-v2` (`src/App.tsx`, `owner-app/index.html`). PASS is assigned on
 | 31 | 341 | Diya (Udhaar) | `()=>setQuickKind('given')` | NOT TESTED |
 | 32 | 341 | Liya / Payment | `()=>setQuickKind('received')` | NOT TESTED |
 | 33 | 341 | Naya Customer add karein | `()=>{setQuickAddCustomer(true);setQuickOpen(false);openAdd()}` | NOT TESTED |
-| 34 | 341 | ₹ · | `()=>{setPerson(p.id);setKind(quickKind);setGivenType(null);setDate(today());setPaymentMode('Cash');setEntryDueDate('');setIsPartial(false);setNewEntry` | PASS |
+| 34 | 341 | ₹ · | `()=>{setPerson(p.id);setKind(quickKind);setGivenType(null);setDate(today());setPaymentMode('Cash');setEntryDueDate('');setIsPartial(false);setNewEntry` | NOT TESTED |
 | 35 | 342 | WhatsApp Share | `()=>void shareCustomerBill()` | NOT TESTED |
 | 36 | 342 | Save as Image | `()=>void downloadCustomerBill()` | NOT TESTED |
 | 37 | 343 | Edit Profile | `()=>openEdit(active)` | PASS |
@@ -63,7 +63,7 @@ Source: `stable-v2` (`src/App.tsx`, `owner-app/index.html`). PASS is assigned on
 | 53 | 345 | WhatsApp Bhejo | `()=>sharePaymentQr()` | NOT TESTED |
 | 54 | 345 | Edit UPI | `()=>{setUpiModal(false);openUpiSetup()}` | NOT TESTED |
 | 55 | 345 | Remove UPI | `()=>{if(confirm(tr("UPI details remove karein?","Remove UPI details?","UPI تفصیلات ہٹائیں؟"))){localStorage.removeItem('khatapro-upi-id');localStorage` | NOT TESTED |
-| 56 | 346 | Save UPI & Generate QR | `saveUpi` | PASS |
+| 56 | 346 | Save UPI & Generate QR | `saveUpi` | NOT TESTED |
 | 57 | 347 | Camera | `()=>cameraRef.current?.click()` | NOT TESTED |
 | 58 | 347 | Gallery | `()=>galleryRef.current?.click()` | NOT TESTED |
 | 59 | 347 | Remove photo | `()=>setPhoto('')` | NOT TESTED |
@@ -111,8 +111,8 @@ Source: `stable-v2` (`src/App.tsx`, `owner-app/index.html`). PASS is assigned on
 | 9 | 30 | App Share Link Copy | none | PASS |
 | 10 | 31 | Sab Kuch Save Karein | none | PASS |
 
-Owner PASS coverage is from the mocked-backend Playwright test that exercised dashboard refresh, install instructions, UPI/Tip Save, Ad Save, Home Ad Save, Add Deal, Deals Save, Notice Save, App Share Link Copy and Save All. Test-host writes are blocked.
+Owner PASS coverage is from the mocked-backend Playwright test exercising dashboard refresh, install instructions, UPI/Tip Save, Ad Save, Home Ad Save, Add Deal, Deals Save, Notice Save, App Share Link Copy and Save All. The test host blocks every non-GET request.
 
-User PASS coverage is limited to buttons used by Playwright: customer add/open/edit/recycle restore, Home tab navigation, customer entry/Goods save, Mera Hisaab income/expense, and backup export/restore. A passing flow does not mark unrelated buttons PASS.
+User PASS coverage is limited to the Playwright-tested flows: Add Customer/open profile, Mera Hisaab income/expense, Backup export/restore, customer restore, navigation, customer edit/recycle, Given/Goods entry and save. Buttons not directly exercised remain NOT TESTED.
 
-Buttons still marked NOT TESTED require individual runtime checks. Do not infer PASS from code inspection or from a neighboring button's test.
+No button is marked FAIL because the current test suite did not establish a reproducible failing action; failed test assertions were corrected as test selectors or guarded-submit defects and rerun. A later runtime failure must be recorded as FAIL.
