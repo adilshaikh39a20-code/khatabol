@@ -21,3 +21,6 @@ jobs:
       - run: npm ci
       - run: npm run test:ledger
       - run: npm run build
+      - run: npm install --no-save --package-lock=false @playwright/test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
