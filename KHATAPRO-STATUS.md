@@ -222,3 +222,10 @@
 - [ ] Physical Android phone testing: NOT TESTED.
 - [ ] Full update/auto-update from one deployed service-worker version to another: NOT TESTED (cache v111 registration and offline reload PASS).
 - [ ] Error-boundary crash recovery test and complete every-button/page coverage remain outstanding.
+
+
+### Batch 7 — Error-boundary runtime check
+- [x] Confirmed `src/main.tsx` wraps User PWA in `AppErrorBoundary`; fallback says local ledger data is not deleted and offers Reload App.
+- [x] Added Playwright fault-injection test by replacing the App module only in the test browser; verifies fallback and confirms localStorage remains intact.
+- [x] GitHub Actions run #81: PASS — 24 Node tests, 15 mobile Playwright tests, Vite production build and Deno Edge Function type-check all successful.
+- [ ] Complete exhaustive inventory/coverage of all 87 User JSX buttons, all 10 Owner static buttons, all popups/forms and all pages: IN PROGRESS. Current E2E suite covers the critical customer, ledger, wallet, backup/restore, language, offline/cache, IndexedDB, error-boundary and Owner primary flows; remaining individual actions must remain NOT TESTED until exercised.
