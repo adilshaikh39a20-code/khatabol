@@ -1,13 +1,24 @@
 const blockedStorageKeys = new Set();
-const PREFIX = 'khatapro-recovery-snapshot:';
+const PREFIX = 'khatapro-recovery-snapshot-v2:';
 
 export function preserveMalformedStorage(storage, key) {
   try {
     const raw = storage.getItem(key);
     if (raw === null) return true;
     const snapshotKey = PREFIX + key;
-    if (storage.getItem(snapshotKey) !== null) return true;
-    storage.setItem(snapshotKey, raw);
+    const existing = storage.getItem(snapshotKey);
+    let snapshots = [];
+    if (existing !== null) {
+      try {
+        const parsed = JSON.parse(existing);
+        snapshots = parsed?.version === 1 && Array.isArray(parsed.snapshots) ? parsed.snapshots : [existing];
+      } catch {
+        snapshots = [existing];
+      }
+    }
+    if (snapshots.includes(raw)) return true;
+    snapshots.push(raw);
+    storage.setItem(snapshotKey, JSON.stringify({ version: 1, snapshots }));
     return true;
   } catch {
     blockedStorageKeys.add(key);
