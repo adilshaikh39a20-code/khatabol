@@ -144,3 +144,14 @@
 - [ ] Playwright install and test execution in run #50: IN PROGRESS / NOT YET VERIFIED.
 - [ ] If Playwright tests fail, inspect job logs, fix selectors/fixtures/app defects, and rerun.
 - Resume point: GitHub Actions run #50, job `checks`, Playwright dependency installation stage.
+
+
+### Batch 4 — CI run #50 failure diagnosis / rerun
+- [x] Read complete GitHub Actions job logs for run #50: https://github.com/adilshaikh39a20-code/khatabol/actions/runs/53119724109
+- [x] Confirmed steps npm ci, test:ledger, build, Playwright install all PASS.
+- [x] Playwright result: 3 passed, 2 failed. User PWA tests all passed.
+- [x] Failure 1 was a strict-mode selector matching both #status and #toast; current test now targets #toast specifically.
+- [x] Failure 2 used stale English text "Total Users"; current test now targets the actual Hindi dashboard label "Ab tak ke kul users".
+- [ ] Rerun CI on the corrected current stable-v2 test source; do not weaken/remove assertions.
+- Backend clarification: deployed User test site uses production Supabase config GET, with heartbeat POST skipped by VITE_KHATAPRO_READ_ONLY_TEST=true. Deployed Owner test site uses production Supabase endpoint and blocks non-GET only when opened with ?readonly=1. Playwright local tests intercept API calls with mocked responses. Deployed sites are not fully mock-backend isolated.
+- Resume point: run fresh GitHub Actions on current stable-v2 head and inspect complete logs.
