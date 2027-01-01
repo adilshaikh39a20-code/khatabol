@@ -120,8 +120,10 @@ test('User PWA backup export downloads a JSON backup without clearing local data
   ])));
   await page.goto('/');
   await page.getByRole('button', { name: 'Settings' }).click();
+  const backupButton = page.locator('button.setting').filter({ hasText: '1 tap JSON backup download' });
+  await expect(backupButton).toBeVisible();
   const downloadPromise = page.waitForEvent('download');
-  await page.locator('button.setting').filter({ hasText: '1 tap JSON backup download' }).click();
+  await backupButton.click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toMatch(/^KhataPro_Backup_.*\.json$/);
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]').length)).toBe(1);
@@ -197,13 +199,15 @@ test('User PWA creates a customer ledger entry and stores goods credit separatel
   await page.getByRole('button', { name: /Ledger Flow Customer/ }).click();
   await page.getByRole('button', { name: /^Add Entry$/ }).click();
   await page.getByRole('button', { name: /Diya \(Customer ko diya\)|Given \(I gave\)/ }).click();
-  await page.getByRole('button', { name: /Maal udhaar|Goods on credit/ }).click();
+  const goodsButton = page.locator('.new-entry-screen .seg button').filter({ hasText: /Maal udhaar|Goods on credit/ });
+  await goodsButton.click();
+  await expect(goodsButton).toHaveClass(/on/);
   await page.locator('.new-entry-screen input[type="number"]').fill('125');
   await page.getByRole('button', { name: /Save \/ Add Entry/ }).click();
   await expect.poll(() => page.evaluate(() => {
     const people = JSON.parse(localStorage.getItem('khatapro-data') || '[]');
-    return people.find(p => p.name === 'Ledger Flow Customer')?.entries?.[0]?.givenType;
-  })).toBe('goods');
+    return people.find(p => p.name === 'Ledger Flow Customer')?.entries?.[0];
+  })).toMatchObject({ kind: 'given', givenType: 'goods', paymentMode: 'Udhaar', amount: 125 });
 });
 
 test('User PWA Mera Hisaab saves income and expense through their own forms', async ({ page }) => {
@@ -215,7 +219,7 @@ test('User PWA Mera Hisaab saves income and expense through their own forms', as
   await page.getByRole('button', { name: /Save Kamai/ }).click();
   await page.getByRole('button', { name: /Kharcha Add Karein/ }).click();
   await page.locator('.quick-entry-dialog input[type="number"]').fill('75');
-  await page.getByRole('button', { name: /Save Kharcha|Save Expense/ }).click();
+  await page.locator('.quick-entry-dialog button.primary.full').last().click();
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-self-entries') || '[]').length)).toBe(1);
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-expenses') || '[]').length)).toBe(1);
 });
