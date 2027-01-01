@@ -108,3 +108,16 @@
 - [x] Local Node tests: 16/16 PASS.
 - [x] GitHub Actions run #29: PASS — npm ci, test:ledger and Vite build successful.
 - Batch status: photo-copy implementation verified by unit tests/build; on-device IndexedDB persistence still needs Playwright/phone runtime verification.
+
+
+### Batch 2 — Local data corruption safety
+- [x] Extracted local storage loaders for customer, Cash, expenses, self entries and online opening balances.
+- [x] Before filtering malformed records or falling back to defaults, preserve the original raw JSON in an additive recovery snapshot.
+- [x] If a recovery snapshot cannot be written (e.g. storage quota), block writes to that original key so malformed source data cannot be overwritten.
+- [x] Recovery snapshots are included in the generated JSON backup.
+- [x] Preserve multiple distinct malformed versions rather than replacing the first snapshot.
+- [x] Added tests for malformed JSON, partially invalid customer rows, Cash, expenses, self entries, opening balances, quota failure and cumulative snapshots.
+- [x] Local Node unit run: 22/22 PASS.
+- [x] GitHub Actions run #38: PASS — npm ci, test:ledger and Vite build all successful.
+- [ ] Browser/device verification of recovery behavior: NOT TESTED.
+- Batch status: code/build verified; runtime storage/quota behavior remains unverified.
