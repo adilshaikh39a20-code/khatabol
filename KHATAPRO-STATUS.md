@@ -1,0 +1,69 @@
+# KHATAPRO-STATUS.md
+
+## Working rules
+- Active work branch: `stable-v2` (created from `main`).
+- Production `main`, existing Render services, and production Supabase must remain untouched until the user explicitly says `DEPLOY`.
+- Preserve existing UI/design/colors, all four languages, features, URLs, and all existing local data.
+- Never clear or rewrite existing customer/account data as part of migration. Additive, backward-compatible changes only.
+- No secrets in source. Do not force-upgrade dependencies.
+- Do not mark PASS without an executed test and recorded evidence.
+- Test backend must be mocked or isolated; never perform test writes to live Supabase.
+- Work in small batches; after each batch update this file and run the relevant checks before proceeding.
+
+## Starting point (2027-01-01)
+- `stable-v2` was created from `main`.
+- `KHATAPRO-STATUS.md` did not exist on `main`; this is the initial checkpoint.
+- `main` currently includes the prior goods-vs-money implementation and PWA cache ID `khatapro-v111`.
+- User PWA source: `src/App.tsx`; Owner PWA source: `owner-app/index.html`; control API: `supabase/functions/khatapro-control/index.ts`.
+- Existing test-site deployment configuration has not yet been proven isolated from production Supabase. Do not use its write paths until isolation is verified.
+- No changes have been made to `main`, production Render services, or Supabase data in this work sequence.
+
+## Work plan and current status
+
+### Batch 0 — Establish checkpoint
+- [x] Create `stable-v2` from `main`.
+- [x] Add this status file.
+- [ ] Inspect all source files and enumerate screens, actions, calculations, persistence, navigation, localization, and backend routes.
+- Status: IN PROGRESS.
+
+### Priority 1 — Accounting, data safety, security
+- [ ] Extract/test all money calculation rules with automated tests (including legacy entries, goods vs money, expenses/selfEntries, Cash/UPI/Bank/Card, date ranges, opening balances, deleted records, partial payments).
+- [ ] Verify persistence and restore are backward-compatible and non-destructive.
+- [ ] Migrate customer/entry photos to IndexedDB additively; keep original localStorage data until a verified copy and readback succeeds. No destructive cleanup.
+- [ ] Audit XSS, URL validation, owner authorization, heartbeat abuse, token handling, storage validation, and API boundaries.
+- [ ] Verify no server secrets are shipped to the client.
+
+### Priority 2 — Runtime UI coverage
+- [ ] Inventory and execute every User PWA and Owner PWA button, form, popup, page, and navigation action.
+- [ ] Fix only demonstrated defects; preserve current feature set and visual design.
+- [ ] Add Playwright mobile coverage and mock backend fixtures.
+- [ ] Run builds and tests; record exact results.
+
+### Priority 3 — Navigation and resilience
+- [ ] Implement/test Android/browser Back: close topmost popup first, then return to previous screen, exit only at Home.
+- [ ] Prevent unexpected redirects/reloads.
+- [ ] Add/test error boundary and recoverable error UI.
+- [ ] Test no blank screen/crash under expected and malformed states.
+
+### Priority 4 — Usability and localization
+- [ ] Check labels, validation, save/error feedback, narrow viewport overflow, all four languages, and Urdu RTL.
+- [ ] Preserve existing design, colors, and features.
+
+### CI / test deployment
+- [ ] Add GitHub Actions for automated unit and Playwright tests.
+- [ ] Provide test sites only after confirming they use mock/isolated backend and cannot write to production.
+- [ ] Provide phone-only manual checks in final report.
+- [ ] Production deployment is blocked until explicit `DEPLOY`.
+
+## Test evidence log
+- Initial test run: NOT RUN.
+- Initial phone/browser runtime test: NOT RUN.
+- Initial production data mutation: NONE.
+- Initial production deployment: NONE.
+
+## Known source-level observations to verify (not yet test conclusions)
+- User PWA uses localStorage for core ledger data and currently converts customer/entry photos to data URLs.
+- User and Owner PWA sources contain the production Supabase Edge Function URL and publishable client key. Publishable key is not a service-role secret, but test builds must use a mock endpoint.
+- Owner PWA has separate save actions and a Save All action; concurrency/partial failure behavior needs runtime tests.
+- Current package scripts include build but no automated test script.
+- Existing Edge Function uses service-role credentials from environment and accepts public config GET and heartbeat POST; validate threat model and abuse protections before changing compatibility.
