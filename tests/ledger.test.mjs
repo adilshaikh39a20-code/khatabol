@@ -229,3 +229,68 @@ test('share report totals separate goods, customer Udhaar, cash, expenses and se
     { mode: 'Udhaar', total: 20 },
   ]);
 });
+
+import { mirrorPeoplePhotos } from '../src/photo-store.mjs';
+
+function createMemoryIndexedDB() {
+  const records = new Map();
+  let storeCreated = false;
+  const db = {
+    objectStoreNames: { contains: (name) => name === 'photos' && storeCreated },
+    createObjectStore: () => { storeCreated = true; },
+    transaction: () => {
+      const transaction = {
+        objectStore: () => ({
+          put: (record) => {
+            queueMicrotask(() => {
+              records.set(record.id, record);
+              transaction.oncomplete?.();
+            });
+          },
+        }),
+      };
+      return transaction;
+    },
+    close: () => {},
+  };
+  return {
+    records,
+    open: () => {
+      const request = { result: db };
+      queueMicrotask(() => {
+        request.onupgradeneeded?.();
+        request.onsuccess?.();
+      });
+      return request;
+    },
+  };
+}
+
+test('photo migration copies customer and entry photos to IndexedDB without mutating legacy data', async () => {
+  const idb = createMemoryIndexedDB();
+  const people = [{ id: 'p1', photo: 'data:image/svg+xml;base64,PHN2Zy8+', entries: [{ id: 'e1', photo: 'data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=' }] }];
+  const before = JSON.stringify(people);
+  const result = await mirrorPeoplePhotos(people, idb);
+  assert.deepEqual(result, { copied: 2, failed: 0, supported: true });
+  assert.equal(idb.records.has('customer:p1'), true);
+  assert.equal(idb.records.has('entry:p1:e1'), true);
+  assert.equal(idb.records.get('customer:p1').blob.type, 'image/svg+xml');
+  assert.equal(JSON.stringify(people), before);
+});
+
+test('photo migration is idempotent for unchanged photos and updates changed photos', async () => {
+  const idb = createMemoryIndexedDB();
+  const people = [{ id: 'p2', photo: 'data:image/svg+xml;base64,PHN2Zy8+', entries: [] }];
+  assert.equal((await mirrorPeoplePhotos(people, idb)).copied, 1);
+  assert.equal((await mirrorPeoplePhotos(people, idb)).copied, 0);
+  people[0].photo = 'data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=';
+  assert.equal((await mirrorPeoplePhotos(people, idb)).copied, 1);
+  assert.equal(idb.records.get('customer:p2').byteLength > 0, true);
+});
+
+test('photo migration safely reports unsupported IndexedDB without changing source data', async () => {
+  const people = [{ id: 'p3', photo: 'data:image/svg+xml;base64,PHN2Zy8+', entries: [] }];
+  const before = JSON.stringify(people);
+  assert.deepEqual(await mirrorPeoplePhotos(people, null), { copied: 0, failed: 1, supported: false });
+  assert.equal(JSON.stringify(people), before);
+});
