@@ -201,3 +201,31 @@ test('backup merge preserves existing customer data and entries, deduplicates ID
   assert.equal(current[0].entries.length, 1);
   assert.equal(incoming[0].entries.length, 2);
 });
+
+import { calculateShareReportTotals } from '../src/ledger.mjs';
+
+test('share report totals separate goods, customer Udhaar, cash, expenses and self entries', () => {
+  const shareRows = [
+    { id: 'p1', type: 'Aaya', category: 'Udhaar', amount: 100 },
+    { id: 'p2', type: 'Gaya', category: 'Udhaar', amount: 20 },
+    { id: 'p3', type: 'Maal', category: 'Maal', amount: 60 },
+    { id: 'e1', type: 'Gaya', category: 'Stock', amount: 30 },
+    { id: 'c1', type: 'Aaya', category: 'Cash', amount: 10 },
+    { id: 'c2', type: 'Gaya', category: 'Cash', amount: 5 },
+  ];
+  const result = calculateShareReportTotals({
+    shareRows,
+    shareSelfEntries: [{ kind: 'income', amount: 40, paymentMode: 'UPI' }, { kind: 'expense', amount: 12, paymentMode: 'Bank' }],
+    allEntries: [{ id: 'p1', kind: 'received', amount: 100, paymentMode: 'UPI' }, { id: 'p2', kind: 'given', amount: 20, paymentMode: 'Udhaar' }],
+    expenses: [{ id: 'e1', amount: 30, paymentMode: 'Cash' }],
+  });
+  assert.equal(result.shareTotalExpense, 42);
+  assert.equal(result.shareCashIn, 110);
+  assert.equal(result.shareCashOut, 35);
+  assert.deepEqual(result.sharePaymentTotals, [
+    { mode: 'Cash', total: 45 },
+    { mode: 'UPI', total: 140 },
+    { mode: 'Bank', total: 12 },
+    { mode: 'Udhaar', total: 20 },
+  ]);
+});
