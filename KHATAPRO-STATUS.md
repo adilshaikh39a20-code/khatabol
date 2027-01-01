@@ -78,12 +78,14 @@
 - [x] Execute a local Node test run against the extracted module: 6 passed, 0 failed. The first run exposed a wrong expected online aggregate in the test; corrected the expected value to ₹305 and reran successfully.
 - [x] GitHub Actions run #8 completed successfully: npm ci, npm run test:ledger, and npm run build all PASS.
 - [x] Full Vite production build completed successfully in GitHub Actions.
-- [ ] Expand automated tests to report-period, share-report, partial-payment, restore and deleted-entry cases.
+- [x] Add tests for report cashflow, customer totals, payment-mode rows, monthly totals, period boundaries and expense/category totals.
+- [ ] Add tests for share-report aggregates, partial-payment allocation, restore merge invariants and remaining deleted-entry scenarios.
 - Batch status: IN PROGRESS — do not treat as release-ready until CI/build are executed.
 
 ## Current verified results
-- Local isolated ledger unit run: 6/6 PASS.
-- GitHub Actions run #8: PASS (all steps successful).
+- Local isolated ledger unit run: 10/10 PASS.
+- GitHub Actions run #8: PASS (initial 6-test suite and build).
+- GitHub Actions run #14: PASS (10-test suite and build; npm ci, test:ledger, build all successful).
 - Full Vite build: PASS in GitHub Actions.
 - Browser/Playwright/mobile runtime: NOT TESTED.
 - Test backend isolation: NOT VERIFIED; no live Supabase writes were made.
