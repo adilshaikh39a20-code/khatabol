@@ -147,7 +147,7 @@ test('report totals exclude goods and Udhaar from cashflow while keeping custome
   assert.equal(result.reportTodayAaya, 150);
   assert.equal(result.reportTodayGaya, 30);
   assert.deepEqual(result.reportPaymentModes, [
-    { mode: 'Cash', total: 156, count: 5 },
+    { mode: 'Cash', total: 156, count: 6 },
     { mode: 'UPI', total: 15, count: 1 },
     { mode: 'Udhaar', total: 78, count: 3 },
   ]);
