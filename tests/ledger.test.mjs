@@ -314,8 +314,8 @@ test('malformed customer JSON is snapshotted before it can be overwritten', () =
   const storage = createMemoryStorage({ 'khatapro-data': raw });
   assert.deepEqual(loadPeople(storage), []);
   assert.equal(storage.getItem('khatapro-data'), raw);
-  assert.equal(storage.getItem('khatapro-recovery-snapshot:khatapro-data'), raw);
-  assert.deepEqual(getRecoverySnapshots(storage), { 'khatapro-data': raw });
+  assert.equal(JSON.parse(storage.getItem('khatapro-recovery-snapshot-v2:khatapro-data')).snapshots[0], raw);
+  assert.deepEqual(JSON.parse(getRecoverySnapshots(storage)['khatapro-data']), { version: 1, snapshots: [raw] });
 });
 
 test('partially invalid customer rows are preserved in a recovery snapshot while valid rows still load', () => {
@@ -328,7 +328,7 @@ test('partially invalid customer rows are preserved in a recovery snapshot while
   const people = loadPeople(storage);
   assert.equal(people.length, 2);
   assert.equal(people[1].entries.length, 0);
-  assert.equal(storage.getItem('khatapro-recovery-snapshot:khatapro-data'), raw);
+  assert.equal(JSON.parse(storage.getItem('khatapro-recovery-snapshot-v2:khatapro-data')).snapshots[0], raw);
 });
 
 test('malformed cash ledger is preserved before defaults are returned', () => {
@@ -337,12 +337,21 @@ test('malformed cash ledger is preserved before defaults are returned', () => {
   const cash = loadCash(storage);
   assert.equal(cash.opening, 0);
   assert.equal(cash.transactions.length, 1);
-  assert.equal(storage.getItem('khatapro-recovery-snapshot:khatapro-cash-ledger'), raw);
+  assert.equal(JSON.parse(storage.getItem('khatapro-recovery-snapshot-v2:khatapro-cash-ledger')).snapshots[0], raw);
 });
 
 test('when recovery snapshot cannot be written, later writes to that key are blocked', () => {
-  const storage = createMemoryStorage({ 'blocked-key': 'original' }, ['khatapro-recovery-snapshot:blocked-key']);
+  const storage = createMemoryStorage({ 'blocked-key': 'original' }, ['khatapro-recovery-snapshot-v2:blocked-key']);
   assert.equal(preserveMalformedStorage(storage, 'blocked-key'), false);
   assert.equal(isStorageKeyBlocked('blocked-key'), true);
   assert.equal(storage.getItem('blocked-key'), 'original');
+});
+
+test('multiple malformed versions are preserved instead of silently replacing the first snapshot', () => {
+  const storage = createMemoryStorage({ 'versioned-key': 'first' });
+  assert.equal(preserveMalformedStorage(storage, 'versioned-key'), true);
+  storage.setItem('versioned-key', 'second');
+  assert.equal(preserveMalformedStorage(storage, 'versioned-key'), true);
+  const saved = JSON.parse(storage.getItem('khatapro-recovery-snapshot-v2:versioned-key'));
+  assert.deepEqual(saved, { version: 1, snapshots: ['first', 'second'] });
 });
