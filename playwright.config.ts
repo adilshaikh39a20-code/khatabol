@@ -22,7 +22,7 @@ export default defineConfig({
       env: { VITE_KHATAPRO_READ_ONLY_TEST: 'true' },
     },
     {
-      command: 'npx vite --root owner-app --host 127.0.0.1 --port 4174',
+      command: 'npx vite owner-app --host 127.0.0.1 --port 4174',
       url: 'http://127.0.0.1:4174',
       reuseExistingServer: !process.env.CI,
     },
