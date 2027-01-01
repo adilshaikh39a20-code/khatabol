@@ -162,3 +162,23 @@ export function mergeCustomerPeople(currentPeople, incomingPeople) {
   for (const incoming of uniqueIncoming) if (!currentPeople.some((person) => person.id === incoming.id)) merged.push(incoming);
   return merged;
 }
+
+export function calculateShareReportTotals({ shareRows, shareSelfEntries, allEntries, expenses }) {
+  const shareTotalExpense = sum(shareRows.filter((row) => row.type === 'Gaya' && !['Udhaar', 'Maal', 'Cash'].includes(row.category)), (row) => row.amount)
+    + sum(shareSelfEntries.filter((entry) => entry.kind === 'expense'), (entry) => entry.amount);
+  const shareCashIn = sum(shareRows.filter((row) => row.type === 'Aaya'), (row) => row.amount);
+  const shareCashOut = sum(shareRows.filter((row) => row.type === 'Gaya' && row.category !== 'Udhaar'), (row) => row.amount);
+  const paymentRows = [
+    ...shareRows.filter((row) => row.category !== 'Maal').map((row) => {
+      const customerEntry = allEntries.find((entry) => 'p' + entry.id === row.id);
+      const expense = expenses.find((entry) => 'e' + entry.id === row.id);
+      const mode = row.category === 'Udhaar' ? (customerEntry?.paymentMode || 'Udhaar') : row.category === 'Cash' ? 'Cash' : (expense?.paymentMode || 'Cash');
+      return { mode, amount: row.amount };
+    }),
+    ...shareSelfEntries.map((entry) => ({ mode: entry.paymentMode, amount: entry.amount })),
+  ];
+  const sharePaymentTotals = ['Cash', 'UPI', 'Card', 'Bank', 'Udhaar']
+    .map((mode) => ({ mode, total: sum(paymentRows.filter((row) => row.mode === mode), (row) => row.amount) }))
+    .filter((row) => row.total > 0);
+  return { shareTotalExpense, shareCashIn, shareCashOut, sharePaymentTotals };
+}
