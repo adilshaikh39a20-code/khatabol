@@ -235,5 +235,5 @@ test('User PWA edits a customer and restores it from Recycle Bin', async ({ page
   await page.getByRole('button', { name: /Move Customer to Recycle Bin/ }).click();
   await page.getByRole('button', { name: 'Settings' }).click();
   await page.getByRole('button', { name: /Restore Customer/ }).click();
-  await page.getByRole('button', { name: /After Edit/ }).toBeVisible();
+  await expect(page.getByRole('button', { name: /After Edit/ })).toBeVisible();
 });
