@@ -24,7 +24,7 @@
 - [x] Create `stable-v2` from `main`.
 - [x] Add this status file.
 - [ ] Inspect all source files and enumerate screens, actions, calculations, persistence, navigation, localization, and backend routes.
-- Status: IN PROGRESS.
+- Status: IN PROGRESS (branch/checkpoint created; source audit continues).
 
 ### Priority 1 — Accounting, data safety, security
 - [ ] Extract/test all money calculation rules with automated tests (including legacy entries, goods vs money, expenses/selfEntries, Cash/UPI/Bank/Card, date ranges, opening balances, deleted records, partial payments).
@@ -67,3 +67,24 @@
 - Owner PWA has separate save actions and a Save All action; concurrency/partial failure behavior needs runtime tests.
 - Current package scripts include build but no automated test script.
 - Existing Edge Function uses service-role credentials from environment and accepts public config GET and heartbeat POST; validate threat model and abuse protections before changing compatibility.
+
+
+### Batch 1 — Core ledger calculation extraction (partial)
+- [x] Extract current Cash, online, UPI, Card, Bank, and customer-balance calculation rules into `src/ledger.mjs`.
+- [x] Connect User PWA balance selectors to the extracted functions without changing the existing formula rules.
+- [x] Add six Node built-in unit tests in `tests/ledger.test.mjs`.
+- [x] Add `npm run test:ledger` and GitHub Actions workflow `.github/workflows/ci.yml` (Node 22, npm ci, ledger tests, Vite build).
+- [x] Preserve legacy missing-paymentMode Cash treatment and keep goods in customer dues while excluding goods from payment balances.
+- [x] Execute a local Node test run against the extracted module: 6 passed, 0 failed. The first run exposed a wrong expected online aggregate in the test; corrected the expected value to ₹305 and reran successfully.
+- [ ] Run the committed GitHub Actions workflow: NOT TESTED (no workflow run was returned for the stable-v2 commits).
+- [ ] Run the full project Vite build: NOT TESTED (repository checkout/network access unavailable in this execution environment).
+- [ ] Expand automated tests to report-period, share-report, partial-payment, restore and deleted-entry cases.
+- Batch status: IN PROGRESS — do not treat as release-ready until CI/build are executed.
+
+## Current verified results
+- Local isolated ledger unit run: 6/6 PASS.
+- GitHub Actions: NOT TESTED.
+- Full PWA build: NOT TESTED.
+- Browser/Playwright/mobile runtime: NOT TESTED.
+- Test backend isolation: NOT VERIFIED; no live Supabase writes were made.
+- Main / production / production database: untouched.
