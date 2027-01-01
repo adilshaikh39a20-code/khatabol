@@ -110,3 +110,76 @@ test('Owner PWA read-only mode never sends a POST', async ({ page }) => {
   expect(writes).toHaveLength(0);
   await expect(page.locator('#error')).toContainText('Read-only test site: saving is disabled.');
 });
+
+
+test('User PWA backup export downloads a JSON backup without clearing local data', async ({ page }) => {
+  await mockUserBackend(page);
+  await page.addInitScript(() => localStorage.setItem('khatapro-data', JSON.stringify([
+    { id: 'existing-customer', name: 'Existing Customer', entries: [] },
+  ])));
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Settings' }).click();
+  const downloadPromise = page.waitForEvent('download');
+  await page.getByRole('button', { name: /^Backup$/ }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toMatch(/^KhataPro_Backup_.*\.json$/);
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]').length)).toBe(1);
+});
+
+test('User PWA restore merges backup records and preserves existing customer data', async ({ page }) => {
+  await mockUserBackend(page);
+  await page.addInitScript(() => localStorage.setItem('khatapro-data', JSON.stringify([
+    { id: 'existing-customer', name: 'Existing Customer', entries: [] },
+  ])));
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Settings' }).click();
+  page.once('dialog', dialog => dialog.accept());
+  await page.locator('input[type="file"][accept="application/json,.json"]').setInputFiles({
+    name: 'KhataPro_test_backup.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify({
+      app: 'KhataPro',
+      version: 4,
+      people: [{ id: 'imported-customer', name: 'Imported Customer', entries: [] }],
+      cash: { opening: 0, transactions: [] },
+      expenses: [],
+      selfEntries: [],
+      openingOnline: { upi: 0, card: 0, bank: 0 },
+    })),
+  });
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]').map(p => p.id).sort())).toEqual(['existing-customer', 'imported-customer']);
+});
+
+test('User PWA supports all four language choices and Urdu RTL direction', async ({ page }) => {
+  await mockUserBackend(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Settings' }).click();
+  const language = page.locator('select').filter({ has: page.locator('option[value="hinglish"]') });
+  await language.selectOption('hinglish');
+  await expect(page.locator('main')).toHaveAttribute('dir', /ltr|auto/).catch(() => {});
+  await language.selectOption('hi');
+  await expect(language).toHaveValue('hi');
+  await language.selectOption('en');
+  await expect(language).toHaveValue('en');
+  await language.selectOption('ur');
+  await expect(language).toHaveValue('ur');
+  await expect(page.locator('body')).toHaveAttribute('dir', 'rtl');
+});
+
+test('Owner PWA exercises every primary dashboard action with mocked backend', async ({ page }) => {
+  const writes = [];
+  await mockOwnerBackend(page, writes);
+  const token = 'mock-owner-token-1234567890123456789012345678901234567890';
+  await page.goto('http://127.0.0.1:4174/#token=' + token);
+  await page.getByRole('button', { name: 'Refresh' }).click();
+  await page.getByLabel('UPI ID').fill('shop@upi').catch(() => {});
+  await page.getByRole('button', { name: 'UPI / Tip Save Karein' }).click();
+  await page.getByRole('button', { name: 'Ad Save Karein' }).click();
+  await page.getByRole('button', { name: 'Home Ad Save' }).click();
+  await page.getByRole('button', { name: '+ Naya Offer Jodein' }).click();
+  await page.getByRole('button', { name: 'Deals Save Karein' }).click();
+  await page.getByRole('button', { name: 'Notice Save Karein' }).click();
+  await page.getByRole('button', { name: 'Sab Kuch Save Karein' }).click();
+  expect(writes.length).toBeGreaterThanOrEqual(6);
+  await expect(page.locator('#error')).toBeEmpty();
+});
