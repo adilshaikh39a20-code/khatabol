@@ -166,3 +166,38 @@ test('monthly totals preserve existing customer, cash transaction and expense ru
   });
   assert.deepEqual(result, { monthAaya: 110, monthGaya: 50 });
 });
+
+import { mergeCustomerPeople, normalizePartialPayment } from '../src/ledger.mjs';
+
+test('partial payment rounds to paise and rejects zero, invalid and overpayment', () => {
+  assert.equal(normalizePartialPayment(100, '12.345'), 12.35);
+  assert.equal(normalizePartialPayment(100, '100'), 100);
+  assert.equal(normalizePartialPayment(99.99, '100'), null);
+  assert.equal(normalizePartialPayment(100, '0'), null);
+  assert.equal(normalizePartialPayment(100, '-1'), null);
+  assert.equal(normalizePartialPayment(100, 'NaN'), null);
+  assert.equal(normalizePartialPayment(100, 'Infinity'), null);
+  assert.equal(normalizePartialPayment(0, '1'), null);
+});
+
+test('backup merge preserves existing customer data and entries, deduplicates IDs, and adds new records', () => {
+  const current = [
+    { id: 'p1', name: 'Current Name', phone: '111', photo: 'old-photo', deletedAt: '2026-12-01', entries: [{ id: 'e1', kind: 'given', amount: 10 }] },
+  ];
+  const incoming = [
+    { id: 'p1', name: 'Backup Name', phone: '222', photo: 'new-photo', entries: [{ id: 'e1', kind: 'given', amount: 999 }, { id: 'e2', kind: 'received', amount: 20 }] },
+    { id: 'p2', name: 'New Customer', entries: [{ id: 'e3', kind: 'given', amount: 30 }] },
+    { id: 'p2', name: 'Duplicate Customer', entries: [{ id: 'e4', kind: 'received', amount: 5 }] },
+  ];
+  const merged = mergeCustomerPeople(current, incoming);
+  assert.equal(merged.length, 2);
+  assert.equal(merged[0].name, 'Current Name');
+  assert.equal(merged[0].phone, '111');
+  assert.equal(merged[0].photo, 'old-photo');
+  assert.equal(merged[0].deletedAt, '2026-12-01');
+  assert.deepEqual(merged[0].entries.map((entry) => entry.id), ['e1', 'e2']);
+  assert.equal(merged[0].entries[0].amount, 10);
+  assert.deepEqual(merged[1].entries.map((entry) => entry.id), ['e3', 'e4']);
+  assert.equal(current[0].entries.length, 1);
+  assert.equal(incoming[0].entries.length, 2);
+});
