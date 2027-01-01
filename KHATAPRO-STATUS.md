@@ -133,3 +133,14 @@
 - [ ] Verify test URLs in browser and test Owner private-token flow: NOT TESTED.
 - [ ] Playwright mock backend suite: NOT ADDED YET.
 - Test-site database boundary: User test and Owner test read production config only; no write path is allowed in their read-only modes. Automated Playwright tests will intercept the API with mocked responses.
+
+
+### Batch 4 — Playwright CI correction / resume point
+- [x] Added mobile Playwright config and mocked-backend smoke tests for User and Owner PWA.
+- [x] Added Playwright test command and GitHub Actions install/run steps.
+- [x] First Playwright CI run #49 failed before tests because Vite rejected `--root` as an unknown option for the Owner server.
+- [x] Corrected Owner server command to use `vite owner-app` positional root on commit `bc5d3f6a2704424f9a8e702c361f0a7acfe9cf55`.
+- [x] Corrected CI run #50 started. npm ci, ledger tests, and Vite build are PASS.
+- [ ] Playwright install and test execution in run #50: IN PROGRESS / NOT YET VERIFIED.
+- [ ] If Playwright tests fail, inspect job logs, fix selectors/fixtures/app defects, and rerun.
+- Resume point: GitHub Actions run #50, job `checks`, Playwright dependency installation stage.
