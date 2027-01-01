@@ -156,14 +156,14 @@ test('User PWA supports all four language choices and Urdu RTL direction', async
   await page.getByRole('button', { name: 'Settings' }).click();
   const language = page.locator('select').filter({ has: page.locator('option[value="hinglish"]') });
   await language.selectOption('hinglish');
-  await expect(page.locator('main')).toHaveAttribute('dir', /ltr|auto/).catch(() => {});
+  await expect(page.locator('.app')).toHaveAttribute('dir', 'ltr');
   await language.selectOption('hi');
   await expect(language).toHaveValue('hi');
   await language.selectOption('en');
   await expect(language).toHaveValue('en');
   await language.selectOption('ur');
   await expect(language).toHaveValue('ur');
-  await expect(page.locator('body')).toHaveAttribute('dir', 'rtl');
+  await expect(page.locator('.app')).toHaveAttribute('dir', 'rtl');
 });
 
 test('Owner PWA exercises every primary dashboard action with mocked backend', async ({ page }) => {
@@ -171,7 +171,8 @@ test('Owner PWA exercises every primary dashboard action with mocked backend', a
   await mockOwnerBackend(page, writes);
   const token = 'mock-owner-token-1234567890123456789012345678901234567890';
   await page.goto('http://127.0.0.1:4174/#token=' + token);
-  await page.getByRole('button', { name: 'Refresh' }).click();
+  await page.getByRole('button', { name: 'App Install Karein' }).click();
+  await page.getByRole('button', { name: 'Jaankari Taaza Karein' }).click();
   await page.getByLabel('UPI ID').fill('shop@upi').catch(() => {});
   await page.getByRole('button', { name: 'UPI / Tip Save Karein' }).click();
   await page.getByRole('button', { name: 'Ad Save Karein' }).click();
@@ -181,5 +182,6 @@ test('Owner PWA exercises every primary dashboard action with mocked backend', a
   await page.getByRole('button', { name: 'Notice Save Karein' }).click();
   await page.getByRole('button', { name: 'Sab Kuch Save Karein' }).click();
   expect(writes.length).toBeGreaterThanOrEqual(6);
+  await page.getByRole('button', { name: 'App Share Link Copy' }).click();
   await expect(page.locator('#error')).toBeEmpty();
 });
