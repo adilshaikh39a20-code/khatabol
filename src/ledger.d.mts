@@ -48,3 +48,7 @@ export function calculateMonthTotals(input: {
   monthCashTxns: CashTransaction[];
   monthExpenseTotal: number;
 }): {monthAaya:number;monthGaya:number};
+
+export function normalizePartialPayment(currentBalance: number, rawAmount: string | number): number | null;
+export type CustomerRecord = {id:string;name:string;entries:LedgerEntry[];phone?:string;address?:string;notes?:string;photo?:string;deletedAt?:string;[key:string]:unknown};
+export function mergeCustomerPeople(currentPeople: CustomerRecord[], incomingPeople: CustomerRecord[]): CustomerRecord[];
