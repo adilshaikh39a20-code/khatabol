@@ -32,7 +32,7 @@ button{border:0;border-radius:9px;background:#2e7d32;color:white;font-weight:750
 </main>
 <script>
 const API="https://jqwdlblchqqcrvinoyav.supabase.co/functions/v1/khatapro-control";
-const READ_ONLY_TEST=new URLSearchParams(location.search).get("readonly")==="1";
+const READ_ONLY_TEST=location.hostname==="khatapro-owner-stable-v2-test.onrender.com"||new URLSearchParams(location.search).get("readonly")==="1";
 const KEY="sb_publishable_cyaaAbxB31nwI5GiUM9lhg_p_k-RVaH";
 let token=new URLSearchParams(location.hash.slice(1)).get("token")||sessionStorage.getItem("khatapro-owner-token")||"";
 if(token){sessionStorage.setItem("khatapro-owner-token",token);history.replaceState(null,"",location.pathname+location.search)}
