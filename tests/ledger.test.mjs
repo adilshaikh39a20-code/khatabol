@@ -355,3 +355,22 @@ test('multiple malformed versions are preserved instead of silently replacing th
   const saved = JSON.parse(storage.getItem('khatapro-recovery-snapshot-v2:versioned-key'));
   assert.deepEqual(saved, { version: 1, snapshots: ['first', 'second'] });
 });
+
+import { loadExpenses, loadOpeningOnline, loadSelfEntries } from '../src/data-safety.mjs';
+
+test('expense, self-entry and online-opening malformed records are preserved', () => {
+  const expenseRaw = JSON.stringify([{ amount: 10, date: '2027-01-01', category: 'Stock' }, { amount: 'bad' }]);
+  const selfRaw = JSON.stringify([{ id: 's1', kind: 'income', amount: 10, date: '2027-01-01' }, { id: '', kind: 'unknown', amount: 1 }]);
+  const openingRaw = JSON.stringify({ upi: 'bad', card: 20, bank: 30 });
+  const storage = createMemoryStorage({
+    'khatapro-expenses': expenseRaw,
+    'khatapro-self-entries': selfRaw,
+    'khatapro-opening-online': openingRaw,
+  });
+  assert.equal(loadExpenses(storage).length, 1);
+  assert.equal(loadSelfEntries(storage).length, 1);
+  assert.deepEqual(loadOpeningOnline(storage), { upi: 0, card: 20, bank: 30 });
+  assert.equal(JSON.parse(storage.getItem('khatapro-recovery-snapshot-v2:khatapro-expenses')).snapshots[0], expenseRaw);
+  assert.equal(JSON.parse(storage.getItem('khatapro-recovery-snapshot-v2:khatapro-self-entries')).snapshots[0], selfRaw);
+  assert.equal(JSON.parse(storage.getItem('khatapro-recovery-snapshot-v2:khatapro-opening-online')).snapshots[0], openingRaw);
+});
