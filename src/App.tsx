@@ -11,7 +11,7 @@ import {featureRegistry} from './features-config';
 import locales from './locales.json';
 import {BookOpen,Plus,Search,UserRound,Settings,ArrowDownLeft,ArrowUpRight,Download,Upload,Check,Camera,MapPin,Phone,FileText,Edit3,MessageCircle,Copy,QrCode,UserPlus,Wallet,TrendingUp,ReceiptText,Bell,Trash2,HandHeart,Store,Share2} from 'lucide-react';
 import QRCode from 'qrcode';
-import {calculateLedgerBalances,isGoodsGiven,customerBalance,isDateInPeriod,sumExpensesForPeriod,calculateReportTotals,calculateMonthTotals,normalizePartialPayment,mergeCustomerPeople} from './ledger.mjs';
+import {calculateLedgerBalances,isGoodsGiven,customerBalance,isDateInPeriod,sumExpensesForPeriod,calculateReportTotals,calculateMonthTotals,normalizePartialPayment,mergeCustomerPeople,calculateShareReportTotals} from './ledger.mjs';
 type Entry={id:string;kind:'given'|'received';givenType?:'goods'|'money';amount:number;note:string;date:string;category?:string;photo?:string;paymentMode?:'Cash'|'UPI'|'Card'|'Bank'|'Udhaar';dueDate?:string;isPartial?:boolean;deletedAt?:string};
 
 type CashTxn={id:string;kind:'in'|'out';amount:number;date:string;note:string};
@@ -206,10 +206,7 @@ export default function App(){
  const shareCategoryNames=Array.from(new Set([...categories,...expenses.filter(e=>e.date>=sharePeriodFrom&&e.date<=sharePeriodTo).map(e=>e.category)]));
  const shareCategoryTotals=shareCategoryNames.map(category=>({category,amount:expenses.filter(e=>e.date>=sharePeriodFrom&&e.date<=sharePeriodTo&&e.category===category).reduce((n,e)=>n+e.amount,0)})).filter(x=>x.amount>0).sort((x,y)=>y.amount-x.amount);
  const shareCustomerBalances=people.filter(p=>!p.deletedAt).map(p=>({name:p.name,balance:p.entries.filter(e=>!e.deletedAt&&e.date>=sharePeriodFrom&&e.date<=sharePeriodTo).reduce((n,e)=>n+(e.kind==='given'?e.amount:-e.amount),0)})).filter(p=>p.balance!==0).sort((x,y)=>Math.abs(y.balance)-Math.abs(x.balance));
- const shareTotalExpense=shareRows.filter(r=>r.type==='Gaya'&&r.category!=='Udhaar'&&r.category!=='Maal'&&r.category!=='Cash').reduce((n,r)=>n+r.amount,0)+shareSelfEntries.filter(e=>e.kind==='expense').reduce((n,e)=>n+e.amount,0);
- const shareCashIn=shareRows.filter(r=>r.type==='Aaya').reduce((n,r)=>n+r.amount,0),shareCashOut=shareRows.filter(r=>r.type==='Gaya'&&r.category!=='Udhaar').reduce((n,r)=>n+r.amount,0);
- const sharePaymentRows=[...shareRows.filter(r=>r.category!=='Maal').map(r=>({mode:r.category==='Udhaar'?(all.find(e=>'p'+e.id===r.id)?.paymentMode||'Udhaar'):r.category==='Cash'?'Cash':(expenses.find(e=>'e'+e.id===r.id)?.paymentMode||'Cash'),amount:r.amount})),...shareSelfEntries.map(e=>({mode:e.paymentMode,amount:e.amount}))];
- const sharePaymentTotals=(['Cash','UPI','Card','Bank','Udhaar'] as const).map(mode=>({mode,total:sharePaymentRows.filter(x=>x.mode===mode).reduce((n,x)=>n+x.amount,0)})).filter(x=>x.total>0);
+ const {shareTotalExpense,shareCashIn,shareCashOut,sharePaymentTotals}=calculateShareReportTotals({shareRows,shareSelfEntries,allEntries:all,expenses});
  const balanceDirectionLabel=(value:number)=>value>0?tr('Mujhe lena hai (Customer se)','To take from customer','ग्राहक से लेना है'):value<0?tr('Mujhe dena hai (Customer ko)','To give to customer','ग्राहक को देना है'):tr('Hisaab Clear','Account clear','हिसाब साफ');
  const categoryEmoji=(category:string)=>/bus|auto|transport/i.test(category)?'🚌':/petrol|diesel|fuel/i.test(category)?'⛽':/khana|chai|food/i.test(category)?'🍛':/saman|kirana|stock/i.test(category)?'📦':/recharge|mobile/i.test(category)?'📱':/dawa|medical|health/i.test(category)?'💊':/ghar|rent|bijli/i.test(category)?'🏠':/salary/i.test(category)?'👷':/repair/i.test(category)?'🛠️':category==='Udhaar'?'👤':category==='Cash'?'💵':'🧾';
  const shareSelectedText=(()=>{const o=shareReportOptions,lines=[tr('KhataPro Report'),sharePeriodFrom+' — '+sharePeriodTo,''];
