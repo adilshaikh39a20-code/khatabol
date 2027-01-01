@@ -94,7 +94,7 @@ test('Owner PWA refreshes dashboard and saves a Home Ad through mocked API only'
   await expect(page.getByText('Ab tak ke kul users')).toBeVisible();
   await page.getByLabel('Home Ad Text').fill('Mock Home Ad');
   await page.getByRole('button', { name: 'Home Ad Save' }).click();
-  await expect(page.getByText(/Home Ad save ho gaya/)).toBeVisible();
+  await expect(page.locator('#toast')).toContainText('Home Ad save ho gaya');
   expect(writes).toHaveLength(1);
   expect(writes[0].config.homeAdText).toBe('Mock Home Ad');
 });
@@ -104,7 +104,7 @@ test('Owner PWA read-only mode never sends a POST', async ({ page }) => {
   await mockOwnerBackend(page, writes);
   const token = 'mock-owner-token-1234567890123456789012345678901234567890';
   await page.goto('http://127.0.0.1:4174/?readonly=1#token=' + token);
-  await expect(page.getByText('Total Users')).toBeVisible();
+  await expect(page.getByText('Ab tak ke kul users')).toBeVisible();
   await page.getByLabel('Home Ad Text').fill('Must not save');
   await page.getByRole('button', { name: 'Home Ad Save' }).click();
   expect(writes).toHaveLength(0);
