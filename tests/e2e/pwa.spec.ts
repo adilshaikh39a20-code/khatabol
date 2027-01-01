@@ -218,3 +218,22 @@ test('User PWA Mera Hisaab saves income and expense through their own forms', as
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-self-entries') || '[]').length)).toBe(1);
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-expenses') || '[]').length)).toBe(1);
 });
+
+
+test('User PWA edits a customer and restores it from Recycle Bin', async ({ page }) => {
+  await mockUserBackend(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: /Add Customer/ }).click();
+  await page.getByPlaceholder('Customer name').fill('Before Edit');
+  await page.getByRole('button', { name: /Save Customer/ }).click();
+  await page.getByRole('button', { name: /Before Edit/ }).click();
+  await page.getByRole('button', { name: /Edit Profile/ }).click();
+  await page.getByPlaceholder('Customer name').fill('After Edit');
+  await page.getByRole('button', { name: /Update Customer/ }).click();
+  await page.getByRole('button', { name: /After Edit/ }).click();
+  page.once('dialog', dialog => dialog.accept());
+  await page.getByRole('button', { name: /Move Customer to Recycle Bin/ }).click();
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.getByRole('button', { name: /Restore Customer/ }).click();
+  await page.getByRole('button', { name: /After Edit/ }).toBeVisible();
+});
