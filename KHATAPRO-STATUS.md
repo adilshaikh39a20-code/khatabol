@@ -84,7 +84,7 @@
 - Batch status: IN PROGRESS — do not treat as release-ready until CI/build are executed.
 
 ## Current verified results
-- Local isolated ledger unit run: 13/13 PASS (includes share report, partial payment and restore merge tests).
+- Local isolated Node unit run: 16/16 PASS (ledger, report, share, partial payment, restore merge and IndexedDB copy).
 - GitHub Actions run #8: PASS (initial 6-test suite and build).
 - GitHub Actions run #14: PASS (10-test suite and build; npm ci, test:ledger, build all successful).
 - Full Vite build: PASS in GitHub Actions.
@@ -97,3 +97,14 @@
 - Share-report helper and integration added on `stable-v2`; 13/13 local Node tests pass.
 - GitHub Actions run for the latest share-report commit: NOT YET RETURNED; the preceding CI run #19 passed the 12-test suite and build.
 - Current share-report integration build: NOT TESTED in CI yet.
+
+
+### Batch 1 — IndexedDB photo copy (additive)
+- [x] Added `src/photo-store.mjs` to copy customer and entry photo data URLs into IndexedDB.
+- [x] Integrated automatic copy on loaded/changed customer data.
+- [x] Original `localStorage` photo strings are not removed or rewritten by the migration.
+- [x] Stable customer/entry IDs are used; same-photo copies are skipped in the current app session; changed photos replace the IndexedDB copy.
+- [x] Added tests for customer + entry copy, idempotence, changed photo replacement, unsupported IndexedDB and no source-data mutation.
+- [x] Local Node tests: 16/16 PASS.
+- [x] GitHub Actions run #29: PASS — npm ci, test:ledger and Vite build successful.
+- Batch status: photo-copy implementation verified by unit tests/build; on-device IndexedDB persistence still needs Playwright/phone runtime verification.
