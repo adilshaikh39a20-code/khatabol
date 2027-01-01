@@ -26,3 +26,25 @@ export function calculateLedgerBalances(input: {
   onlineBalance: number;
   modeBalance: (mode: 'UPI' | 'Card' | 'Bank') => number;
 };
+
+export type ReportPeriod = 'Aaj' | 'Yesterday' | 'Hafte' | 'Mahine' | 'Saal' | 'All Time' | 'Custom';
+export function isDateInPeriod(date: string, period: ReportPeriod, currentDate: string, fromDate: string, toDate: string): boolean;
+export function sumExpensesForPeriod(expenses: Array<{date:string;amount:number;category:string}>, period: ReportPeriod, currentDate: string, fromDate: string, toDate: string, category?: string): number;
+export function calculateReportTotals(input: {
+  reportEntries: LedgerEntry[];
+  reportExpenses: ExpenseRecord[];
+  reportManualCashTxns: CashTransaction[];
+  selfEntriesInRange: SelfRecord[];
+  allEntries: LedgerEntry[];
+  currentDate: string;
+}): {
+  reportIn: number; reportOut: number; reportNet: number;
+  customerReportIn: number; customerReportOut: number;
+  reportTodayAaya: number; reportTodayGaya: number;
+  reportPaymentModes: Array<{mode:string;total:number;count:number}>;
+};
+export function calculateMonthTotals(input: {
+  monthCustomerEntries: LedgerEntry[];
+  monthCashTxns: CashTransaction[];
+  monthExpenseTotal: number;
+}): {monthAaya:number;monthGaya:number};
