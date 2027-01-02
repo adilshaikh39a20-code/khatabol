@@ -177,3 +177,69 @@ for (const width of [320, 360, 412]) {
     });
   }
 }
+
+
+for (const width of [320, 360, 412]) {
+  test('Customer Bill short UPI balance phone scroll ' + width + 'px', async ({ page }) => {
+    test.setTimeout(60000);
+    fs.mkdirSync(output, { recursive: true });
+    await page.setViewportSize({ width, height: 852 });
+    await mockBackend(page);
+    await page.addInitScript(() => {
+      window.print = () => {};
+      const entries = [
+        { id: 'phone-given-1', kind: 'given', givenType: 'money', amount: 1000, date: '2026-01-01', paymentMode: 'UPI', note: 'UPI saved payment' },
+        { id: 'phone-received-1', kind: 'received', amount: 990, date: '2026-01-02', paymentMode: 'UPI', note: 'Part received by UPI' },
+      ];
+      localStorage.setItem('khatapro-data', JSON.stringify([{ id: 'phone-customer', name: 'Phone Bill Customer', phone: '9876543210', reminder_paused: true, entries }]));
+      localStorage.setItem('khatapro-upi-id', 'merchant@upi');
+      localStorage.setItem('khatapro-upi-name', 'KhataPro Payments');
+      localStorage.setItem('khatapro-language', 'hinglish');
+    });
+    await page.goto('/');
+    await page.locator('button.person').filter({ hasText: 'Phone Bill Customer' }).first().click();
+    await page.locator('.customer-profile-history-head button').click();
+    const modal = page.locator('.customer-bill-modal');
+    await expect(modal).toBeVisible({ timeout: 15000 });
+    await expect(modal.locator('.customer-bill-row:not(.customer-bill-row-head)')).toHaveCount(2);
+    await expect(modal.locator('.customer-bill-qr')).toBeVisible();
+    await expect(modal.locator('.customer-bill-preview img')).toHaveCount(1);
+    await expect(modal.locator('.customer-bill-totals h3')).toContainText('10');
+    const suffix = 'phone-' + width;
+    await page.screenshot({ path: path.join(output, mode + '-' + suffix + '-top.png'), fullPage: true });
+    await modal.evaluate(el => { el.scrollTop = el.scrollHeight; });
+    await page.waitForTimeout(150);
+    await page.screenshot({ path: path.join(output, mode + '-' + suffix + '-scrolled.png'), fullPage: true });
+    const layout = await modal.evaluate(el => {
+      const overlay = el.parentElement;
+      const qr = el.querySelector('.customer-bill-qr');
+      const buttons = [...el.querySelectorAll('.report-receipt-actions button')];
+      const rect = (node) => { const r = node.getBoundingClientRect(); return { top:r.top,bottom:r.bottom,left:r.left,right:r.right }; };
+      return {
+        modalOverflowX: el.scrollWidth > el.clientWidth + 1,
+        rowsOverflowX: [...el.querySelectorAll('.customer-bill-row')].some(row => row.scrollWidth > row.clientWidth + 1),
+        overlayHasOwnScroll: overlay.scrollHeight > overlay.clientHeight + 1,
+        qrComplete: !!qr && qr.complete && qr.naturalWidth > 0 && qr.getBoundingClientRect().width > 0 && qr.getBoundingClientRect().height > 0,
+        rowCount: el.querySelectorAll('.customer-bill-row:not(.customer-bill-row-head)').length,
+        dataLabels: [...el.querySelectorAll('.customer-bill-row:not(.customer-bill-row-head) [data-label]')].map(x => x.getAttribute('data-label')),
+        buttonRects: buttons.map(rect),
+        titleRect: rect(el.querySelector('.report-share-head h2')),
+        qrRect: qr ? rect(qr) : null,
+        modalScrollHeight: el.scrollHeight,
+        modalClientHeight: el.clientHeight,
+        modalScrollTop: el.scrollTop,
+      };
+    });
+    if (mode === 'after') {
+      expect(layout.modalOverflowX, JSON.stringify(layout)).toBe(false);
+      expect(layout.rowsOverflowX, JSON.stringify(layout)).toBe(false);
+      expect(layout.overlayHasOwnScroll, JSON.stringify(layout)).toBe(false);
+      expect(layout.qrComplete, JSON.stringify(layout)).toBe(true);
+      expect(layout.rowCount).toBe(2);
+      expect(layout.dataLabels).toHaveLength(8);
+      expect(layout.modalScrollHeight).toBeGreaterThan(layout.modalClientHeight);
+      expect(layout.modalScrollTop).toBeGreaterThan(0);
+      expect(layout.buttonRects.every(r => r.left >= 0 && r.right <= width + 1)).toBe(true);
+    }
+  });
+}
