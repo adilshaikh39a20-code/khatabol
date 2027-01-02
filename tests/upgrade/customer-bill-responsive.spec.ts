@@ -80,10 +80,19 @@ for (const width of [320, 360, 412]) {
       await page.screenshot({ path: path.join(output, mode + '-screen-' + suffix + '.png'), fullPage: true });
       const images = modal.locator('.customer-bill-preview img');
       const imageCount = await images.count();
-      expect(imageCount).toBeGreaterThan(0);
+      expect(imageCount).toBeGreaterThan(1);
+      if (mode === 'after') {
+        expect(await modal.locator('.customer-bill-ledger h3').innerText()).toBe(customerName);
+        const firstRowText = await modal.locator('.customer-bill-row:not(.customer-bill-row-head)').first().innerText();
+        expect(firstRowText).toContain(longNote);
+        expect(firstRowText).toContain('9,999,999');
+      }
       for (let index = 0; index < imageCount; index++) {
         const image = images.nth(index);
         await expect.poll(() => image.evaluate(img => img.complete && img.naturalWidth === 1200)).toBe(true);
+        const source = await image.getAttribute('src');
+        expect(source).toMatch(/^data:image\\/png;base64,/);
+        fs.writeFileSync(path.join(output, mode + '-raw-saved-image-' + suffix + '-page-' + (index + 1) + '.png'), Buffer.from(source.split(',')[1], 'base64'));
         await image.screenshot({ path: path.join(output, mode + '-saved-image-' + suffix + '-page-' + (index + 1) + '.png') });
       }
       if (mode === 'after') {
@@ -99,6 +108,7 @@ for (const width of [320, 360, 412]) {
       const popup = await popupPromise;
       await popup.waitForLoadState('domcontentloaded');
       await popup.setViewportSize({ width, height: 852 });
+      await popup.emulateMedia({ media: 'print' });
       await expect(popup.locator('tbody tr')).toHaveCount(108);
       await expect(popup.locator('.qr')).toHaveCount(1);
       await popup.screenshot({ path: path.join(output, mode + '-pdf-' + suffix + '.png'), fullPage: true });
@@ -111,6 +121,10 @@ for (const width of [320, 360, 412]) {
         expect(pdfLayout.documentOverflow, JSON.stringify(pdfLayout)).toBe(false);
         expect(pdfLayout.badCells, JSON.stringify(pdfLayout)).toEqual([]);
         expect(pdfLayout.rows).toBe(108);
+        const pdfText = await popup.locator('body').innerText();
+        expect(pdfText).toContain(customerName);
+        expect(pdfText).toContain(longNote);
+        expect(pdfText).toContain('9,999,999');
         expect(await popup.locator('html').getAttribute('dir')).toBe(language === 'ur' ? 'rtl' : 'ltr');
       }
       await popup.close();
