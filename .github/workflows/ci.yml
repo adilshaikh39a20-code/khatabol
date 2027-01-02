@@ -2,7 +2,7 @@ name: KhataPro CI
 
 on:
   push:
-    branches: [stable-v2, bill-v2, v112-startup-snapshot-safety, customer-bill-responsive-v112, customer-bill-combined-deploy]
+    branches: [customer-bill-combined-deploy]
   pull_request:
     branches: [main]
 
@@ -38,6 +38,7 @@ jobs:
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" || true' EXIT
           mkdir -p artifacts/customer-bill
+          npx playwright test --config=playwright.roundtrip.config.ts tests/upgrade/v112-v113-roundtrip.spec.ts
           BILL_CAPTURE_MODE=before BILL_CAPTURE_DIR=artifacts/customer-bill npx playwright test --config=playwright.roundtrip.config.ts tests/upgrade/customer-bill-responsive.spec.ts
           curl -fsS -X POST --data v112 http://127.0.0.1:4176/__switch
           BILL_CAPTURE_MODE=after BILL_CAPTURE_DIR=artifacts/customer-bill npx playwright test --config=playwright.roundtrip.config.ts tests/upgrade/customer-bill-responsive.spec.ts
