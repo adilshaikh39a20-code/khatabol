@@ -29,7 +29,7 @@ function stressEntries() {
       kind,
       amount: index === 0 ? 9999999 : 1250.75 + index,
       note: index === 0 ? longNote : 'Entry reference ' + (index + 1) + ' with full ledger detail.',
-      date: '2026-' + String(Math.floor(index / 28) + 1).padStart(2, '0') + '-' + String((index % 28) + 1).padStart(2, '0'),
+      date: '2026-01-02',
       paymentMode: index % 2 ? 'UPI' : 'Cash',
     };
     if (kind === 'given') entry.givenType = 'money';
@@ -51,6 +51,7 @@ async function seed(page, language) {
     localStorage.setItem('khatapro-data', JSON.stringify([{ id: 'responsive-customer', name, phone: '9876543210', reminder_paused: true, entries }]));
     localStorage.setItem('khatapro-upi-id', 'merchant@upi');
     localStorage.setItem('khatapro-upi-name', 'KhataPro Payments and Services');
+    localStorage.setItem('khatapro-business-phone', '9999999999');
     localStorage.setItem('khatapro-language', lang);
   }, { name: customerName, entries: stressEntries(), lang: language });
 }
@@ -108,7 +109,7 @@ async function noOverlap(page) {
 }
 
 for (const width of [320, 360, 412]) {
-  for (const language of ['hinglish', 'ur']) {
+  for (const language of ['hinglish', 'hi', 'en', 'ur']) {
     test('Customer Bill full-content layout ' + width + 'px ' + language, async ({ page }) => {
       test.setTimeout(60000);
       fs.mkdirSync(output, { recursive: true });
@@ -123,7 +124,7 @@ for (const width of [320, 360, 412]) {
       await expect(modal).toBeVisible({ timeout: 15000 });
       await expect(modal.locator('.customer-bill-row:not(.customer-bill-row-head)')).toHaveCount(108);
       await expect(modal.locator('.customer-bill-qr')).toBeVisible();
-      const appFooter = 'KhataPro free me use karein: https://khatabol-zfvx.onrender.com';
+      const appFooter = ({hinglish:'KhataPro free me use karein',hi:'खाताप्रो मुफ्त में इस्तेमाल करें',en:'Use KhataPro for free',ur:'خاتاپرو مفت استعمال کریں'})[language] + ': https://khatabol-zfvx.onrender.com';
       await expect.poll(() => page.evaluate(() => window.__khataBillCanvasText?.some(text => String(text).includes('https://khatabol-zfvx.onrender.com')))).toBe(true);
       await expect(modal.locator('.customer-bill-preview')).toHaveCount(mode === 'after' ? 0 : 1);
       const suffix = width + '-' + language;
@@ -136,7 +137,9 @@ for (const width of [320, 360, 412]) {
       await expect(actionBar.locator('button')).toHaveCount(3);
       for (const button of await actionBar.locator('button').all()) { const box = await button.boundingBox(); expect(box && box.width > 0 && box.height >= 44).toBeTruthy(); expect(box.y + box.height).toBeLessThanOrEqual(852); }
       if (mode === 'after') {
-        expect(await modal.locator('.customer-bill-ledger > h3').innerText()).toBe(customerName);
+        await expect(modal.locator('.customer-bill-header')).toContainText('KhataPro Payments and Services');
+        await expect(modal.locator('.customer-bill-header')).toContainText('9999999999');
+        await expect(modal.locator('.customer-bill-header')).toContainText(customerName);
         const firstRowText = await modal.locator('.customer-bill-row:not(.customer-bill-row-head)').first().innerText();
         expect(firstRowText).toContain(longNote);
         expect(firstRowText).toContain(language === 'ur' ? '9,999,999' : '99,99,999');
