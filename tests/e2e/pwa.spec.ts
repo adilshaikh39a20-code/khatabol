@@ -295,7 +295,7 @@ test('production PWA registers cache v115 and reloads offline from its precache'
   await page.reload();
   await page.waitForFunction(() => !!navigator.serviceWorker.controller);
   const cacheNames = await page.evaluate(() => caches.keys());
-  expect(cacheNames.some((name) => name.includes('khatapro-v115'))).toBe(true);
+  expect(cacheNames.some((name) => name.includes('khatapro-v116'))).toBe(true);
   await context.setOffline(true);
   await page.reload();
   await expect(page.getByText('KhataPro', { exact: true }).first()).toBeVisible();
@@ -324,7 +324,7 @@ test('PWA updates an older active service worker to the current precache and wor
   });
   await page.waitForFunction(async () => {
     const keys = await caches.keys();
-    return keys.some(name => name.includes('khatapro-v115'));
+    return keys.some(name => name.includes('khatapro-v116'));
   });
   await page.waitForFunction(() => !!navigator.serviceWorker.controller && navigator.serviceWorker.controller.state === 'activated');
   const registrationState = await page.evaluate(async () => {
@@ -332,7 +332,7 @@ test('PWA updates an older active service worker to the current precache and wor
     return { active: registration?.active?.state, cacheNames: await caches.keys() };
   });
   expect(registrationState.active).toBe('activated');
-  expect(registrationState.cacheNames.some(name => name.includes('khatapro-v115'))).toBe(true);
+  expect(registrationState.cacheNames.some(name => name.includes('khatapro-v116'))).toBe(true);
   await context.setOffline(true);
   await page.reload();
   await expect(page.getByText('KhataPro', { exact: true }).first()).toBeVisible();
