@@ -450,7 +450,10 @@ test('Recycle Bin restores a deleted transaction without changing its amount or 
   await page.getByRole('button', { name: 'Recycle', exact: true }).click();
   let person = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]')[0]);
   expect(person.entries[0].deletedAt).toBeTruthy();
-  await page.goBack();
+  // This is a same-document SPA history entry. Playwright goBack() waits for a load event
+  // that never fires for pushState/popstate, so drive the real browser Back action and
+  // assert the app's popstate handler closes the profile overlay.
+  await page.evaluate(() => window.history.back());
   await expect(page.locator('.customer-profile-overlay')).toHaveCount(0);
   await page.getByRole('button', { name: 'Settings' }).click();
   await page.getByRole('button', { name: 'Restore', exact: true }).click();
