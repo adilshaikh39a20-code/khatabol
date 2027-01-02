@@ -5639,3 +5639,184 @@ body {
 
 /* Customer Bill — complete responsive ledger preview */
 .customer-bill-ledger{margin:16px 0;padding:14px;border:1px solid #dce8dc;border-radius:14px;background:#fff}.customer-bill-ledger>h3{margin:0 0 12px}.customer-bill-rows{width:100%;overflow-x:auto}.customer-bill-row{display:grid;grid-template-columns:104px minmax(130px,1.5fr) minmax(130px,1fr) minmax(110px,1fr);gap:10px;align-items:start;padding:10px 4px;border-bottom:1px solid #edf1ed;font-size:13px}.customer-bill-row-head{position:sticky;top:0;background:#f2f7f1;color:#1B5E20;font-weight:700}.customer-bill-row>span,.customer-bill-row>strong{overflow-wrap:anywhere}.customer-bill-totals{margin-top:14px;padding:12px;border-radius:10px;background:#f0f7ef}.customer-bill-totals p{display:flex;justify-content:space-between;gap:12px;margin:7px 0}.customer-bill-totals h3{margin:14px 0 0;color:#1B5E20}.customer-bill-qr{display:block;width:180px;height:180px;object-fit:contain;margin:16px auto 0}.customer-bill-preview>img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;object-position:top}.customer-bill-modal{max-height:calc(100dvh - 28px);overflow:auto}.customer-bill-modal .report-receipt-actions{position:sticky;bottom:0;background:#fff;padding:10px 0 0;display:flex;flex-wrap:wrap;gap:8px}@media(max-width:560px){.customer-bill-row{grid-template-columns:78px minmax(110px,1.2fr) minmax(110px,1fr) minmax(95px,1fr);gap:6px;font-size:11px}.customer-bill-ledger{padding:9px}.customer-bill-modal .report-receipt-actions button{flex:1 1 42%}}
+
+
+/* Customer Bill responsive integrity: wrap every value; never clip or ellipsize. */
+.customer-bill-modal {
+  box-sizing: border-box;
+  width: min(760px, calc(100vw - 28px));
+  min-width: 0;
+  max-width: 760px !important;
+  max-height: calc(100dvh - 28px) !important;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.customer-bill-modal *,
+.customer-bill-modal *::before,
+.customer-bill-modal *::after {
+  box-sizing: border-box;
+}
+.customer-bill-modal .report-share-head,
+.customer-bill-modal .customer-bill-preview,
+.customer-bill-modal .customer-bill-ledger,
+.customer-bill-modal .customer-bill-totals,
+.customer-bill-modal .report-receipt-actions {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.customer-bill-modal .report-share-head > div,
+.customer-bill-modal .report-share-head h2 {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.customer-bill-preview {
+  overflow: visible;
+  align-items: stretch;
+}
+.customer-bill-preview img {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  align-self: center;
+}
+.customer-bill-ledger {
+  margin: 12px 0;
+  padding: 12px;
+  overflow: visible;
+}
+.customer-bill-ledger h3 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.customer-bill-rows {
+  width: 100%;
+  min-width: 0;
+  overflow: visible;
+}
+.customer-bill-row {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr) minmax(0, 1.2fr) minmax(0, 1.2fr);
+  gap: 8px;
+  align-items: start;
+  white-space: normal;
+}
+.customer-bill-row > * {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  line-height: 1.4;
+}
+.customer-bill-row > [data-label]::before {
+  display: none;
+}
+.customer-bill-row-head > * {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.customer-bill-totals p {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+.customer-bill-totals p > b {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: end;
+}
+.customer-bill-totals h3 {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.customer-bill-qr {
+  width: min(180px, 100%);
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.customer-bill-modal .report-receipt-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.customer-bill-modal .report-receipt-actions button {
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+[dir="rtl"] .customer-bill-row {
+  direction: rtl;
+}
+[dir="rtl"] .customer-bill-totals p {
+  direction: rtl;
+}
+@media (max-width: 600px) {
+  .report-share-overlay:has(.customer-bill-modal) {
+    padding: 0;
+    align-items: stretch;
+  }
+  .customer-bill-modal {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 100dvh;
+    max-height: 100dvh !important;
+    margin: 0 !important;
+    padding: 12px;
+    border-radius: 0 !important;
+  }
+  .customer-bill-preview {
+    padding: 5px;
+  }
+  .customer-bill-row-head {
+    display: none;
+  }
+  .customer-bill-row:not(.customer-bill-row-head) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px 10px;
+    padding: 10px 2px;
+  }
+  .customer-bill-row:not(.customer-bill-row-head) > [data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 3px;
+    color: #1B5E20;
+    font-size: 10px;
+    font-weight: 750;
+    line-height: 1.25;
+  }
+  .customer-bill-row > * {
+    font-size: 12px;
+  }
+  .customer-bill-totals p {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .customer-bill-modal .report-receipt-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (min-width: 601px) and (max-width: 780px) {
+  .customer-bill-row {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr) minmax(0, 1.2fr) minmax(0, 1.2fr);
+    gap: 6px;
+  }
+}
