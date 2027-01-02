@@ -733,6 +733,8 @@ test('Installed PWA opens Payment QR and Share Report QR after an offline reload
   });
   await mockUserBackend(page);
   await page.goto('/');
+  await page.waitForFunction(async () => !!(await navigator.serviceWorker.getRegistration())?.active);
+  await page.reload();
   await page.waitForFunction(() => !!navigator.serviceWorker.controller);
   await page.getByRole('button', { name: 'Settings' }).click();
   await page.getByRole('button', { name: /Payment UPI \/ QR/ }).click();
