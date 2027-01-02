@@ -92,6 +92,7 @@ for (const width of [320, 360, 412]) {
       await page.getByRole('button', { name: /PDF \/ Print/ }).click();
       const popup = await popupPromise;
       await popup.waitForLoadState('domcontentloaded');
+      await popup.setViewportSize({ width, height: 852 });
       await expect(popup.locator('tbody tr')).toHaveCount(108);
       await expect(popup.locator('.qr')).toHaveCount(1);
       await popup.screenshot({ path: path.join(output, mode + '-pdf-' + suffix + '.png'), fullPage: true });
@@ -104,7 +105,7 @@ for (const width of [320, 360, 412]) {
         expect(pdfLayout.documentOverflow, JSON.stringify(pdfLayout)).toBe(false);
         expect(pdfLayout.badCells, JSON.stringify(pdfLayout)).toEqual([]);
         expect(pdfLayout.rows).toBe(108);
-        expect(await popup.locator('body').getAttribute('dir')).toBe(language === 'ur' ? 'rtl' : 'ltr');
+        expect(await popup.locator('html').getAttribute('dir')).toBe(language === 'ur' ? 'rtl' : 'ltr');
       }
       await popup.close();
     });
