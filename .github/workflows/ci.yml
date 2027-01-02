@@ -14,16 +14,34 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
       - run: npm run test:ledger
-      - run: npm run build
-      - run: npm install --no-save --package-lock=false @playwright/test
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
+      - name: Build v111 (main) and preserve its dist
+        run: |
+          git worktree add /tmp/khatapro-v111 origin/main
+          ln -s "$GITHUB_WORKSPACE/node_modules" /tmp/khatapro-v111/node_modules
+          npm --prefix /tmp/khatapro-v111 run build
+          cp -a /tmp/khatapro-v111/dist "$GITHUB_WORKSPACE/dist-v111"
+      - name: Build v112 branch and preserve its dist
+        run: |
+          npm run build
+          cp -a dist dist-v112
+      - name: Install Playwright and run same-origin upgrade/rollback test
+        run: |
+          npm install --no-save --package-lock=false @playwright/test
+          npx playwright install --with-deps chromium
+          BUILD_V111_DIR="$GITHUB_WORKSPACE/dist-v111" BUILD_V112_DIR="$GITHUB_WORKSPACE/dist-v112" node tests/e2e/build-switch-server.mjs &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" || true' EXIT
+          npx playwright test tests/e2e/v111-v112-roundtrip.spec.ts
+      - name: Run remaining E2E suite
+        run: npm run test:e2e
       - name: Upload Playwright traces
         if: always()
         uses: actions/upload-artifact@v4
