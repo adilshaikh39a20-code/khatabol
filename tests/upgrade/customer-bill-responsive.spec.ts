@@ -210,6 +210,21 @@ for (const width of [320, 360, 412]) {
     await modal.evaluate(el => { el.scrollTop = el.scrollHeight; });
     await page.waitForTimeout(150);
     await page.screenshot({ path: path.join(output, mode + '-' + suffix + '-scrolled.png'), fullPage: true });
+    const savedImage = modal.locator('.customer-bill-preview img').first();
+    await expect.poll(() => savedImage.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+    const savedImageSrc = await savedImage.getAttribute('src');
+    expect(savedImageSrc?.startsWith('data:image/png;base64,')).toBe(true);
+    fs.writeFileSync(path.join(output, mode + '-' + suffix + '-saved-image.png'), Buffer.from(savedImageSrc.split(',')[1], 'base64'));
+    const pdfPopupPromise = page.waitForEvent('popup');
+    await modal.locator('.report-receipt-actions button').last().click();
+    const pdfPopup = await pdfPopupPromise;
+    await pdfPopup.waitForLoadState('domcontentloaded');
+    await pdfPopup.setViewportSize({ width, height: 852 });
+    await pdfPopup.emulateMedia({ media: 'print' });
+    await expect(pdfPopup.locator('tbody tr')).toHaveCount(2);
+    await expect(pdfPopup.locator('.qr')).toHaveCount(1);
+    await pdfPopup.screenshot({ path: path.join(output, mode + '-' + suffix + '-pdf.png'), fullPage: true });
+    await pdfPopup.close();
     const layout = await modal.evaluate(el => {
       const overlay = el.parentElement;
       const qr = el.querySelector('.customer-bill-qr');
