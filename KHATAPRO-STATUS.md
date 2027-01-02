@@ -280,3 +280,19 @@
 - No production/main/Supabase data changes or production deployment.
 - Run #100: https://github.com/adilshaikh39a20-code/khatabol/actions/runs/53253537183
 - Run #101: https://github.com/adilshaikh39a20-code/khatabol/actions/runs/53253569031
+
+
+### QA checkpoint — 2027-01-02, exhaustive button pass update
+
+- [x] Restored the QR code library to its previously verified static import after the lazy-import experiment failed the UPI/payment QR tests. Payment QR, reminder QR and customer bill tests now pass; no QR assertions were removed or weakened.
+- [x] Added coverage for self-ledger menu Edit/Delete, report WhatsApp/Copy/Image/Print, backup reminder Later/WhatsApp, both Share App actions, customer list paging, quick customer picker (Liya + new customer), customer camera/remove/GPS browser mock, batch reminders, entry photo persistence, UPI setup/QR download/share/edit/remove, customer statement and bill share, and customer-ledger amount/date shortcuts.
+- [x] Run #129 PASS: 45 Playwright tests; ledger tests, Vite build and Deno Edge Function type-check all PASS.
+- [x] Run #130 PASS: 46 Playwright tests; ledger tests, Vite build and Deno Edge Function type-check all PASS.
+- [x] Run #130 confirms the formerly failing Recycle Bin transaction restore, UPI/QR and customer bill tests now pass. Entry photo persistence also passes.
+- [x] Updated docs/QA-BUTTON-INVENTORY.md: User PWA 84 PASS, 0 FAIL, 3 NOT TESTED; Owner PWA 10 PASS, 0 FAIL, 0 NOT TESTED. Combined: 94 PASS, 0 FAIL, 3 NOT TESTED (97 button occurrences).
+- [ ] Remaining User PWA button sites: #22 Backup button in the backup reminder card, #85 Theek hai demo modal, #86 Unlock with Phone. Run #131 adds a dedicated test for #22; awaiting CI result. #85 currently has no exercised UI path to open the demo modal; #86 requires a physical Android/native credential test.
+- [ ] Physical Android/iPhone checks remain NOT TESTED: real GPS/camera/biometric, native share sheet, install, and deployed old-version update.
+- Run #129: https://github.com/adilshaikh39a20-code/khatabol/actions/runs/53255707315
+- Run #130: https://github.com/adilshaikh39a20-code/khatabol/actions/runs/53255726366
+- Run #131 (Backup reminder Backup action test, pending): https://github.com/adilshaikh39a20-code/khatabol/actions/runs/53255899481
+- Main, production Render services and production Supabase data remain untouched. No production deploy.
