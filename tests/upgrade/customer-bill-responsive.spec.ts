@@ -326,6 +326,16 @@ for (const width of [320, 360, 412]) {
     await pdfPopup.emulateMedia({ media: 'print' });
     await expect(pdfPopup.locator('tbody tr')).toHaveCount(2);
     await expect(pdfPopup.locator('.qr')).toHaveCount(1);
+    const pdfRowBounds = await pdfPopup.locator('tbody tr').first().evaluate(row => ({
+      width: row.getBoundingClientRect().width,
+      cells: [...row.querySelectorAll('td')].map(cell => {
+        const rect = cell.getBoundingClientRect();
+        return { left: rect.left, right: rect.right, width: rect.width };
+      }),
+    }));
+    expect(pdfRowBounds.width).toBeLessThanOrEqual(width + 1);
+    expect(pdfRowBounds.cells).toHaveLength(4);
+    expect(pdfRowBounds.cells.every(cell => cell.left >= -1 && cell.right <= width + 1 && cell.width > 0)).toBe(true);
     await pdfPopup.screenshot({ path: path.join(output, mode + '-' + suffix + '-pdf.png'), fullPage: true });
     await pdfPopup.close();
     const layout = await modal.evaluate(el => {
