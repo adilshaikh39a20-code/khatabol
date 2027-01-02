@@ -32,6 +32,8 @@ jobs:
           cp -a dist dist-candidate
       - name: Compare baseline and candidate Customer Bill screenshots at 320, 360 and 412px
         run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
           npm install --no-save --package-lock=false @playwright/test
           npx playwright install --with-deps chromium
           BUILD_V113_DIR="$GITHUB_WORKSPACE/dist-baseline" BUILD_V114_DIR="$GITHUB_WORKSPACE/dist-candidate" node tests/e2e/build-switch-server.mjs &
