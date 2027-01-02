@@ -834,6 +834,31 @@ test('Backup reminder Later, WhatsApp backup share and both Share App buttons wo
   await expect.poll(() => page.evaluate(() => (window as any).__shareCalls.length)).toBe(3);
 });
 
+test('Backup reminder Backup button downloads JSON and preserves the local customer ledger', async ({ page }) => {
+  await page.clock.install({ time: new Date('2027-01-02T10:00:00Z') });
+  await seedLedger(page);
+  await page.addInitScript(() => {
+    localStorage.setItem('khatapro-installed-at', '2026-12-01T00:00:00.000Z');
+    localStorage.setItem('khatapro-last-backup', '2026-12-01T00:00:00.000Z');
+    localStorage.setItem('khatapro-auto-backup-reminder', 'true');
+  });
+  await mockUserBackend(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.clock.fastForward(60_000);
+  const reminder = page.locator('.backup-reminder-card');
+  await expect(reminder).toBeVisible();
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    reminder.getByRole('button', { name: 'Backup' }).click(),
+  ]);
+  expect(download.suggestedFilename()).toContain('KhataPro_Backup');
+  await expect(reminder).toHaveCount(0);
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]'));
+  expect(saved[0]).toMatchObject({ id: 'qa-customer-1', name: 'QA Reminder Customer' });
+  expect(saved[0].entries[0]).toMatchObject({ id: 'qa-entry-1', amount: 200 });
+});
+
 test('Customer list Show 100 more customers reveals the remaining customers', async ({ page }) => {
   const people = Array.from({ length: 105 }, (_, index) => ({ id: 'bulk-' + index, name: 'Bulk Customer ' + index, phone: '', entries: [] }));
   await page.addInitScript((rows) => localStorage.setItem('khatapro-data', JSON.stringify(rows)), people);
