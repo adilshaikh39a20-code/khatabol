@@ -189,7 +189,7 @@ for (const width of [320, 360, 412]) {
         const noteStart = normalizedPdfText.indexOf('Customer requested');
         expect(noteStart).toBeGreaterThanOrEqual(0);
         let noteCursor = noteStart;
-        for (const word of longNote.split(/\\s+/)) {
+        for (const word of longNote.split(/\s+/)) {
           const nextWord = normalizedPdfText.indexOf(word, noteCursor);
           expect(nextWord, 'Actual PDF is missing or reordering note word: ' + word).toBeGreaterThanOrEqual(noteCursor);
           expect(nextWord - noteCursor, 'Unexpected PDF content gap before note word: ' + word).toBeLessThan(100);
