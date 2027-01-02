@@ -49,6 +49,24 @@ async function mockOwnerBackend(page, writes) {
   });
 }
 
+test('Successful customer and ledger saves show immediate non-blocking confirmation', async ({ page }) => {
+  await mockUserBackend(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: /Add Customer/ }).click();
+  await page.getByPlaceholder('Customer name').fill('Save Feedback QA');
+  await page.getByRole('button', { name: /Save Customer/ }).click();
+  await expect(page.locator('.save-feedback-toast')).toContainText('Saved');
+  await page.getByRole('button', { name: /Save Feedback QA/ }).click();
+  await page.getByRole('button', { name: 'Add Entry' }).click();
+  await page.locator('.new-entry-screen input[type="number"]').fill('40');
+  await page.getByRole('button', { name: 'Diya (Customer ko diya)' }).click();
+  await page.getByRole('button', { name: 'Paise diye' }).click();
+  await page.getByRole('button', { name: 'Save / Add Entry' }).click();
+  await expect(page.locator('.save-feedback-toast')).toContainText('Saved');
+  const person = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]').find(p => p.name === 'Save Feedback QA'));
+  expect(person.entries[0]).toMatchObject({ kind: 'given', givenType: 'money', amount: 40 });
+});
+
 test('User PWA loads, adds a customer, and closes the customer form with phone Back', async ({ page }) => {
   await mockUserBackend(page);
   await page.goto('/');
