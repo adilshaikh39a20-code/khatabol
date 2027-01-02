@@ -732,7 +732,7 @@ test('Installed PWA opens Payment QR and Share Report QR after an offline reload
     localStorage.setItem('khatapro-upi-name', 'QA Shop');
   });
   await mockUserBackend(page);
-  await page.goto('/');
+  await page.goto('http://127.0.0.1:4175/');
   await page.waitForFunction(async () => !!(await navigator.serviceWorker.getRegistration())?.active);
   await page.reload();
   await page.waitForFunction(() => !!navigator.serviceWorker.controller);
