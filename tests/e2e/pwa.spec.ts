@@ -1154,3 +1154,25 @@ test('Customer Bill screen, WhatsApp text, image and PDF use the full same ledge
   expect(await page.evaluate(() => (window as any).__shareCalls[1].text)).toContain('Long entry 119');
   expect(await page.evaluate(() => (window as any).__shareCalls[1].files.length)).toBe(2);
 });
+
+test('Startup snapshot failure blocks the app, offers a raw backup and leaves local data untouched', async ({ page }) => {
+  const raw = '[{"id":"preserve-me","name":"Existing customer","entries":[]}]';
+  await page.addInitScript((value) => {
+    localStorage.setItem('khatapro-data', value);
+    Object.defineProperty(window, 'indexedDB', {
+      configurable: true,
+      value: { open() { throw new Error('QuotaExceededError: simulated full storage'); } },
+    });
+  }, raw);
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'KhataPro safety check ruk gaya' })).toBeVisible();
+  await expect(page.getByText(/App ne koi customer, entry, balance ya photo write nahi ki/)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Download full data backup' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Add Customer/ })).toHaveCount(0);
+  const downloadPromise = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download full data backup' }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe('KhataPro_Raw_Recovery_Backup.json');
+  const unchanged = await page.evaluate(() => localStorage.getItem('khatapro-data'));
+  expect(unchanged).toBe(raw);
+});
