@@ -477,7 +477,8 @@ test('Customer Gallery photo is compressed, saved, copied to IndexedDB and prese
   await page.goto('http://127.0.0.1:4175/');
   await page.getByRole('button', { name: /Add Customer/ }).click();
   const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/a6kAAAAASUVORK5CYII=', 'base64');
-  await page.locator('input[type="file"][accept="image/*"]:not([capture])').setInputFiles({ name: 'tiny.png', mimeType: 'image/png', buffer: png });
+  const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.getByRole('button', { name: 'Gallery' }).click()]);
+  await chooser.setFiles({ name: 'tiny.png', mimeType: 'image/png', buffer: png });
   await expect(page.locator('.photo-large img')).toBeVisible();
   await page.getByPlaceholder('Customer name').fill('Photo QA Customer');
   await page.getByRole('button', { name: /Save Customer/ }).click();
