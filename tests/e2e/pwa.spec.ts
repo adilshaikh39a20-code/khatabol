@@ -1067,7 +1067,11 @@ test('Customer Bill screen, WhatsApp text, image and PDF use the full same ledge
   const advance = seedCustomer({ id: 'bill-advance', name: 'Bill Advance', entries: [
     { id: 'advance-1', kind: 'received', amount: 75, paymentMode: 'Cash', date: '2027-01-01', note: 'Extra payment' },
   ] });
-  await seedLedger(page, { people: [due, clear, advance] });
+  const long = seedCustomer({ id: 'bill-long', name: 'Bill Long Ledger', entries: Array.from({ length: 120 }, (_, index) => ({
+    id: 'long-' + index, kind: 'given', givenType: 'money', amount: 1, paymentMode: 'Cash',
+    date: '2027-01-' + String((index % 28) + 1).padStart(2, '0'), note: 'Long entry ' + index,
+  })) });
+  await seedLedger(page, { people: [due, clear, advance, long] });
   await page.addInitScript(() => {
     localStorage.setItem('khatapro-upi-id', 'shop@okaxis');
     localStorage.setItem('khatapro-upi-name', 'QA Shop');
@@ -1126,4 +1130,14 @@ test('Customer Bill screen, WhatsApp text, image and PDF use the full same ledge
   const advanceBill = page.getByRole('dialog', { name: 'Customer Bill' });
   await expect(advanceBill).toContainText('Customer ka advance');
   await expect(advanceBill.locator('.customer-bill-qr')).toHaveCount(0);
+  await page.locator('.report-share-overlay').click({ position: { x: 2, y: 2 } });
+
+  await page.getByRole('button', { name: /Bill Long Ledger/ }).click();
+  await page.getByRole('button', { name: 'Share Bill' }).click();
+  const longBill = page.getByRole('dialog', { name: 'Customer Bill' });
+  await expect(longBill.locator('.customer-bill-row')).toHaveCount(121);
+  await expect(longBill).toContainText('Long entry 119');
+  await longBill.getByRole('button', { name: 'WhatsApp Share' }).click();
+  await expect.poll(() => page.evaluate(() => (window as any).__shareCalls.length)).toBe(2);
+  expect(await page.evaluate(() => (window as any).__shareCalls[1].text)).toContain('Long entry 119');
 });
