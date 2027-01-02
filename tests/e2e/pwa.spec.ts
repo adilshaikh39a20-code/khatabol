@@ -626,7 +626,9 @@ test('Customer ledger Paise diye action records money credit in the selected pay
 });
 
 test('Customer ledger Edit updates the selected original transaction without changing its ID', async ({ page }) => {
-  await seedLedger(page);
+  const source = seedCustomer();
+  source.entries[0].date = '2026-12-30';
+  await seedLedger(page, { people: [source] });
   await mockUserBackend(page);
   await page.goto('/');
   await page.getByRole('button', { name: /QA Reminder Customer/ }).click();
