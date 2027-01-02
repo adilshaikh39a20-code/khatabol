@@ -49,13 +49,50 @@ async function noOverlap(page) {
     const modal = document.querySelector('.customer-bill-modal');
     const ledger = document.querySelector('.customer-bill-ledger');
     const rows = [...document.querySelectorAll('.customer-bill-row:not(.customer-bill-row-head)')];
+    const viewport = { width: window.innerWidth, height: window.innerHeight };
+    const rect = modal.getBoundingClientRect();
+    const outsideViewport = rect.left < -1 || rect.right > viewport.width + 1 || rect.top < -1 || rect.bottom > viewport.height + 1;
     const overflow = (el) => el.scrollWidth > el.clientWidth + 1;
-    const badCells = rows.flatMap(row => [...row.children].filter(el => overflow(el) || el.getBoundingClientRect().left < modal.getBoundingClientRect().left - 1 || el.getBoundingClientRect().right > modal.getBoundingClientRect().right + 1).map(el => el.textContent));
-    const overlaps = rows.some(row => {
-      const boxes = [...row.children].map(el => el.getBoundingClientRect());
-      return boxes.some((a, i) => boxes.slice(i + 1).some(b => a.width && b.width && a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1));
+    const visible = (el) => {
+      const style = getComputedStyle(el);
+      const box = el.getBoundingClientRect();
+      return style.display !== 'none' && style.visibility !== 'hidden' && box.width > 0 && box.height > 0;
+    };
+    const outsideElements = [...modal.querySelectorAll('button,img,h2,h3,p,small,span,strong')]
+      .filter(visible)
+      .filter(el => {
+        const box = el.getBoundingClientRect();
+        return box.left < rect.left - 1 || box.right > rect.right + 1 || box.left < -1 || box.right > viewport.width + 1;
+      })
+      .map(el => ({ tag: el.tagName, text: (el.textContent || '').trim().slice(0, 80) }));
+    const overlaps = rows.flatMap(row => {
+      const cells = [...row.children].filter(visible);
+      const found = [];
+      cells.forEach((a, i) => cells.slice(i + 1).forEach(b => {
+        const x = a.getBoundingClientRect(), y = b.getBoundingClientRect();
+        if (x.left < y.right - 1 && x.right > y.left + 1 && x.top < y.bottom - 1 && x.bottom > y.top + 1) {
+          found.push([a.textContent?.trim(), b.textContent?.trim()]);
+        }
+      }));
+      return found;
     });
-    return { modalOverflow: overflow(modal), ledgerOverflow: overflow(ledger), badCells, overlaps, rows: rows.length };
+    const sections = [...modal.children].filter(visible);
+    const sectionOverlaps = [];
+    sections.forEach((a, i) => sections.slice(i + 1).forEach(b => {
+      const x = a.getBoundingClientRect(), y = b.getBoundingClientRect();
+      if (x.left < y.right - 1 && x.right > y.left + 1 && x.top < y.bottom - 1 && x.bottom > y.top + 1) {
+        sectionOverlaps.push([a.className, b.className]);
+      }
+    }));
+    return {
+      outsideViewport,
+      modalOverflowX: overflow(modal),
+      ledgerOverflowX: overflow(ledger),
+      outsideElements,
+      overlaps,
+      sectionOverlaps,
+      rows: rows.length,
+    };
   });
 }
 
@@ -97,10 +134,12 @@ for (const width of [320, 360, 412]) {
       }
       if (mode === 'after') {
         const layout = await noOverlap(page);
-        expect(layout.modalOverflow, JSON.stringify(layout)).toBe(false);
-        expect(layout.ledgerOverflow, JSON.stringify(layout)).toBe(false);
-        expect(layout.badCells, JSON.stringify(layout)).toEqual([]);
-        expect(layout.overlaps, JSON.stringify(layout)).toBe(false);
+        expect(layout.outsideViewport, JSON.stringify(layout)).toBe(false);
+        expect(layout.modalOverflowX, JSON.stringify(layout)).toBe(false);
+        expect(layout.ledgerOverflowX, JSON.stringify(layout)).toBe(false);
+        expect(layout.outsideElements, JSON.stringify(layout)).toEqual([]);
+        expect(layout.overlaps, JSON.stringify(layout)).toEqual([]);
+        expect(layout.sectionOverlaps, JSON.stringify(layout)).toEqual([]);
         expect(layout.rows).toBe(108);
       }
       const popupPromise = page.waitForEvent('popup');
@@ -113,14 +152,21 @@ for (const width of [320, 360, 412]) {
       await expect(popup.locator('.qr')).toHaveCount(1);
       await popup.screenshot({ path: path.join(output, mode + '-pdf-' + suffix + '.png'), fullPage: true });
       if (mode === 'after') {
-        const pdfLayout = await popup.evaluate(() => ({
-          documentOverflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
-          badCells: [...document.querySelectorAll('tbody td')].filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.textContent),
-          rows: document.querySelectorAll('tbody tr').length,
-        }));
+        const pdfLayout = await popup.evaluate(() => {
+          const cells = [...document.querySelectorAll('tbody td')];
+          return {
+            documentOverflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+            badCells: cells.filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.textContent),
+            cellFontSize: cells.length ? Number.parseFloat(getComputedStyle(cells[0]).fontSize) : 0,
+            bodyFontSize: Number.parseFloat(getComputedStyle(document.body).fontSize),
+            rows: document.querySelectorAll('tbody tr').length,
+          };
+        });
         expect(pdfLayout.documentOverflow, JSON.stringify(pdfLayout)).toBe(false);
         expect(pdfLayout.badCells, JSON.stringify(pdfLayout)).toEqual([]);
         expect(pdfLayout.rows).toBe(108);
+        expect(pdfLayout.bodyFontSize, JSON.stringify(pdfLayout)).toBeGreaterThanOrEqual(16);
+        expect(pdfLayout.cellFontSize, JSON.stringify(pdfLayout)).toBeGreaterThanOrEqual(14);
         const pdfText = await popup.locator('body').innerText();
         expect(pdfText).toContain(customerName);
         expect(pdfText).toContain(longNote);
