@@ -805,6 +805,8 @@ test('Customer statement and bill share actions include the customer and create 
 test('Backup reminder Later, WhatsApp backup share and both Share App buttons work', async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem('khatapro-installed-at', '2026-12-01T00:00:00.000Z');
+    localStorage.setItem('khatapro-last-backup', '2026-12-01T00:00:00.000Z');
+    localStorage.setItem('khatapro-auto-backup-reminder', 'true');
     (window as any).__shareCalls = [];
     Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => true });
     Object.defineProperty(navigator, 'share', { configurable: true, value: async (data: any) => { (window as any).__shareCalls.push({ title: data.title, text: data.text, url: data.url, fileCount: data.files?.length || 0 }); } });
@@ -908,7 +910,7 @@ test('Entry Camera / Gallery photo is saved on the correct ledger entry', async 
   const [chooser] = await Promise.all([page.waitForEvent('filechooser'), form.getByRole('button', { name: 'Camera / Gallery' }).click()]);
   await chooser.setFiles({ name: 'entry-slip.png', mimeType: 'image/png', buffer: png });
   await expect(form.locator('.reminder-slip')).toHaveAttribute('src', /^data:image\\/jpeg/);
-  await form.locator('.amount-chips').getByRole('button', { name: '₹50' }).click();
+  await form.locator('.amount-chips').getByRole('button', { name: '₹50' }).first().click();
   await form.getByRole('button', { name: 'Yesterday' }).click();
   const saveButton = form.getByRole('button', { name: 'Save / Add Entry' });
   await expect(saveButton).toBeEnabled();
