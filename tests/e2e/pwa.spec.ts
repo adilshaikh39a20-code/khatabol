@@ -704,7 +704,6 @@ test('Settings UPI setup saves, generates, downloads, shares, edits and removes 
   await setup.locator('input[placeholder="name@bank"]').fill('shop@okaxis');
   await setup.locator('input[placeholder="Shop name"]').fill('QA Shop');
   await setup.getByRole('button', { name: 'Save UPI & Generate QR' }).click();
-  await expect(page.locator('.payment-qr-loading')).toBeVisible().or(page.locator('.payment-qr-large').toBeVisible());
   await expect(page.locator('.payment-qr-large')).toBeVisible({ timeout: 15000 });
   expect(await page.evaluate(() => localStorage.getItem('khatapro-upi-id'))).toBe('shop@okaxis');
   expect(await page.evaluate(() => localStorage.getItem('khatapro-upi-name'))).toBe('QA Shop');
@@ -914,6 +913,8 @@ test('Entry Camera / Gallery photo is saved on the correct ledger entry', async 
   await chooser.setFiles({ name: 'entry-slip.svg', mimeType: 'image/svg+xml', buffer: svg });
   await expect(form.locator('.reminder-slip')).toBeVisible({ timeout: 10000 });
   await expect(form.locator('.reminder-slip')).toHaveAttribute('src', /data:image\\/jpeg/);
+  await form.locator('.entry-kind-toggle').getByRole('button', { name: /Diya/ }).click();
+  await form.locator('.given-type-toggle').getByRole('button', { name: /Maal udhaar/ }).click();
   await form.locator('.amount-chips').getByRole('button', { name: '₹50' }).first().click();
   await form.getByRole('button', { name: 'Yesterday' }).click();
   const saveButton = form.getByRole('button', { name: 'Save / Add Entry' });
