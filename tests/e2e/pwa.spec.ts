@@ -586,7 +586,7 @@ test('Cash and expense amount/date/category shortcuts save the exact selected va
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-expense-categories') || '[]'))).toContain('QA Custom');
 });
 
-test('Customer ledger received and money-given actions persist distinct payment modes and edit entry', async ({ page }) => {
+test('Customer ledger Liya action records the exact received amount', async ({ page }) => {
   await seedLedger(page);
   await mockUserBackend(page);
   await page.goto('/');
@@ -596,28 +596,38 @@ test('Customer ledger received and money-given actions persist distinct payment 
   await form.locator('.entry-kind-toggle').getByRole('button', { name: /Liya/ }).click();
   await form.locator('input[type="number"]').fill('50');
   await form.getByRole('button', { name: 'Save / Add Entry' }).click();
-  let person = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]')[0]);
+  const person = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]')[0]);
   expect(person.entries.at(-1)).toMatchObject({ kind: 'received', amount: 50 });
+});
 
-  // Saving a ledger entry intentionally returns to the customer list.
+test('Customer ledger Paise diye action records money credit in the selected payment mode', async ({ page }) => {
+  await seedLedger(page);
+  await mockUserBackend(page);
+  await page.goto('/');
   await page.getByRole('button', { name: /QA Reminder Customer/ }).click();
   await page.getByRole('button', { name: 'Add Entry' }).click();
-  const moneyForm = page.locator('.new-entry-screen');
-  await moneyForm.locator('.entry-kind-toggle').getByRole('button', { name: /Diya/ }).click();
-  await moneyForm.getByRole('button', { name: 'Paise diye' }).click();
-  await moneyForm.locator('input[type="number"]').fill('60');
-  await moneyForm.locator('select').selectOption('Bank');
-  await moneyForm.getByRole('button', { name: 'Save / Add Entry' }).click();
-  person = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]')[0]);
+  const form = page.locator('.new-entry-screen');
+  await form.locator('.entry-kind-toggle').getByRole('button', { name: /Diya/ }).click();
+  await form.getByRole('button', { name: 'Paise diye' }).click();
+  await form.locator('input[type="number"]').fill('60');
+  await form.locator('select').selectOption('Bank');
+  await form.getByRole('button', { name: 'Save / Add Entry' }).click();
+  const person = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]')[0]);
   expect(person.entries.at(-1)).toMatchObject({ kind: 'given', givenType: 'money', amount: 60, paymentMode: 'Bank' });
+});
 
+test('Customer ledger Edit updates the selected original transaction without changing its ID', async ({ page }) => {
+  await seedLedger(page);
+  await mockUserBackend(page);
+  await page.goto('/');
   await page.getByRole('button', { name: /QA Reminder Customer/ }).click();
-  await page.locator('.customer-profile-history-list .entry').filter({ hasText: 'QA opening due' }).getByRole('button', { name: 'Edit', exact: true }).click();
+  const originalRow = page.locator('.customer-profile-history-list .entry').filter({ hasText: 'QA opening due' });
+  await originalRow.getByRole('button', { name: 'Edit', exact: true }).click();
   const edit = page.locator('.new-entry-screen');
   await edit.locator('input[type="number"]').fill('55');
   await edit.getByRole('button', { name: 'Save / Add Entry' }).click();
-  person = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]')[0]);
-  expect(person.entries.find(entry => entry.id === 'qa-entry-1').amount).toBe(55);
+  const person = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]')[0]);
+  expect(person.entries.find(entry => entry.id === 'qa-entry-1')).toMatchObject({ id: 'qa-entry-1', amount: 55, kind: 'given' });
 });
 
 test('Recycle Bin restores a deleted entry from the Settings list without changing source fields', async ({ page }) => {
