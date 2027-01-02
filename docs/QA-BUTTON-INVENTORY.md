@@ -2,7 +2,7 @@
 
 Source: `stable-v2` (`src/App.tsx`, `owner-app/index.html`). PASS is assigned only when a Playwright test actually clicked and verified the behavior/result. FAIL means the named test did not complete successfully; it is not automatically proof of an app defect. Unexercised buttons remain NOT TESTED.
 
-**Inventory count:** User PWA 87; Owner PWA 10. User: 84 PASS, 0 FAIL, 3 NOT TESTED. Owner: 10 PASS, 0 FAIL, 0 NOT TESTED.
+**Inventory count:** User PWA 88; Owner PWA 10. User: 86 PASS, 0 FAIL, 2 NOT TESTED. Owner: 10 PASS, 0 FAIL, 0 NOT TESTED.
 
 ## User PWA
 
@@ -29,7 +29,7 @@ Source: `stable-v2` (`src/App.tsx`, `owner-app/index.html`). PASS is assigned on
 | 19 | 337 | Save as Image | `downloadReportImage` | Pending: Save as Image — verify action, saved data and calculated result | PASS |
 | 20 | 337 | Copy as Text | `copyReportText` | Pending: Copy as Text — verify action, saved data and calculated result | PASS |
 | 21 | 339 | Share App | `()=>void shareAppWhatsApp()` | Pending: Share App — verify action, saved data and calculated result | PASS |
-| 22 | 339 | Backup | `backup` | Pending: Backup — verify action, saved data and calculated result | NOT TESTED |
+| 22 | 339 | Backup | `backup` | Backup reminder Backup button downloads JSON and preserves the local customer ledger (Run #148) | PASS |
 | 23 | 339 | Baad me | `dismissBackupReminder` | Pending: Baad me — verify action, saved data and calculated result | PASS |
 | 24 | 339 | Backup / 1 tap JSON backup download | `backup` | User PWA backup export downloads a JSON backup without clearing local data | PASS |
 | 25 | 339 | Backup Share on WhatsApp / WhatsApp share sheet se apne chat me bhejein | `shareBackupWhatsApp` | Pending: Backup Share on WhatsApp / WhatsApp share sheet se apne chat me bhejein — verify action, saved data and calculated result | PASS |
@@ -42,15 +42,15 @@ Source: `stable-v2` (`src/App.tsx`, `owner-app/index.html`). PASS is assigned on
 | 32 | 341 | Liya / Payment | `()=>setQuickKind('received')` | Pending: Liya / Payment — verify action, saved data and calculated result | PASS |
 | 33 | 341 | Naya Customer add karein | `()=>{setQuickAddCustomer(true);setQuickOpen(false);openAdd()}` | Pending: Naya Customer add karein — verify action, saved data and calculated result | PASS |
 | 34 | 341 | ₹ · | `()=>{setPerson(p.id);setKind(quickKind);setGivenType(null);setDate(today());setPaymentMode('Cash');setEntryDueDate('');setIsPartial(false);setNewEntry` | Pending: ₹ · — verify action, saved data and calculated result | PASS |
-| 35 | 342 | WhatsApp Share | `()=>void shareCustomerBill()` | Pending: WhatsApp Share — verify action, saved data and calculated result | PASS |
-| 36 | 342 | Save as Image | `()=>void downloadCustomerBill()` | Pending: Save as Image — verify action, saved data and calculated result | PASS |
+| 35 | 440 | WhatsApp Share | `()=>void shareCustomerBill()` | Customer Bill screen, WhatsApp text, image and PDF use the full same ledger for due, clear and advance (Run #165) | PASS |
+| 36 | 440 | Save as Image | `()=>void downloadCustomerBill()` | Customer Bill screen, WhatsApp text, image and PDF use the full same ledger for due, clear and advance (Run #165) | PASS |
 | 37 | 343 | Edit Profile | `()=>openEdit(active)` | User PWA edits a customer and restores it from Recycle Bin | PASS |
 | 38 | 343 | Share Statement Summary on WhatsApp | `()=>shareStatementWhatsApp(active)` | Pending: Share Statement Summary on WhatsApp — verify action, saved data and calculated result | PASS |
 | 39 | 343 | Share Full Statement | `()=>void shareHistoryImage(active)` | Pending: Share Full Statement — verify action, saved data and calculated result | PASS |
 | 40 | 343 | Reminder Screen / Due | `e=>{e.stopPropagation();openReminder(active)}` | Reminder Snooze; Reminder partial payment; Reminder pause and resume | PASS |
 | 41 | 343 | Move Customer to Recycle Bin | `()=>movePersonToBin(active.id)` | User PWA edits a customer and restores it from Recycle Bin | PASS |
 | 42 | 343 | Add Entry | `()=>{setEditingEntryId(null);setNewEntry(true)}` | User PWA creates a customer ledger entry and stores goods credit separately | PASS |
-| 43 | 343 | Generating Bill... / Share Bill | `()=>void generateCustomerBill(active)` | Pending: Generating Bill... / Share Bill — verify action, saved data and calculated result | PASS |
+| 43 | 441 | Generating Bill... / Share Bill | `()=>void generateCustomerBill(active)` | Customer Bill screen, WhatsApp text, image and PDF use the full same ledger for due, clear and advance (Run #165) | PASS |
 | 44 | 343 | Edit | `()=>editCustomerEntry(e)` | Pending: Edit — verify action, saved data and calculated result | PASS |
 | 45 | 343 | Recycle | `()=>moveEntryToBin(e.id)` | Recycle Bin restores a deleted transaction without changing its amount or customer (Run #95 timeout; restore not proven) | PASS |
 | 46 | 344 | Payment QR Bhejo | `()=>sharePaymentQr(Math.max(0,bal(reminderActive)),reminderActive.name)` | Pending: Payment QR Bhejo — verify action, saved data and calculated result | PASS |
@@ -61,7 +61,7 @@ Source: `stable-v2` (`src/App.tsx`, `owner-app/index.html`). PASS is assigned on
 | 51 | 344 | Hamesha Ke Liye Band Karo | `stopReminders` | Reminder pause and resume persist the enabled state | PASS |
 | 52 | 345 | Download QR | `()=>downloadPaymentQr()` | Pending: Download QR — verify action, saved data and calculated result | PASS |
 | 53 | 345 | WhatsApp Bhejo | `()=>sharePaymentQr()` | Pending: WhatsApp Bhejo — verify action, saved data and calculated result | PASS |
-| 54 | 345 | Edit UPI | `()=>{setUpiModal(false);openUpiSetup()}` | Pending: Edit UPI — verify action, saved data and calculated result | PASS |
+| 54 | 443 | Edit UPI | `()=>{setUpiModal(false);setUpiDraft(upiId);setUpiNameDraft(upiName);setUpiError('');setUpiSetupOpen(true)}` | Settings UPI setup saves, generates, downloads, shares, edits and removes payment details (Run #148) | PASS |
 | 55 | 345 | Remove UPI | `()=>{if(confirm(tr("UPI details remove karein?","Remove UPI details?","UPI تفصیلات ہٹائیں؟"))){localStorage.removeItem('khatapro-upi-id');localStorage` | Pending: Remove UPI — verify action, saved data and calculated result | PASS |
 | 56 | 346 | Save UPI & Generate QR | `saveUpi` | Pending: Save UPI & Generate QR — verify action, saved data and calculated result | PASS |
 | 57 | 347 | Camera | `()=>cameraRef.current?.click()` | Pending: Camera — verify action, saved data and calculated result | PASS |
@@ -95,6 +95,7 @@ Source: `stable-v2` (`src/App.tsx`, `owner-app/index.html`). PASS is assigned on
 | 85 | 348 | Theek hai | `()=>setDemo(null)` | Pending: Theek hai — verify action, saved data and calculated result | NOT TESTED |
 | 86 | 348 | Verifying... / Unlock with Phone | `authenticatePhone` | Pending: Verifying... / Unlock with Phone — verify action, saved data and calculated result | NOT TESTED |
 | 87 | 348 | days / No due date / No phone / · · ₹ | `()=>{setBatchReminderOpen(false);openReminder(p)}` | Pending: days / No due date / No phone / · · ₹ — verify action, saved data and calculated result | PASS |
+| 88 | 440 | PDF / Print | `printCustomerBill` | Customer Bill screen, WhatsApp text, image and PDF use the full same ledger for due, clear and advance (Run #165) | PASS |
 
 ## Owner PWA
 
@@ -114,7 +115,7 @@ Source: `stable-v2` (`src/App.tsx`, `owner-app/index.html`). PASS is assigned on
 Owner PASS coverage is from the mocked-backend Playwright test exercising dashboard refresh, install instructions, UPI/Tip Save, Ad Save, Home Ad Save, Add Deal, Deals Save, Notice Save, App Share Link Copy and Save All. The test host blocks every non-GET request.
 
 User PWA PASS coverage now includes all tested flows: customer add/profile/edit/recycle/restore, quick picker, customer ledger Given/Liya/Goods/Money, ledger edit and restore, Mera Hisaab, cash and expense amount/date/category shortcuts, Reports and all Share Report output actions, customer statement/bill sharing, reminders and batch reminders, UPI/QR, backup/restore/sharing, install prompts, offline/service-worker update, photo/GPS browser mocks, and customer-list paging.
-- User PWA buttons #22 (Backup button inside the reminder card), #85 (Theek hai demo modal) and #86 (native phone unlock) remain NOT TESTED. #86 requires a physical Android/native credential flow; #85's demo modal trigger is not currently reachable from an exercised UI path.
-- Latest completed CI Run #130 executed 46 Playwright tests, all PASS; ledger tests, production build and Deno check also PASS.
+- User PWA buttons #85 (Theek hai demo modal) and #86 (native phone unlock) remain NOT TESTED. #86 requires a physical Android/native credential flow; #85's demo modal trigger is not currently reachable from an exercised UI path.
+- Latest QR-fix CI Run #148 executed 48 Playwright tests, all PASS; ledger tests, build and Deno check also PASS. Customer Bill v2 CI Run #165 executed 49 Playwright tests, all PASS; 27 ledger tests, build and Deno check also PASS.
 - Owner PASS coverage remains 10/10 via mocked-backend tests.
 - Phone-only camera, GPS, biometric, WhatsApp share-sheet, real install and deployed old-version update remain NOT TESTED in the physical-device checklist.
