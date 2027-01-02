@@ -381,21 +381,25 @@ export default function App(){
     const cv=document.createElement('canvas');cv.width=1200;cv.height=height;
     const c=cv.getContext('2d');if(!c)throw Error('canvas');
     c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);
+    const rtl=language==='ur';
+    c.direction=rtl?'rtl':'ltr';
+    c.textAlign='left';
     c.fillStyle='#1B5E20';c.fillRect(0,0,1200,150);
     try{const logo=new Image();logo.src='/icon.svg';await new Promise<void>((resolve,reject)=>{logo.onload=()=>resolve();logo.onerror=()=>reject(Error('logo'))});c.drawImage(logo,42,22,100,105)}catch{}
     c.fillStyle='#fff';c.font='bold 48px Arial';c.fillText('KhataPro',170,78);c.font='25px Arial';c.fillText(tr('Customer Bill','Customer Bill')+' · '+(pageIndex+1)+'/'+pages.length,170,120);
+    c.textAlign=rtl?'right':'left';
     let y=190;
     const drawWrapped=(value:string,x:number,baseline:number,maxWidth:number,font:string,lineHeight:number,color:string)=>{
      const lines=wrapCanvasText(value,maxWidth,font);c.font=font;c.fillStyle=color;
      lines.forEach((line,index)=>c.fillText(line,x,baseline+index*lineHeight));
      return lines.length*lineHeight;
     };
-    y+=drawWrapped(tr('Customer','Customer')+': '+p.name,55,y,1090,'bold 27px Arial',34,'#243228')+8;
-    y+=drawWrapped(tr('Phone','Phone')+': '+(p.phone||'—'),55,y,1090,'21px Arial',27,'#243228')+4;
-    y+=drawWrapped(tr('Bill No','Bill No')+': '+model.billNumber,55,y,1090,'21px Arial',27,'#243228')+4;
-    y+=drawWrapped(tr('Date','Date')+': '+model.billDate,55,y,1090,'21px Arial',27,'#243228')+24;
+    y+=drawWrapped(tr('Customer','Customer')+': '+p.name,rtl?1145:55,y,1090,'bold 27px Arial',34,'#243228')+8;
+    y+=drawWrapped(tr('Phone','Phone')+': '+(p.phone||'—'),rtl?1145:55,y,1090,'21px Arial',27,'#243228')+4;
+    y+=drawWrapped(tr('Bill No','Bill No')+': '+model.billNumber,rtl?1145:55,y,1090,'21px Arial',27,'#243228')+4;
+    y+=drawWrapped(tr('Date','Date')+': '+model.billDate,rtl?1145:55,y,1090,'21px Arial',27,'#243228')+24;
     c.fillStyle='#1B5E20';c.font='bold 21px Arial';
-    c.fillText(tr('Date','Date'),55,y);c.fillText(tr('Detail','Detail'),210,y);c.fillText(tr('Amount','Amount'),675,y);c.fillText(tr('Remaining','Remaining'),940,y);
+    c.fillText(tr('Date','Date'),rtl?190:55,y);c.fillText(tr('Detail','Detail'),rtl?650:210,y);c.fillText(tr('Amount','Amount'),rtl?920:675,y);c.fillText(tr('Remaining','Remaining'),rtl?1145:940,y);
     y+=22;
     pageRows.forEach((row:any,index:number)=>{
      c.fillStyle=index%2?'#f5f8f4':'#fff';c.fillRect(45,y-22,1110,row.rowHeight);
@@ -403,28 +407,28 @@ export default function App(){
       c.font=font;c.fillStyle=color;
       lines.forEach((line:string,lineIndex:number)=>c.fillText(line,x,y+lineIndex*27));
      };
-     drawLines(row.dateLines,55,dateFont,'#243228');
-     drawLines(row.detailLines,210,detailFont,'#243228');
-     drawLines(row.amountLines,675,amountFont,row.direction==='udhaar'?'#b3261e':'#1B5E20');
-     drawLines(row.balanceLines,940,amountFont,'#243228');
+     drawLines(row.dateLines,rtl?190:55,dateFont,'#243228');
+     drawLines(row.detailLines,rtl?650:210,detailFont,'#243228');
+     drawLines(row.amountLines,rtl?920:675,amountFont,row.direction==='udhaar'?'#b3261e':'#1B5E20');
+     drawLines(row.balanceLines,rtl?1145:940,amountFont,'#243228');
      y+=row.rowHeight;
     });
     if(lastPage){
      y+=24;c.fillStyle='#eaf3e8';c.fillRect(45,y-18,1110,150);
-     drawWrapped(tr('Total Udhaar','Total Credit')+': '+money(model.totalUdhaar),70,y+24,1060,'bold 23px Arial',30,'#1B5E20');
-     drawWrapped(tr('Total Jama','Total Paid')+': '+money(model.totalJama),70,y+62,1060,'bold 23px Arial',30,'#1B5E20');
+     drawWrapped(tr('Total Udhaar','Total Credit')+': '+money(model.totalUdhaar),rtl?1115:70,y+24,1060,'bold 23px Arial',30,'#1B5E20');
+     drawWrapped(tr('Total Jama','Total Paid')+': '+money(model.totalJama),rtl?1115:70,y+62,1060,'bold 23px Arial',30,'#1B5E20');
      const status=model.status==='due'?tr('Baaki','Due')+' '+money(model.finalBalance):model.status==='advance'?tr('Customer ka advance','Customer advance')+' '+money(model.finalBalance):tr('Hisaab Clear','Account Clear');
-     drawWrapped(status,70,y+112,1060,'bold 29px Arial',36,'#1B5E20');
+     drawWrapped(status,rtl?1115:70,y+112,1060,'bold 29px Arial',36,'#1B5E20');
      if(qr){
       const qi=new Image();qi.src=qr;await new Promise<void>((resolve,reject)=>{qi.onload=()=>resolve();qi.onerror=()=>reject(Error('qr'))});
       const qy=y+180;c.fillStyle='#243228';c.font='bold 24px Arial';
-      drawWrapped(tr('Scan to Pay','Scan to Pay')+' · '+money(model.qrAmount),650,qy-20,480,'bold 24px Arial',30,'#243228');
-      c.drawImage(qi,900,qy,190,190);
-      drawWrapped(savedId,650,qy+48,230,'18px Arial',23,'#243228');
-      drawWrapped(savedName,650,qy+100,230,'18px Arial',23,'#243228');
+      drawWrapped(tr('Scan to Pay','Scan to Pay')+' · '+money(model.qrAmount),rtl?880:650,qy-20,480,'bold 24px Arial',30,'#243228');
+      c.drawImage(qi,rtl?110:900,qy,190,190);
+      drawWrapped(savedId,rtl?880:650,qy+48,230,'18px Arial',23,'#243228');
+      drawWrapped(savedName,rtl?880:650,qy+100,230,'18px Arial',23,'#243228');
      }
     }else{c.fillStyle='#6b7567';c.font='bold 20px Arial';c.fillText(tr('Continued on next page','Continued on next page'),55,y+35)}
-    c.fillStyle='#6b7567';c.font='18px Arial';c.fillText(tr('Created with KhataPro','Created with KhataPro'),55,height-30);
+    c.fillStyle='#6b7567';c.font='18px Arial';c.fillText(tr('Created with KhataPro','Created with KhataPro'),rtl?1145:55,height-30);
     const blob=await new Promise<Blob>((resolve,reject)=>cv.toBlob(value=>value?resolve(value):reject(Error('png')),'image/png'));
     const data=await new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(Error('read'));reader.readAsDataURL(blob)});
     images.push(data);
