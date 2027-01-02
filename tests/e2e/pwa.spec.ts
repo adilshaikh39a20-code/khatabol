@@ -1138,8 +1138,10 @@ test('Customer Bill screen, WhatsApp text, image and PDF use the full same ledge
   await page.getByRole('button', { name: 'Share Bill' }).click();
   const longBill = page.getByRole('dialog', { name: 'Customer Bill' });
   await expect(longBill.locator('.customer-bill-row')).toHaveCount(121);
+  await expect(longBill.locator('.customer-bill-preview img')).toHaveCount(2);
   await expect(longBill).toContainText('Long entry 119');
   await longBill.getByRole('button', { name: 'WhatsApp Share' }).click();
   await expect.poll(() => page.evaluate(() => (window as any).__shareCalls.length)).toBe(2);
   expect(await page.evaluate(() => (window as any).__shareCalls[1].text)).toContain('Long entry 119');
+  expect(await page.evaluate(() => (window as any).__shareCalls[1].files.length)).toBe(2);
 });
