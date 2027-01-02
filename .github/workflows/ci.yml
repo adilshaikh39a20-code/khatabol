@@ -39,6 +39,7 @@ jobs:
           trap 'kill "$SERVER_PID" || true' EXIT
           mkdir -p artifacts/customer-bill
           npx playwright test --config=playwright.roundtrip.config.ts tests/upgrade/v113-v114-roundtrip.spec.ts
+          curl -fsS -X POST --data v114 http://127.0.0.1:4176/__switch
           BILL_CAPTURE_MODE=after BILL_CAPTURE_DIR=artifacts/customer-bill npx playwright test --config=playwright.roundtrip.config.ts tests/upgrade/customer-bill-responsive.spec.ts
       - name: Run remaining E2E suite
         run: npm run test:e2e
