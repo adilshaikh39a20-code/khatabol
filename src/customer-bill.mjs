@@ -18,8 +18,10 @@ export function buildCustomerBillModel(person, billNumber, billDate, merchant = 
       if (dateOrder) return dateOrder;
       const aCreated = createdAtValue(a.entry);
       const bCreated = createdAtValue(b.entry);
+      // Legacy records stay in their saved order and before newly timestamped records.
+      if (aCreated === null && bCreated !== null) return -1;
+      if (aCreated !== null && bCreated === null) return 1;
       if (aCreated !== null && bCreated !== null && aCreated !== bCreated) return aCreated - bCreated;
-      // Legacy entries have no trustworthy time: keep their saved order.
       return a.savedIndex - b.savedIndex;
     })
     .map(({ entry }) => ({ ...entry, amount: roundMoney(entry.amount) }));
