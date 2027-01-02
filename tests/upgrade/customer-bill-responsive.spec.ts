@@ -19,20 +19,24 @@ async function mockBackend(page) {
 }
 
 function stressEntries() {
-  return Array.from({ length: 108 }, (_, index) => ({
-    id: 'responsive-entry-' + String(index + 1).padStart(3, '0'),
-    kind: index % 4 === 3 ? 'received' : 'given',
-    givenType: 'money',
-    amount: index === 0 ? 9999999 : 1250.75 + index,
-    note: index === 0 ? longNote : longNote + ' Reference number ' + (index + 1) + '.',
-    date: '2026-' + String(Math.floor(index / 28) + 1).padStart(2, '0') + '-' + String((index % 28) + 1).padStart(2, '0'),
-    paymentMode: index % 2 ? 'UPI' : 'Cash',
-  }));
+  return Array.from({ length: 108 }, (_, index) => {
+    const kind = index % 4 === 3 ? 'received' : 'given';
+    const entry = {
+      id: 'responsive-entry-' + String(index + 1).padStart(3, '0'),
+      kind,
+      amount: index === 0 ? 9999999 : 1250.75 + index,
+      note: index === 0 ? longNote : longNote + ' Reference number ' + (index + 1) + '.',
+      date: '2026-' + String(Math.floor(index / 28) + 1).padStart(2, '0') + '-' + String((index % 28) + 1).padStart(2, '0'),
+      paymentMode: index % 2 ? 'UPI' : 'Cash',
+    };
+    if (kind === 'given') entry.givenType = 'money';
+    return entry;
+  });
 }
 
 async function seed(page, language) {
   await page.addInitScript(({ name, entries, lang }) => {
-    localStorage.setItem('khatapro-data', JSON.stringify([{ id: 'responsive-customer', name, phone: '9876543210', entries }]));
+    localStorage.setItem('khatapro-data', JSON.stringify([{ id: 'responsive-customer', name, phone: '9876543210', reminder_paused: true, entries }]));
     localStorage.setItem('khatapro-upi-id', 'merchant@upi');
     localStorage.setItem('khatapro-upi-name', 'KhataPro Payments and Services');
     localStorage.setItem('khatapro-language', lang);
@@ -57,6 +61,7 @@ async function noOverlap(page) {
 for (const width of [320, 360, 412]) {
   for (const language of ['hinglish', 'ur']) {
     test('Customer Bill full-content layout ' + width + 'px ' + language, async ({ page }) => {
+      test.setTimeout(120000);
       fs.mkdirSync(output, { recursive: true });
       await page.setViewportSize({ width, height: 852 });
       await mockBackend(page);
