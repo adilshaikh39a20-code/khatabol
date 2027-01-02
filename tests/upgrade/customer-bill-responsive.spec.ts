@@ -38,6 +38,14 @@ function stressEntries() {
 }
 
 async function seed(page, language) {
+  await page.addInitScript(() => {
+    const originalFillText = CanvasRenderingContext2D.prototype.fillText;
+    window.__khataBillCanvasText = [];
+    CanvasRenderingContext2D.prototype.fillText = function(text, ...args) {
+      window.__khataBillCanvasText.push(String(text));
+      return originalFillText.call(this, text, ...args);
+    };
+  });
   await page.addInitScript(({ name, entries, lang }) => {
     window.print = () => {}; 
     localStorage.setItem('khatapro-data', JSON.stringify([{ id: 'responsive-customer', name, phone: '9876543210', reminder_paused: true, entries }]));
@@ -115,6 +123,8 @@ for (const width of [320, 360, 412]) {
       await expect(modal).toBeVisible({ timeout: 15000 });
       await expect(modal.locator('.customer-bill-row:not(.customer-bill-row-head)')).toHaveCount(108);
       await expect(modal.locator('.customer-bill-qr')).toBeVisible();
+      const appFooter = 'KhataPro free me use karein: https://khatabol-zfvx.onrender.com';
+      await expect.poll(() => page.evaluate(() => window.__khataBillCanvasText?.some(text => String(text).includes('https://khatabol-zfvx.onrender.com')))).toBe(true);
       await expect(modal.locator('.customer-bill-preview')).toHaveCount(mode === 'after' ? 0 : 1);
       const suffix = width + '-' + language;
       await page.screenshot({ path: path.join(output, mode + '-screen-' + suffix + '.png'), fullPage: true });
@@ -162,6 +172,9 @@ for (const width of [320, 360, 412]) {
       expect(shareDownload.suggestedFilename()).toMatch(/\.png$/);
       await shareDialogPromise;
       const sharePopup = await sharePopupPromise;
+      const sharedText = new URL(sharePopup.url()).searchParams.get('text') || '';
+      expect(sharedText).toContain(appFooter);
+      expect(sharedText).not.toContain('upi://pay');
       await sharePopup.close();
       const downloadPromise = page.waitForEvent('download');
       await actionBar.locator('button').nth(1).click();
@@ -175,6 +188,8 @@ for (const width of [320, 360, 412]) {
       await popup.emulateMedia({ media: 'print' });
       await expect(popup.locator('tbody tr')).toHaveCount(108);
       await expect(popup.locator('.qr')).toHaveCount(1);
+      await expect(popup.locator('.app-link')).toContainText(appFooter);
+      await expect(popup.locator('.app-link a')).toHaveAttribute('href', 'https://khatabol-zfvx.onrender.com');
       await popup.screenshot({ path: path.join(output, mode + '-pdf-' + suffix + '.png'), fullPage: true });
       if (mode === 'after') {
         // Validate the actual PDF bytes produced by Chromium, not only the source HTML table.
