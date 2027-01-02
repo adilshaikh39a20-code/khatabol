@@ -322,9 +322,9 @@
 | 2027-01-02 | 9999b66, ff992b8, 6289746, 28ebc5f, fe2d54b | Customer Bill v2 shared model, complete screen/image/PDF/WhatsApp outputs, long-ledger pagination, tests and merge to stable-v2. |
 
 #### Branch and deployment boundary
-- Main branch remains at b6548fb75087d01de9cdc3ba675eae3738706a65; stable-v2 is 153+ commits ahead. Main was not modified or merged into.
+- Main branch remains at b6548fb75087d01de9cdc3ba675eae3738706a65; stable-v2 is 186 commits ahead and 0 behind at this checkpoint. Main was not modified or merged into.
 - Production Render User PWA (khatabol) and Owner PWA (khatapro-owner) remain on main commit b6548fb. No production deploy or production Supabase write was performed.
-- stable-v2 is the test branch. Customer Bill merge may auto-deploy only the stable-v2 test User PWA; it does not deploy main/production. Owner stable-v2 test app code was not changed.
+- stable-v2 is the test branch. Its User PWA test service is LIVE at dep-dcsa76qfngtc73f3hp0g, commit 71108422f2f47af6f7cd324f4bf8c56b21648bab (auto-deploy from stable-v2). The Owner test service remains LIVE at dep-dcrn6itbedkc73dbj8e0, commit 340b62ea84f2820f9062c8a96631cf8c724d9a8e; Owner stable-v2 test app code was not changed. Neither test service is production.
 - bill-v2 remains as a separate source branch after its PR merge; no Render service is configured to deploy that branch.
 
 #### Button and device QA
