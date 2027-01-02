@@ -803,6 +803,7 @@ test('Customer statement and bill share actions include the customer and create 
 });
 
 test('Backup reminder Later, WhatsApp backup share and both Share App buttons work', async ({ page }) => {
+  await page.clock.install({ time: new Date('2027-01-02T10:00:00Z') });
   await page.addInitScript(() => {
     localStorage.setItem('khatapro-installed-at', '2026-12-01T00:00:00.000Z');
     localStorage.setItem('khatapro-last-backup', '2026-12-01T00:00:00.000Z');
@@ -814,6 +815,7 @@ test('Backup reminder Later, WhatsApp backup share and both Share App buttons wo
   await mockUserBackend(page);
   await page.goto('/');
   await page.getByRole('button', { name: 'Settings' }).click();
+  await page.clock.fastForward(60_000);
   const reminder = page.locator('.backup-reminder-card');
   await expect(reminder).toBeVisible();
   await reminder.getByRole('button', { name: 'Baad me' }).click();
