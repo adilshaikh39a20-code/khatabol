@@ -2,7 +2,7 @@ name: KhataPro CI
 
 on:
   push:
-    branches: [stable-v2, bill-v2, v112-startup-snapshot-safety]
+    branches: [customer-bill-combined-deploy]
   pull_request:
     branches: [main]
 
@@ -22,26 +22,36 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run test:ledger
-      - name: Build v111 (main) and preserve its dist
+      - name: Build current main baseline and candidate separately
         run: |
-          git worktree add /tmp/khatapro-v111 origin/main
-          ln -s "$GITHUB_WORKSPACE/node_modules" /tmp/khatapro-v111/node_modules
-          npm --prefix /tmp/khatapro-v111 run build
-          cp -a /tmp/khatapro-v111/dist "$GITHUB_WORKSPACE/dist-v111"
-      - name: Build v112 branch and preserve its dist
-        run: |
+          git worktree add /tmp/khatapro-baseline origin/main
+          ln -s "$GITHUB_WORKSPACE/node_modules" /tmp/khatapro-baseline/node_modules
+          npm --prefix /tmp/khatapro-baseline run build
+          cp -a /tmp/khatapro-baseline/dist "$GITHUB_WORKSPACE/dist-baseline"
           npm run build
-          cp -a dist dist-v112
-      - name: Install Playwright and run same-origin upgrade/rollback test
+          cp -a dist dist-candidate
+      - name: Compare baseline and candidate Customer Bill screenshots at 320, 360 and 412px
         run: |
           npm install --no-save --package-lock=false @playwright/test
           npx playwright install --with-deps chromium
-          BUILD_V111_DIR="$GITHUB_WORKSPACE/dist-v111" BUILD_V112_DIR="$GITHUB_WORKSPACE/dist-v112" node tests/e2e/build-switch-server.mjs &
+          BUILD_V111_DIR="$GITHUB_WORKSPACE/dist-baseline" BUILD_V112_DIR="$GITHUB_WORKSPACE/dist-candidate" node tests/e2e/build-switch-server.mjs &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" || true' EXIT
-          npx playwright test --config=playwright.roundtrip.config.ts
+          mkdir -p artifacts/customer-bill
+          npx playwright test --config=playwright.roundtrip.config.ts tests/upgrade/v112-v113-roundtrip.spec.ts
+          BILL_CAPTURE_MODE=before BILL_CAPTURE_DIR=artifacts/customer-bill npx playwright test --config=playwright.roundtrip.config.ts tests/upgrade/customer-bill-responsive.spec.ts
+          curl -fsS -X POST --data v112 http://127.0.0.1:4176/__switch
+          BILL_CAPTURE_MODE=after BILL_CAPTURE_DIR=artifacts/customer-bill npx playwright test --config=playwright.roundtrip.config.ts tests/upgrade/customer-bill-responsive.spec.ts
       - name: Run remaining E2E suite
         run: npm run test:e2e
+      - name: Upload before and after Customer Bill screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: customer-bill-before-after-screenshots
+          path: artifacts/customer-bill/
+          if-no-files-found: warn
+          retention-days: 14
       - name: Upload Playwright traces
         if: always()
         uses: actions/upload-artifact@v4
