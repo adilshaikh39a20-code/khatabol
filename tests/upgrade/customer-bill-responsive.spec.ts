@@ -113,13 +113,13 @@ for (const width of [320, 360, 412]) {
       await expect(modal).toBeVisible({ timeout: 15000 });
       await expect(modal.locator('.customer-bill-row:not(.customer-bill-row-head)')).toHaveCount(108);
       await expect(modal.locator('.customer-bill-qr')).toBeVisible();
-      await expect(modal.locator('.customer-bill-preview')).toHaveCount(0);
+      await expect(modal.locator('.customer-bill-preview')).toHaveCount(mode === 'after' ? 0 : 1);
       const suffix = width + '-' + language;
       await page.screenshot({ path: path.join(output, mode + '-screen-' + suffix + '.png'), fullPage: true });
       const images = modal.locator('.customer-bill-preview img');
       const imageCount = await images.count();
-      expect(imageCount).toBe(0);
-      const actionBar = modal.locator('.customer-bill-action-bar');
+      expect(imageCount).toBe(mode === 'after' ? 0 : 1);
+      const actionBar = modal.locator(mode === 'after' ? '.customer-bill-action-bar' : '.report-receipt-actions');
       await expect(actionBar).toBeVisible();
       await expect(actionBar.locator('button')).toHaveCount(3);
       for (const button of await actionBar.locator('button').all()) { const box = await button.boundingBox(); expect(box && box.width > 0 && box.height >= 44).toBeTruthy(); expect(box.y + box.height).toBeLessThanOrEqual(852); }
@@ -219,8 +219,8 @@ for (const width of [320, 360, 412]) {
     await expect(modal).toBeVisible({ timeout: 15000 });
     await expect(modal.locator('.customer-bill-row:not(.customer-bill-row-head)')).toHaveCount(2);
     await expect(modal.locator('.customer-bill-qr')).toBeVisible();
-    await expect(modal.locator('.customer-bill-preview')).toHaveCount(0);
-    const actionBar = modal.locator('.customer-bill-action-bar');
+    await expect(modal.locator('.customer-bill-preview')).toHaveCount(mode === 'after' ? 0 : 1);
+    const actionBar = modal.locator(mode === 'after' ? '.customer-bill-action-bar' : '.report-receipt-actions');
     await expect(actionBar).toBeVisible();
     await expect(actionBar.locator('button')).toHaveCount(3);
     for (const button of await actionBar.locator('button').all()) { const box = await button.boundingBox(); expect(box && box.width > 0 && box.height >= 44).toBeTruthy(); expect(box.y + box.height).toBeLessThanOrEqual(852); }
