@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
+import { execFileSync } from 'node:child_process';
 
 const mode = process.env.BILL_CAPTURE_MODE || 'after';
 const output = process.env.BILL_CAPTURE_DIR || 'artifacts/customer-bill';
@@ -172,6 +174,22 @@ for (const width of [320, 360, 412]) {
       await expect(popup.locator('.qr')).toHaveCount(1);
       await popup.screenshot({ path: path.join(output, mode + '-pdf-' + suffix + '.png'), fullPage: true });
       if (mode === 'after') {
+        // Validate the actual PDF bytes produced by Chromium, not only the source HTML table.
+        const pdfBytes = await popup.pdf({ printBackground: true, preferCSSPageSize: true });
+        expect(pdfBytes.subarray(0, 5).toString()).toBe('%PDF-');
+        const pdfPath = path.join(os.tmpdir(), 'khatapro-urdu-bill-' + suffix + '-' + process.pid + '.pdf');
+        fs.writeFileSync(pdfPath, pdfBytes);
+        const extractedPdfText = execFileSync('pdftotext', ['-layout', pdfPath, '-'], { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 });
+        fs.rmSync(pdfPath, { force: true });
+        expect(extractedPdfText).toContain(customerName);
+        expect(extractedPdfText).toContain(longNote);
+        expect(extractedPdfText).toContain('Entry reference 2 with full ledger detail.');
+        expect(extractedPdfText).toContain('Entry reference 108 with full ledger detail.');
+        for (let entryNumber = 2; entryNumber <= 108; entryNumber++) {
+          expect(extractedPdfText, 'Actual PDF is missing entry ' + entryNumber).toContain('Entry reference ' + entryNumber + ' with full ledger detail.');
+        }
+        expect((extractedPdfText.match(/Entry reference \\d+ with full ledger detail\\./g) || []).length).toBe(107);
+        expect(extractedPdfText).toContain(language === 'ur' ? '9,999,999' : '99,99,999');
         const pdfLayout = await popup.evaluate(() => {
           const cells = [...document.querySelectorAll('tbody td')];
           return {
