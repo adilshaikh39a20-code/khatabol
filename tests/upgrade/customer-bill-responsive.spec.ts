@@ -112,12 +112,16 @@ for (const width of [320, 360, 412]) {
       await expect(modal).toBeVisible({ timeout: 15000 });
       await expect(modal.locator('.customer-bill-row:not(.customer-bill-row-head)')).toHaveCount(108);
       await expect(modal.locator('.customer-bill-qr')).toBeVisible();
-      await expect(modal.locator('.customer-bill-preview img').first()).toBeVisible();
+      await expect(modal.locator('.customer-bill-preview')).toHaveCount(0);
       const suffix = width + '-' + language;
       await page.screenshot({ path: path.join(output, mode + '-screen-' + suffix + '.png'), fullPage: true });
       const images = modal.locator('.customer-bill-preview img');
       const imageCount = await images.count();
-      expect(imageCount).toBeGreaterThan(1);
+      expect(imageCount).toBe(0);
+      const actionBar = modal.locator('.customer-bill-action-bar');
+      await expect(actionBar).toBeVisible();
+      await expect(actionBar.locator('button')).toHaveCount(3);
+      for (const button of await actionBar.locator('button').all()) { const box = await button.boundingBox(); expect(box && box.width > 0 && box.height >= 44).toBeTruthy(); expect(box.y + box.height).toBeLessThanOrEqual(852); }
       if (mode === 'after') {
         expect(await modal.locator('.customer-bill-ledger > h3').innerText()).toBe(customerName);
         const firstRowText = await modal.locator('.customer-bill-row:not(.customer-bill-row-head)').first().innerText();
@@ -142,8 +146,12 @@ for (const width of [320, 360, 412]) {
         expect(layout.sectionOverlaps, JSON.stringify(layout)).toEqual([]);
         expect(layout.rows).toBe(108);
       }
+      const downloadPromise = page.waitForEvent('download');
+      await actionBar.locator('button').nth(1).click();
+      const savedBill = await downloadPromise;
+      expect(savedBill.suggestedFilename()).toMatch(/\.png$/);
       const popupPromise = page.waitForEvent('popup');
-      await page.locator('.report-receipt-actions button').last().click();
+      await actionBar.locator('button').nth(2).click();
       const popup = await popupPromise;
       await popup.waitForLoadState('domcontentloaded');
       await popup.setViewportSize({ width, height: 852 });
@@ -203,20 +211,23 @@ for (const width of [320, 360, 412]) {
     await expect(modal).toBeVisible({ timeout: 15000 });
     await expect(modal.locator('.customer-bill-row:not(.customer-bill-row-head)')).toHaveCount(2);
     await expect(modal.locator('.customer-bill-qr')).toBeVisible();
-    await expect(modal.locator('.customer-bill-preview img')).toHaveCount(1);
+    await expect(modal.locator('.customer-bill-preview')).toHaveCount(0);
+    const actionBar = modal.locator('.customer-bill-action-bar');
+    await expect(actionBar).toBeVisible();
+    await expect(actionBar.locator('button')).toHaveCount(3);
+    for (const button of await actionBar.locator('button').all()) { const box = await button.boundingBox(); expect(box && box.width > 0 && box.height >= 44).toBeTruthy(); expect(box.y + box.height).toBeLessThanOrEqual(852); }
     await expect(modal.locator('.customer-bill-totals h3')).toContainText('10');
     const suffix = 'phone-' + width;
     await page.screenshot({ path: path.join(output, mode + '-' + suffix + '-top.png'), fullPage: true });
     await modal.evaluate(el => { el.scrollTop = el.scrollHeight; });
     await page.waitForTimeout(150);
     await page.screenshot({ path: path.join(output, mode + '-' + suffix + '-scrolled.png'), fullPage: true });
-    const savedImage = modal.locator('.customer-bill-preview img').first();
-    await expect.poll(() => savedImage.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
-    const savedImageSrc = await savedImage.getAttribute('src');
-    expect(savedImageSrc?.startsWith('data:image/png;base64,')).toBe(true);
-    fs.writeFileSync(path.join(output, mode + '-' + suffix + '-saved-image.png'), Buffer.from(savedImageSrc.split(',')[1], 'base64'));
+    const imageDownloadPromise = page.waitForEvent('download');
+    await actionBar.locator('button').nth(1).click();
+    const imageDownload = await imageDownloadPromise;
+    expect(imageDownload.suggestedFilename()).toMatch(/\.png$/);
     const pdfPopupPromise = page.waitForEvent('popup');
-    await modal.locator('.report-receipt-actions button').last().click();
+    await actionBar.locator('button').nth(2).click();
     const pdfPopup = await pdfPopupPromise;
     await pdfPopup.waitForLoadState('domcontentloaded');
     await pdfPopup.setViewportSize({ width, height: 852 });
