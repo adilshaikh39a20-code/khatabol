@@ -1127,7 +1127,8 @@ test('Customer Bill screen, WhatsApp text, image and PDF use the full same ledge
   await expect(clearBill).toContainText('Hisaab Clear');
   await expect(clearBill.locator('.customer-bill-qr')).toHaveCount(0);
   await page.locator('.report-share-overlay').click({ position: { x: 2, y: 2 } });
-  await page.locator('.customer-profile-overlay').click({ position: { x: 2, y: 2 } });
+  await page.goBack();
+  await expect(page.locator('.customer-profile-overlay')).toHaveCount(0);
 
   await page.getByRole('button', { name: /Bill Advance/ }).click();
   await page.getByRole('button', { name: 'Share Bill' }).click();
