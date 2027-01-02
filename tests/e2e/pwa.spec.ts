@@ -1108,14 +1108,14 @@ test('Customer Bill screen, WhatsApp text, image and PDF use the full same ledge
   expect(printed).toContain('First credit');
   expect(printed).toContain('Partial jama');
   expect(printed).toContain('Scan to Pay');
-  await dueBill.locator('.report-share-overlay').click({ position: { x: 2, y: 2 } });
+  await page.locator('.report-share-overlay').click({ position: { x: 2, y: 2 } });
 
   await page.getByRole('button', { name: /Bill Clear/ }).click();
   await page.getByRole('button', { name: 'Share Bill' }).click();
   const clearBill = page.getByRole('dialog', { name: 'Customer Bill' });
   await expect(clearBill).toContainText('Hisaab Clear');
   await expect(clearBill.locator('.customer-bill-qr')).toHaveCount(0);
-  await clearBill.locator('.report-share-overlay').click({ position: { x: 2, y: 2 } });
+  await page.locator('.report-share-overlay').click({ position: { x: 2, y: 2 } });
 
   await page.getByRole('button', { name: /Bill Advance/ }).click();
   await page.getByRole('button', { name: 'Share Bill' }).click();
