@@ -1111,6 +1111,8 @@ test('Customer Bill screen, WhatsApp text, image and PDF use the full same ledge
   expect(printed).toContain('Scan to Pay');
   await expect.poll(() => page.evaluate(() => (window as any).__printCalled)).toBe(true);
   await page.locator('.report-share-overlay').click({ position: { x: 2, y: 2 } });
+  await page.evaluate(() => { localStorage.removeItem('khatapro-upi-id'); localStorage.removeItem('khatapro-upi-name'); });
+  await page.reload();
 
   await page.getByRole('button', { name: /Bill Clear/ }).click();
   await page.getByRole('button', { name: 'Share Bill' }).click();
