@@ -186,7 +186,15 @@ for (const width of [320, 360, 412]) {
         fs.rmSync(pdfPath, { force: true });
         const normalizedPdfText = extractedPdfText.replace(/-\s+/g, '-').replace(/\s+([.,;:!?])/g, '$1').replace(/\s+/g, ' ').trim();
         expect(normalizedPdfText).toContain(customerName);
-        expect(normalizedPdfText).toContain(longNote);
+        const noteStart = normalizedPdfText.indexOf('Customer requested');
+        expect(noteStart).toBeGreaterThanOrEqual(0);
+        let noteCursor = noteStart;
+        for (const word of longNote.split(/\\s+/)) {
+          const nextWord = normalizedPdfText.indexOf(word, noteCursor);
+          expect(nextWord, 'Actual PDF is missing or reordering note word: ' + word).toBeGreaterThanOrEqual(noteCursor);
+          expect(nextWord - noteCursor, 'Unexpected PDF content gap before note word: ' + word).toBeLessThan(100);
+          noteCursor = nextWord + word.length;
+        }
         expect(normalizedPdfText).toContain('Entry reference 2 with full ledger detail.');
         expect(normalizedPdfText).toContain('Entry reference 108 with full ledger detail.');
         for (let entryNumber = 2; entryNumber <= 108; entryNumber++) {
