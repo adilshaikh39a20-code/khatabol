@@ -1073,12 +1073,13 @@ test('Customer Bill screen, WhatsApp text, image and PDF use the full same ledge
     localStorage.setItem('khatapro-upi-name', 'QA Shop');
     (window as any).__shareCalls = [];
     (window as any).__printedHtml = '';
+    (window as any).__printCalled = false;
     Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => true });
     Object.defineProperty(navigator, 'share', { configurable: true, value: async (data: any) => { (window as any).__shareCalls.push(data); } });
     window.open = (() => ({ document: {
       write: (html: string) => { (window as any).__printedHtml = html; },
       close: () => {},
-    } })) as any;
+    }, focus: () => {}, print: () => { (window as any).__printCalled = true; } })) as any;
   });
   await mockUserBackend(page);
   await page.goto('/');
@@ -1108,6 +1109,7 @@ test('Customer Bill screen, WhatsApp text, image and PDF use the full same ledge
   expect(printed).toContain('First credit');
   expect(printed).toContain('Partial jama');
   expect(printed).toContain('Scan to Pay');
+  await expect.poll(() => page.evaluate(() => (window as any).__printCalled)).toBe(true);
   await page.locator('.report-share-overlay').click({ position: { x: 2, y: 2 } });
 
   await page.getByRole('button', { name: /Bill Clear/ }).click();
