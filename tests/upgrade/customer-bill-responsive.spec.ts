@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
+import { execFileSync } from 'node:child_process';
 
 const mode = process.env.BILL_CAPTURE_MODE || 'after';
 const output = process.env.BILL_CAPTURE_DIR || 'artifacts/customer-bill';
@@ -8,6 +10,7 @@ const customerName = 'Shree-Mahalakshmi-Trading-and-Wholesale-Customer-Name-That
 const longNote = 'Customer requested a detailed written explanation for this transaction including product names, delivery information, payment reference, and a complete note that must wrap naturally onto additional lines without truncation or ellipsis.';
 
 async function mockBackend(page) {
+  await page.addInitScript(() => { Object.defineProperty(navigator, 'share', { configurable: true, value: undefined }); Object.defineProperty(navigator, 'canShare', { configurable: true, value: undefined }); });
   await page.route('**/functions/v1/khatapro-control**', async route => {
     const url = new URL(route.request().url());
     if (url.searchParams.get('action') === 'config') {
@@ -112,12 +115,16 @@ for (const width of [320, 360, 412]) {
       await expect(modal).toBeVisible({ timeout: 15000 });
       await expect(modal.locator('.customer-bill-row:not(.customer-bill-row-head)')).toHaveCount(108);
       await expect(modal.locator('.customer-bill-qr')).toBeVisible();
-      await expect(modal.locator('.customer-bill-preview img').first()).toBeVisible();
+      await expect(modal.locator('.customer-bill-preview')).toHaveCount(mode === 'after' ? 0 : 1);
       const suffix = width + '-' + language;
       await page.screenshot({ path: path.join(output, mode + '-screen-' + suffix + '.png'), fullPage: true });
       const images = modal.locator('.customer-bill-preview img');
       const imageCount = await images.count();
-      expect(imageCount).toBeGreaterThan(1);
+      expect(imageCount).toBe(mode === 'after' ? 0 : 1);
+      const actionBar = modal.locator(mode === 'after' ? '.customer-bill-action-bar' : '.report-receipt-actions');
+      await expect(actionBar).toBeVisible();
+      await expect(actionBar.locator('button')).toHaveCount(3);
+      for (const button of await actionBar.locator('button').all()) { const box = await button.boundingBox(); expect(box && box.width > 0 && box.height >= 44).toBeTruthy(); expect(box.y + box.height).toBeLessThanOrEqual(852); }
       if (mode === 'after') {
         expect(await modal.locator('.customer-bill-ledger > h3').innerText()).toBe(customerName);
         const firstRowText = await modal.locator('.customer-bill-row:not(.customer-bill-row-head)').first().innerText();
@@ -142,8 +149,26 @@ for (const width of [320, 360, 412]) {
         expect(layout.sectionOverlaps, JSON.stringify(layout)).toEqual([]);
         expect(layout.rows).toBe(108);
       }
+      const shareDownloadPromise = page.waitForEvent('download');
+      const sharePopupPromise = page.waitForEvent('popup');
+      const shareDialogPromise = page.waitForEvent('dialog').then(async dialog => {
+        expect(dialog.type()).toBe('alert');
+        expect(dialog.message().trim().length).toBeGreaterThan(0);
+        await dialog.accept();
+        return dialog;
+      });
+      await actionBar.locator('button').nth(0).click();
+      const shareDownload = await shareDownloadPromise;
+      expect(shareDownload.suggestedFilename()).toMatch(/\.png$/);
+      await shareDialogPromise;
+      const sharePopup = await sharePopupPromise;
+      await sharePopup.close();
+      const downloadPromise = page.waitForEvent('download');
+      await actionBar.locator('button').nth(1).click();
+      const savedBill = await downloadPromise;
+      expect(savedBill.suggestedFilename()).toMatch(/\.png$/);
       const popupPromise = page.waitForEvent('popup');
-      await page.locator('.report-receipt-actions button').last().click();
+      await actionBar.locator('button').nth(2).click();
       const popup = await popupPromise;
       await popup.waitForLoadState('domcontentloaded');
       await popup.setViewportSize({ width, height: 852 });
@@ -152,6 +177,37 @@ for (const width of [320, 360, 412]) {
       await expect(popup.locator('.qr')).toHaveCount(1);
       await popup.screenshot({ path: path.join(output, mode + '-pdf-' + suffix + '.png'), fullPage: true });
       if (mode === 'after') {
+        // Validate the actual PDF bytes produced by Chromium, not only the source HTML table.
+        const pdfBytes = await popup.pdf({ printBackground: true, preferCSSPageSize: true });
+        expect(pdfBytes.subarray(0, 5).toString()).toBe('%PDF-');
+        const pdfPath = path.join(os.tmpdir(), 'khatapro-urdu-bill-' + suffix + '-' + process.pid + '.pdf');
+        fs.writeFileSync(pdfPath, pdfBytes);
+        const extractedPdfText = execFileSync('pdftotext', ['-layout', pdfPath, '-'], { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 });
+        fs.rmSync(pdfPath, { force: true });
+        const normalizedPdfText = extractedPdfText.replace(/-\s+/g, '-').replace(/\s+([.,;:!?])/g, '$1').replace(/\s+/g, ' ').trim();
+        expect(normalizedPdfText).toContain(customerName);
+        const pdfSearchText = normalizedPdfText.replace(/[.,;:!?]/g, ' ');
+        const noteStart = pdfSearchText.indexOf('Customer requested');
+        expect(noteStart).toBeGreaterThanOrEqual(0);
+        let noteCursor = noteStart;
+        for (const word of longNote.replace(/[.,;:!?]/g, '').split(/\s+/)) {
+          const nextWord = pdfSearchText.indexOf(word, noteCursor);
+          expect(nextWord, 'Actual PDF is missing or reordering note word: ' + word).toBeGreaterThanOrEqual(noteCursor);
+          expect(nextWord - noteCursor, 'Unexpected PDF content gap before note word: ' + word).toBeLessThan(100);
+          noteCursor = nextWord + word.length;
+        }
+        for (let entryNumber = 2; entryNumber <= 108; entryNumber++) {
+          const entryStart = pdfSearchText.indexOf('Entry reference ' + entryNumber);
+          expect(entryStart, 'Actual PDF is missing entry ' + entryNumber).toBeGreaterThanOrEqual(0);
+          let entryCursor = entryStart;
+          for (const word of ['Entry', 'reference', String(entryNumber), 'with', 'full', 'ledger', 'detail']) {
+            const nextWord = pdfSearchText.indexOf(word, entryCursor);
+            expect(nextWord, 'Actual PDF entry ' + entryNumber + ' is missing/reordering ' + word).toBeGreaterThanOrEqual(entryCursor);
+            expect(nextWord - entryCursor, 'Unexpected gap in actual PDF entry ' + entryNumber).toBeLessThan(100);
+            entryCursor = nextWord + word.length;
+          }
+        }
+        expect(normalizedPdfText).toContain(language === 'ur' ? '9,999,999' : '99,99,999');
         const pdfLayout = await popup.evaluate(() => {
           const cells = [...document.querySelectorAll('tbody td')];
           return {
@@ -203,20 +259,37 @@ for (const width of [320, 360, 412]) {
     await expect(modal).toBeVisible({ timeout: 15000 });
     await expect(modal.locator('.customer-bill-row:not(.customer-bill-row-head)')).toHaveCount(2);
     await expect(modal.locator('.customer-bill-qr')).toBeVisible();
-    await expect(modal.locator('.customer-bill-preview img')).toHaveCount(1);
+    await expect(modal.locator('.customer-bill-preview')).toHaveCount(mode === 'after' ? 0 : 1);
+    const actionBar = modal.locator(mode === 'after' ? '.customer-bill-action-bar' : '.report-receipt-actions');
+    await expect(actionBar).toBeVisible();
+    await expect(actionBar.locator('button')).toHaveCount(3);
+    for (const button of await actionBar.locator('button').all()) { const box = await button.boundingBox(); expect(box && box.width > 0 && box.height >= 44).toBeTruthy(); expect(box.y + box.height).toBeLessThanOrEqual(852); }
     await expect(modal.locator('.customer-bill-totals h3')).toContainText('10');
     const suffix = 'phone-' + width;
     await page.screenshot({ path: path.join(output, mode + '-' + suffix + '-top.png'), fullPage: true });
-    await modal.evaluate(el => { el.scrollTop = el.scrollHeight; });
+    await modal.locator('.customer-bill-ledger').evaluate(el => { el.scrollTop = el.scrollHeight; });
     await page.waitForTimeout(150);
     await page.screenshot({ path: path.join(output, mode + '-' + suffix + '-scrolled.png'), fullPage: true });
-    const savedImage = modal.locator('.customer-bill-preview img').first();
-    await expect.poll(() => savedImage.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
-    const savedImageSrc = await savedImage.getAttribute('src');
-    expect(savedImageSrc?.startsWith('data:image/png;base64,')).toBe(true);
-    fs.writeFileSync(path.join(output, mode + '-' + suffix + '-saved-image.png'), Buffer.from(savedImageSrc.split(',')[1], 'base64'));
+    const shareDownloadPromise = page.waitForEvent('download');
+    const sharePopupPromise = page.waitForEvent('popup');
+    const shareDialogPromise = page.waitForEvent('dialog').then(async dialog => {
+      expect(dialog.type()).toBe('alert');
+      expect(dialog.message().trim().length).toBeGreaterThan(0);
+      await dialog.accept();
+      return dialog;
+    });
+    await actionBar.locator('button').nth(0).click();
+    const shareDownload = await shareDownloadPromise;
+    expect(shareDownload.suggestedFilename()).toMatch(/\.png$/);
+    await shareDialogPromise;
+    const sharePopup = await sharePopupPromise;
+    await sharePopup.close();
+    const imageDownloadPromise = page.waitForEvent('download');
+    await actionBar.locator('button').nth(1).click();
+    const imageDownload = await imageDownloadPromise;
+    expect(imageDownload.suggestedFilename()).toMatch(/\.png$/);
     const pdfPopupPromise = page.waitForEvent('popup');
-    await modal.locator('.report-receipt-actions button').last().click();
+    await actionBar.locator('button').nth(2).click();
     const pdfPopup = await pdfPopupPromise;
     await pdfPopup.waitForLoadState('domcontentloaded');
     await pdfPopup.setViewportSize({ width, height: 852 });
@@ -240,9 +313,10 @@ for (const width of [320, 360, 412]) {
         buttonRects: buttons.map(rect),
         titleRect: rect(el.querySelector('.report-share-head h2')),
         qrRect: qr ? rect(qr) : null,
-        modalScrollHeight: el.scrollHeight,
-        modalClientHeight: el.clientHeight,
-        modalScrollTop: el.scrollTop,
+        ledgerScrollHeight: el.querySelector('.customer-bill-ledger').scrollHeight,
+        ledgerClientHeight: el.querySelector('.customer-bill-ledger').clientHeight,
+        ledgerScrollTop: el.querySelector('.customer-bill-ledger').scrollTop,
+        actionBarBottom: el.querySelector('.customer-bill-action-bar').getBoundingClientRect().bottom,
       };
     });
     if (mode === 'after') {
@@ -252,8 +326,9 @@ for (const width of [320, 360, 412]) {
       expect(layout.qrComplete, JSON.stringify(layout)).toBe(true);
       expect(layout.rowCount).toBe(2);
       expect(layout.dataLabels).toHaveLength(8);
-      expect(layout.modalScrollHeight).toBeGreaterThan(layout.modalClientHeight);
-      expect(layout.modalScrollTop).toBeGreaterThan(0);
+      expect(layout.ledgerScrollHeight).toBeGreaterThan(layout.ledgerClientHeight);
+      expect(layout.ledgerScrollTop).toBeGreaterThan(0);
+      expect(layout.actionBarBottom).toBeLessThanOrEqual(852);
       expect(layout.buttonRects.every(r => r.left >= 0 && r.right <= width + 1)).toBe(true);
     }
   });
