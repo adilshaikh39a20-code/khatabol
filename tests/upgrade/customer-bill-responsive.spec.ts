@@ -150,6 +150,7 @@ for (const width of [320, 360, 412]) {
         expect(layout.rows).toBe(108);
       }
       const shareDownloadPromise = page.waitForEvent('download');
+      const sharePopupPromise = page.waitForEvent('popup');
       const shareDialogPromise = page.waitForEvent('dialog').then(async dialog => {
         expect(dialog.type()).toBe('alert');
         expect(dialog.message().trim().length).toBeGreaterThan(0);
@@ -160,6 +161,8 @@ for (const width of [320, 360, 412]) {
       const shareDownload = await shareDownloadPromise;
       expect(shareDownload.suggestedFilename()).toMatch(/\.png$/);
       await shareDialogPromise;
+      const sharePopup = await sharePopupPromise;
+      await sharePopup.close();
       const downloadPromise = page.waitForEvent('download');
       await actionBar.locator('button').nth(1).click();
       const savedBill = await downloadPromise;
@@ -181,15 +184,16 @@ for (const width of [320, 360, 412]) {
         fs.writeFileSync(pdfPath, pdfBytes);
         const extractedPdfText = execFileSync('pdftotext', ['-layout', pdfPath, '-'], { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 });
         fs.rmSync(pdfPath, { force: true });
-        expect(extractedPdfText).toContain(customerName);
-        expect(extractedPdfText).toContain(longNote);
-        expect(extractedPdfText).toContain('Entry reference 2 with full ledger detail.');
-        expect(extractedPdfText).toContain('Entry reference 108 with full ledger detail.');
+        const normalizedPdfText = extractedPdfText.replace(/\\s+/g, ' ').trim();
+        expect(normalizedPdfText).toContain(customerName);
+        expect(normalizedPdfText).toContain(longNote);
+        expect(normalizedPdfText).toContain('Entry reference 2 with full ledger detail.');
+        expect(normalizedPdfText).toContain('Entry reference 108 with full ledger detail.');
         for (let entryNumber = 2; entryNumber <= 108; entryNumber++) {
-          expect(extractedPdfText, 'Actual PDF is missing entry ' + entryNumber).toContain('Entry reference ' + entryNumber + ' with full ledger detail.');
+          expect(normalizedPdfText, 'Actual PDF is missing entry ' + entryNumber).toContain('Entry reference ' + entryNumber + ' with full ledger detail.');
         }
-        expect((extractedPdfText.match(/Entry reference \\d+ with full ledger detail\\./g) || []).length).toBe(107);
-        expect(extractedPdfText).toContain(language === 'ur' ? '9,999,999' : '99,99,999');
+        expect((normalizedPdfText.match(/Entry reference \\d+ with full ledger detail\\./g) || []).length).toBe(107);
+        expect(normalizedPdfText).toContain(language === 'ur' ? '9,999,999' : '99,99,999');
         const pdfLayout = await popup.evaluate(() => {
           const cells = [...document.querySelectorAll('tbody td')];
           return {
@@ -253,6 +257,7 @@ for (const width of [320, 360, 412]) {
     await page.waitForTimeout(150);
     await page.screenshot({ path: path.join(output, mode + '-' + suffix + '-scrolled.png'), fullPage: true });
     const shareDownloadPromise = page.waitForEvent('download');
+    const sharePopupPromise = page.waitForEvent('popup');
     const shareDialogPromise = page.waitForEvent('dialog').then(async dialog => {
       expect(dialog.type()).toBe('alert');
       expect(dialog.message().trim().length).toBeGreaterThan(0);
@@ -263,6 +268,8 @@ for (const width of [320, 360, 412]) {
     const shareDownload = await shareDownloadPromise;
     expect(shareDownload.suggestedFilename()).toMatch(/\.png$/);
     await shareDialogPromise;
+    const sharePopup = await sharePopupPromise;
+    await sharePopup.close();
     const imageDownloadPromise = page.waitForEvent('download');
     await actionBar.locator('button').nth(1).click();
     const imageDownload = await imageDownloadPromise;
