@@ -36,6 +36,14 @@ Purpose: validate hardware/native integrations that Playwright desktop Chromium 
 - [ ] NOT TESTED — Defer update, continue using app, then accept update later.
 - [ ] NOT TESTED — Relaunch after update while offline; verify cached app opens and local data remains.
 
+## iPhone / iPad Safari PWA
+- [ ] NOT TESTED — Open the stable-v2 test URL in Safari (not an in-app browser), tap Share, choose Add to Home Screen, confirm the name, and add it.
+- [ ] NOT TESTED — Launch from the Home Screen; verify standalone display and that the in-app install prompt is hidden.
+- [ ] NOT TESTED — Close and relaunch the installed web app offline; verify cached app opens and existing customer/ledger data remains.
+- [ ] NOT TESTED — After a later stable-v2 test update, relaunch and verify the new app assets load while customer data and photos remain intact.
+- [ ] NOT TESTED — Test iOS share sheet for report, statement, bill, backup and Share App; cancel each flow once and verify no false success is shown.
+- [ ] NOT TESTED — Verify camera/photo library permission denial and recovery; verify selected customer/entry photo only is changed.
+
 ## Android navigation and resilience
 - [ ] NOT TESTED — Hardware Back closes the topmost modal first.
 - [ ] NOT TESTED — Next Back returns to the previous screen; Back at Home exits only as intended.
