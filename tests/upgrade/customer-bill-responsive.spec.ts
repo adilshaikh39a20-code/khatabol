@@ -62,7 +62,7 @@ async function noOverlap(page) {
 for (const width of [320, 360, 412]) {
   for (const language of ['hinglish', 'ur']) {
     test('Customer Bill full-content layout ' + width + 'px ' + language, async ({ page }) => {
-      test.setTimeout(120000);
+      test.setTimeout(60000);
       fs.mkdirSync(output, { recursive: true });
       await page.setViewportSize({ width, height: 852 });
       await mockBackend(page);
@@ -72,7 +72,7 @@ for (const width of [320, 360, 412]) {
       await page.locator('button.person').filter({ hasText: customerName }).first().click();
       await page.getByRole('button', { name: /Share Bill/ }).click();
       const modal = page.locator('.customer-bill-modal');
-      await expect(modal).toBeVisible({ timeout: 60000 });
+      await expect(modal).toBeVisible({ timeout: 15000 });
       await expect(modal.locator('.customer-bill-row:not(.customer-bill-row-head)')).toHaveCount(108);
       await expect(modal.locator('.customer-bill-qr')).toBeVisible();
       await expect(modal.locator('.customer-bill-preview img').first()).toBeVisible();
