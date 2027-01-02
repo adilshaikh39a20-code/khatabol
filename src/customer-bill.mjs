@@ -72,9 +72,9 @@ export function buildCustomerBillModel(person, billNumber, billDate, merchant = 
 export function formatCustomerBillText(model, labels = {}) {
   const money = (value) => '₹' + Math.abs(value).toLocaleString(labels.numberLocale || 'en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const status = model.status === 'due'
-    ? (labels.duePrefix || 'Aapko') + ' ' + money(model.finalBalance) + (labels.dueSuffix ? ' ' + labels.dueSuffix : '')
+    ? (labels.duePrefix || 'Aapko') + ' ' + money(model.finalBalance) + ' ' + (labels.dueSuffix ?? 'dene hain')
     : model.status === 'advance'
-      ? (labels.advancePrefix || 'Aapka') + ' ' + money(model.finalBalance) + (labels.advanceSuffix ? ' ' + labels.advanceSuffix : '')
+      ? (labels.advancePrefix || 'Aapka') + ' ' + money(model.finalBalance) + ' ' + (labels.advanceSuffix ?? 'advance jama hai')
       : (labels.clear || 'Hisaab Clear');
   const rowBalance = (row) => row.runningBalance < 0
     ? (labels.advance || 'Advance') + ' ' + money(row.runningBalance)
