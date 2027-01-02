@@ -333,7 +333,7 @@ export default function App(){
     qr=await makeQrDataUrl(paymentLink,{width:720,margin:2,errorCorrectionLevel:'M',color:{dark:'#000000',light:'#FFFFFF'}});
    }
    const top=520,summaryHeight=300,qrHeight=qr?300:40;
-   const rowLayouts=model.rows.map((row:any)=>{const words=String(row.detail).split(/\\s+/);const lines:string[]=[];let line='';words.forEach((word:string)=>{const candidate=line?line+' '+word:word;if(candidate.length>42&&line){lines.push(line);line=word}else line=candidate});if(line)lines.push(line);return {...row,detailLines:lines.length?lines:[''],rowHeight:Math.max(58,(lines.length*24)+20)}});
+   const rowLayouts=model.rows.map((row:any)=>{const words=String(row.detail).split(/\s+/);const lines:string[]=[];let line='';words.forEach((word:string)=>{const candidate=line?line+' '+word:word;if(candidate.length>42&&line){lines.push(line);line=word}else line=candidate});if(line)lines.push(line);return {...row,detailLines:lines.length?lines:[''],rowHeight:Math.max(58,(lines.length*24)+20)}});
    const pages:any[][]=[];let currentPage:any[]=[];let currentHeight=0;
    rowLayouts.forEach((row:any)=>{if(currentPage.length&&currentHeight+row.rowHeight>6000){pages.push(currentPage);currentPage=[];currentHeight=0}currentPage.push(row);currentHeight+=row.rowHeight});
    if(currentPage.length||!pages.length)pages.push(currentPage);
