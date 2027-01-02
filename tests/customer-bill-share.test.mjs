@@ -63,3 +63,23 @@ test('bill model includes saved merchant details and keeps totals unchanged', ()
   assert.equal(model.totalJama, 30.25);
   assert.equal(model.finalBalance, 70);
 });
+
+
+test('one-entry bill is readable and due sentence puts amount in the requested position', () => {
+  const model = buildCustomerBillModel({
+    name: 'One Entry Customer',
+    entries: [{ id: 'one', kind: 'given', amount: 125, date: '2027-01-02' }],
+  }, 'KP-ONE', '2027-01-02', { name: 'One Shop', phone: '9999999999' });
+  assert.equal(model.rows.length, 1);
+  assert.equal(model.totalUdhaar, 125);
+  assert.equal(model.totalJama, 0);
+  const text = formatCustomerBillText(model, {
+    merchant: 'Dukandar',
+    duePrefix: 'Aapko',
+    dueSuffix: 'dene hain',
+    numberLocale: 'en-IN',
+  });
+  assert.match(text, /Dukandar: One Shop/);
+  assert.match(text, /Aapko ₹125\.00 dene hain/);
+  assert.match(text, /Baaki/);
+});
