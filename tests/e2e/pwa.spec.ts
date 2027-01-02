@@ -612,7 +612,7 @@ test('Customer ledger received and money-given actions persist distinct payment 
   expect(person.entries.at(-1)).toMatchObject({ kind: 'given', givenType: 'money', amount: 60, paymentMode: 'Bank' });
 
   await page.getByRole('button', { name: /QA Reminder Customer/ }).click();
-  await page.getByRole('button', { name: 'Edit', exact: true }).first().click();
+  await page.locator('.customer-profile-history-list .entry').filter({ hasText: 'QA opening due' }).getByRole('button', { name: 'Edit', exact: true }).click();
   const edit = page.locator('.new-entry-screen');
   await edit.locator('input[type="number"]').fill('55');
   await edit.getByRole('button', { name: 'Save / Add Entry' }).click();
