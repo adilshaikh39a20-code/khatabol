@@ -80,7 +80,7 @@ test('one-entry bill is readable and due sentence puts amount in the requested p
     dueSuffix: 'dene hain',
     numberLocale: 'en-IN',
   });
-  assert.ok(text.includes('Dukandar:' + '\\n' + 'One Shop'));
+  assert.ok(text.includes('Dukandar:' + '\n' + 'One Shop'));
   assert.match(text, /Aapko ₹125\.00 dene hain/);
   assert.match(text, /Baaki/);
 });
