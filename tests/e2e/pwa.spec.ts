@@ -741,6 +741,7 @@ test('Installed PWA opens Payment QR and Share Report QR after an offline reload
   expect(await page.evaluate(() => ({ id: localStorage.getItem('khatapro-upi-id'), name: localStorage.getItem('khatapro-upi-name') }))).toEqual({ id: 'shop@okaxis', name: 'QA Shop' });
   await page.getByRole('button', { name: 'Settings' }).click();
   await page.getByRole('button', { name: /Payment UPI \/ QR/ }).click();
+  await expect(page.getByRole('heading', { name: 'Mera Payment QR' })).toBeVisible();
   await expect(page.locator('.payment-qr-large')).toBeVisible({ timeout: 15000 });
   await expect(page.locator('.payment-qr-large')).toHaveAttribute('src', /data:image/);
   await page.locator('.fullpage-modal-overlay').click({ position: { x: 4, y: 4 } });
