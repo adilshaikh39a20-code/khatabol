@@ -1,0 +1,26 @@
+name: Create v114 release tag
+
+on:
+  push:
+    branches:
+      - release-tag-v114-workflow
+
+permissions:
+  contents: write
+
+jobs:
+  tag-v114:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create tag at the approved v114 commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TARGET="420aaa8bec4c297347898ac574c250d25a427b80"
+          git init tag-work
+          cd tag-work
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags origin "$TARGET"
+          git tag -a v114 "$TARGET" -m "KhataPro User PWA v114"
+          git push origin refs/tags/v114
