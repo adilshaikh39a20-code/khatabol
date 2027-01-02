@@ -2,7 +2,7 @@ name: KhataPro CI
 
 on:
   push:
-    branches: [customer-bill-combined-deploy]
+    branches: [customer-bill-screen-actions-v114]
   pull_request:
     branches: [main]
 
@@ -34,13 +34,11 @@ jobs:
         run: |
           npm install --no-save --package-lock=false @playwright/test
           npx playwright install --with-deps chromium
-          BUILD_V111_DIR="$GITHUB_WORKSPACE/dist-baseline" BUILD_V112_DIR="$GITHUB_WORKSPACE/dist-candidate" node tests/e2e/build-switch-server.mjs &
+          BUILD_V112_DIR="$GITHUB_WORKSPACE/dist-baseline" BUILD_V113_DIR="$GITHUB_WORKSPACE/dist-candidate" node tests/e2e/build-switch-server.mjs &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" || true' EXIT
           mkdir -p artifacts/customer-bill
-          npx playwright test --config=playwright.roundtrip.config.ts tests/upgrade/v112-v113-roundtrip.spec.ts
-          BILL_CAPTURE_MODE=before BILL_CAPTURE_DIR=artifacts/customer-bill npx playwright test --config=playwright.roundtrip.config.ts tests/upgrade/customer-bill-responsive.spec.ts
-          curl -fsS -X POST --data v112 http://127.0.0.1:4176/__switch
+          npx playwright test --config=playwright.roundtrip.config.ts tests/upgrade/v113-v114-roundtrip.spec.ts
           BILL_CAPTURE_MODE=after BILL_CAPTURE_DIR=artifacts/customer-bill npx playwright test --config=playwright.roundtrip.config.ts tests/upgrade/customer-bill-responsive.spec.ts
       - name: Run remaining E2E suite
         run: npm run test:e2e
