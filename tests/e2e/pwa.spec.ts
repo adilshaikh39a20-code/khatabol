@@ -295,7 +295,7 @@ test('production PWA registers cache v115 and reloads offline from its precache'
   await page.reload();
   await page.waitForFunction(() => !!navigator.serviceWorker.controller);
   const cacheNames = await page.evaluate(() => caches.keys());
-  expect(cacheNames.some((name) => name.includes('khatapro-v115'))).toBe(true);
+  expect(cacheNames.some((name) => name.includes('khatapro-v116'))).toBe(true);
   await context.setOffline(true);
   await page.reload();
   await expect(page.getByText('KhataPro', { exact: true }).first()).toBeVisible();
@@ -324,7 +324,7 @@ test('PWA updates an older active service worker to the current precache and wor
   });
   await page.waitForFunction(async () => {
     const keys = await caches.keys();
-    return keys.some(name => name.includes('khatapro-v115'));
+    return keys.some(name => name.includes('khatapro-v116'));
   });
   await page.waitForFunction(() => !!navigator.serviceWorker.controller && navigator.serviceWorker.controller.state === 'activated');
   const registrationState = await page.evaluate(async () => {
@@ -332,7 +332,7 @@ test('PWA updates an older active service worker to the current precache and wor
     return { active: registration?.active?.state, cacheNames: await caches.keys() };
   });
   expect(registrationState.active).toBe('activated');
-  expect(registrationState.cacheNames.some(name => name.includes('khatapro-v115'))).toBe(true);
+  expect(registrationState.cacheNames.some(name => name.includes('khatapro-v116'))).toBe(true);
   await context.setOffline(true);
   await page.reload();
   await expect(page.getByText('KhataPro', { exact: true }).first()).toBeVisible();
@@ -817,6 +817,41 @@ test('Share Report WhatsApp, Copy, Save Image and Print actions perform their ou
   expect(await page.evaluate(() => (window as any).__printCalled)).toBe(true);
 });
 
+test('Customer Bill language selector changes screen, share text and PDF independently of app language', async ({ page }) => {
+  await seedLedger(page, { people: [{ ...seedCustomer(), entries: [
+    { id: 'same-day-b', date: '2027-01-02', kind: 'given', amount: 20, note: 'Second saved entry', createdAt: '2027-01-02T10:02:00.000Z' },
+    { id: 'same-day-a', date: '2027-01-02', kind: 'given', amount: 10, note: 'First saved entry', createdAt: '2027-01-02T10:01:00.000Z' },
+  ] }] });
+  await page.addInitScript(() => {
+    localStorage.setItem('khatapro-language', 'hinglish');
+    localStorage.setItem('khatapro-upi-id', 'shop@okaxis');
+    (window as any).__shareCalls = [];
+    Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => true });
+    Object.defineProperty(navigator, 'share', { configurable: true, value: async (data: any) => { (window as any).__shareCalls.push(data); } });
+    window.open = (() => ({ document: { write: (html: string) => { (window as any).__printedHtml = html; }, close() {} }, focus() {}, print() {} })) as any;
+  });
+  await mockUserBackend(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: /QA Reminder Customer/ }).click();
+  await page.getByRole('button', { name: 'Share Bill' }).click();
+  const bill = page.getByRole('dialog', { name: 'Customer Bill' });
+  await expect(bill.getByRole('combobox', { name: 'Bill language' })).toHaveValue('hinglish');
+  let dates = await bill.locator('.customer-bill-row:not(.customer-bill-row-head) span:first-child').allTextContents();
+  expect(dates).toEqual(['2027-01-02', '2027-01-02']);
+  let details = await bill.locator('.customer-bill-row:not(.customer-bill-row-head) span:nth-child(2)').allTextContents();
+  expect(details).toEqual(['First saved entry', 'Second saved entry']);
+  await bill.getByRole('combobox', { name: 'Bill language' }).selectOption('en');
+  await expect(bill).toContainText('Shop:');
+  await expect(bill).toContainText('Customer:');
+  await bill.getByRole('button', { name: 'Share Bill' }).click();
+  await expect.poll(() => page.evaluate(() => (window as any).__shareCalls.length)).toBe(1);
+  expect((await page.evaluate(() => (window as any).__shareCalls[0].text)) as string).toContain('Shop:');
+  expect((await page.evaluate(() => (window as any).__shareCalls[0].text)) as string).toContain('https://khatabol-zfvx.onrender.com');
+  await bill.getByRole('button', { name: 'PDF / Print' }).click();
+  expect(await page.evaluate(() => (window as any).__printedHtml)).toContain('Shop:');
+  await page.locator('.report-share-overlay').click({ position: { x: 2, y: 2 } });
+});
+
 test('Customer statement and bill share actions include the customer and create downloadable bill image', async ({ page }) => {
   await seedLedger(page, { people: [{ ...seedCustomer(), phone: '9876543210' }] });
   await page.addInitScript(() => {
@@ -839,7 +874,7 @@ test('Customer statement and bill share actions include the customer and create 
   await page.getByRole('button', { name: 'Share Bill' }).click();
   const bill = page.getByRole('dialog', { name: 'Customer Bill' });
   await expect(bill).toBeVisible();
-  await bill.getByRole('button', { name: 'WhatsApp Share' }).click();
+  await bill.getByRole('button', { name: 'Share Bill' }).click();
   await expect.poll(() => page.evaluate(() => (window as any).__shareCalls.length)).toBe(2);
   const billShare = await page.evaluate(() => (window as any).__shareCalls[1]);
   expect(billShare.text).toContain('KhataPro free me use karein: https://khatabol-zfvx.onrender.com');
@@ -1111,7 +1146,7 @@ test('Customer Bill screen, WhatsApp text, image and PDF use the full same ledge
   await expect(dueBill.locator('.customer-bill-qr')).toBeVisible();
   const rowDates = await dueBill.locator('.customer-bill-row:not(.customer-bill-row-head) span:first-child').allTextContents();
   expect(rowDates).toEqual(['2027-01-01', '2027-01-02']);
-  await dueBill.getByRole('button', { name: 'WhatsApp Share' }).click();
+  await dueBill.getByRole('button', { name: 'Share Bill' }).click();
   await expect.poll(() => page.evaluate(() => (window as any).__shareCalls.length)).toBe(1);
   const sharedText = await page.evaluate(() => (window as any).__shareCalls[0].text);
   expect(sharedText).toContain('First credit');
@@ -1141,7 +1176,7 @@ test('Customer Bill screen, WhatsApp text, image and PDF use the full same ledge
   await page.getByRole('button', { name: /Bill Advance/ }).click();
   await page.getByRole('button', { name: 'Share Bill' }).click();
   const advanceBill = page.getByRole('dialog', { name: 'Customer Bill' });
-  await expect(advanceBill).toContainText('Customer ka advance');
+  await expect(advanceBill.locator('.customer-bill-status')).toContainText('Aapka ₹75.00 advance jama hai');
   await expect(advanceBill.locator('.customer-bill-qr')).toHaveCount(0);
   await page.locator('.report-share-overlay').click({ position: { x: 2, y: 2 } });
   await page.evaluate(() => { localStorage.setItem('khatapro-upi-id', 'shop@okaxis'); localStorage.setItem('khatapro-upi-name', 'QA Shop'); });
@@ -1154,7 +1189,7 @@ test('Customer Bill screen, WhatsApp text, image and PDF use the full same ledge
   await expect(longBill.locator('.customer-bill-preview img')).toHaveCount(0);
   await expect(longBill.locator('.customer-bill-action-bar button')).toHaveCount(3);
   await expect(longBill).toContainText('Long entry 119');
-  await longBill.getByRole('button', { name: 'WhatsApp Share' }).click();
+  await longBill.getByRole('button', { name: 'Share Bill' }).click();
   await expect.poll(() => page.evaluate(() => (window as any).__shareCalls.length)).toBe(2);
   expect(await page.evaluate(() => (window as any).__shareCalls[1].text)).toContain('Long entry 119');
   expect(await page.evaluate(() => (window as any).__shareCalls[1].files.length)).toBe(2);

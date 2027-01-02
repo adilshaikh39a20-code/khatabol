@@ -681,7 +681,20 @@
     "Customer ka advance": "Customer advance",
     "Detail": "Detail",
     "Advance": "Advance",
-    "PDF / Print": "PDF / Print"
+    "PDF / Print": "PDF / Print",
+    "Dukandar": "Shop",
+    "Aapko dene hain": "You owe",
+    "Aapka advance jama hai": "Your advance is deposited",
+    "Udhaar +": "Credit +",
+    "Jama −": "Paid −",
+    "UPI naam": "UPI name",
+    "KhataPro free me use karein": "Use KhataPro for free",
+    "Aapko": "You owe",
+    "dene hain": "",
+    "Aapka": "Your advance",
+    "advance jama hai": "is deposited",
+    "Maal udhaar": "Goods on credit",
+    "Paise diye": "Money given"
   },
   "ur": {
     "0": "0",
@@ -1414,7 +1427,20 @@
     "Customer ka advance": "گاہک کی پیشگی رقم",
     "Detail": "تفصیل",
     "Advance": "پیشگی",
-    "PDF / Print": "PDF / پرنٹ"
+    "PDF / Print": "PDF / پرنٹ",
+    "Dukandar": "دکاندار",
+    "Aapko dene hain": "آپ کو دینے ہیں",
+    "Aapka advance jama hai": "آپ کی پیشگی رقم جمع ہے",
+    "Udhaar +": "ادھار +",
+    "Jama −": "جمع −",
+    "UPI naam": "یو پی آئی نام",
+    "KhataPro free me use karein": "خاتاپرو مفت استعمال کریں",
+    "Aapko": "آپ کو",
+    "dene hain": "دینے ہیں",
+    "Aapka": "آپ کی",
+    "advance jama hai": "پیشگی رقم جمع ہے",
+    "Maal udhaar": "مال ادھار",
+    "Paise diye": "پیسے دیے"
   },
   "hi": {
     "0": "०",
@@ -2152,6 +2178,19 @@
     "Customer ka advance": "ग्राहक की अग्रिम राशि",
     "Detail": "विवरण",
     "Advance": "अग्रिम",
-    "PDF / Print": "PDF / प्रिंट"
+    "PDF / Print": "PDF / प्रिंट",
+    "Dukandar": "दुकानदार",
+    "Aapko dene hain": "आपको देने हैं",
+    "Aapka advance jama hai": "आपका अग्रिम जमा है",
+    "Udhaar +": "उधार +",
+    "Jama −": "जमा −",
+    "UPI naam": "UPI नाम",
+    "KhataPro free me use karein": "खाताप्रो मुफ्त में इस्तेमाल करें",
+    "Aapko": "आपको",
+    "dene hain": "देने हैं",
+    "Aapka": "आपका",
+    "advance jama hai": "अग्रिम जमा है",
+    "Maal udhaar": "माल उधार",
+    "Paise diye": "पैसे दिए"
   }
 }
