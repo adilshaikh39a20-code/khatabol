@@ -754,6 +754,33 @@ test('Customer statement and bill share actions include the customer and create 
   expect(billDownload.suggestedFilename()).toContain('KhataPro');
 });
 
+test('Backup reminder Later, WhatsApp backup share and both Share App buttons work', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('khatapro-installed-at', '2026-12-01T00:00:00.000Z');
+    (window as any).__shareCalls = [];
+    Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => true });
+    Object.defineProperty(navigator, 'share', { configurable: true, value: async (data: any) => { (window as any).__shareCalls.push({ title: data.title, text: data.text, url: data.url, fileCount: data.files?.length || 0 }); } });
+  });
+  await mockUserBackend(page);
+  await page.goto('/');
+  const reminder = page.locator('.backup-reminder-card');
+  await expect(reminder).toBeVisible();
+  await reminder.getByRole('button', { name: 'Baad me' }).click();
+  await expect(reminder).toHaveCount(0);
+  expect(Number(await page.evaluate(() => localStorage.getItem('khatapro-backup-reminder-snooze')))).toBeGreaterThan(Date.now());
+
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.getByRole('button', { name: 'Backup Share on WhatsApp' }).click();
+  await expect.poll(() => page.evaluate(() => (window as any).__shareCalls.length)).toBe(1);
+  expect(await page.evaluate(() => (window as any).__shareCalls[0].fileCount)).toBe(1);
+  await page.getByRole('button', { name: 'Share App' }).click();
+  await expect.poll(() => page.evaluate(() => (window as any).__shareCalls.length)).toBe(2);
+  expect(await page.evaluate(() => (window as any).__shareCalls[1].url)).toContain('http');
+  await page.getByRole('button', { name: 'Bazaar' }).click();
+  await page.getByRole('button', { name: 'Share App' }).click();
+  await expect.poll(() => page.evaluate(() => (window as any).__shareCalls.length)).toBe(3);
+});
+
 test('Customer Gallery photo is compressed, saved, copied to IndexedDB and preserved in localStorage', async ({ page }) => {
   await mockUserBackend(page);
   await page.goto('http://127.0.0.1:4175/');
