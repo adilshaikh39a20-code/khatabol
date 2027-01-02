@@ -332,8 +332,9 @@ export default function App(){
     const paymentLink='upi://pay?pa='+encodeURIComponent(savedId)+'&pn='+encodeURIComponent(savedName)+'&am='+model.qrAmount.toFixed(2)+'&cu=INR&tn='+encodeURIComponent('KhataPro payment · '+p.name);
     qr=await makeQrDataUrl(paymentLink,{width:720,margin:2,errorCorrectionLevel:'M',color:{dark:'#000000',light:'#FFFFFF'}});
    }
-   const rowHeight=54,top=520,summaryHeight=300,qrHeight=qr?300:40;
-   const height=Math.max(900,top+model.rows.length*rowHeight+summaryHeight+qrHeight);
+   const top=520,summaryHeight=300,qrHeight=qr?300:40;
+   const rowLayouts=model.rows.map((row:any)=>{const words=String(row.detail).split(/\\s+/);const lines:string[]=[];let line='';words.forEach((word:string)=>{const candidate=line?line+' '+word:word;if(candidate.length>42&&line){lines.push(line);line=word}else line=candidate});if(line)lines.push(line);return {...row,detailLines:lines.length?lines:[''],rowHeight:Math.max(58,(lines.length*24)+20)}});
+   const height=Math.max(900,top+rowLayouts.reduce((total:number,row:any)=>total+row.rowHeight,0)+summaryHeight+qrHeight);
    if(height>32767)throw new Error('Customer bill exceeds image page limit; use PDF/WhatsApp text for the complete ledger.');
    const cv=document.createElement('canvas');cv.width=1200;cv.height=height;
    const c=cv.getContext('2d');if(!c)throw Error('canvas');
@@ -349,13 +350,13 @@ export default function App(){
    const signed=(value:number)=>(value<0?'−':'')+money(value);
    c.fillStyle='#1B5E20';c.font='bold 24px Arial';c.fillText(tr('Date','Date'),55,390);c.fillText(tr('Detail','Detail'),245,390);c.fillText(tr('Amount','Amount'),730,390);c.fillText(tr('Remaining','Remaining'),930,390);
    let y=top;
-   model.rows.forEach((row:any,index:number)=>{
-    c.fillStyle=index%2?'#f5f8f4':'#fff';c.fillRect(45,y-34,1110,rowHeight);
+   rowLayouts.forEach((row:any,index:number)=>{
+    c.fillStyle=index%2?'#f5f8f4':'#fff';c.fillRect(45,y-34,1110,row.rowHeight);
     c.fillStyle='#243228';c.font='20px Arial';c.fillText(row.date,55,y);
-    c.fillText(String(row.detail).slice(0,34),245,y);
+    row.detailLines.forEach((line:string,lineIndex:number)=>c.fillText(line,245,y-((row.detailLines.length-1)*11)+(lineIndex*24),450));
     c.fillStyle=row.direction==='udhaar'?'#b3261e':'#1B5E20';c.fillText((row.direction==='udhaar'?'+ Udhaar':'− Jama')+' '+money(row.amount),730,y);
     c.fillStyle='#243228';c.fillText(signed(row.runningBalance),930,y);
-    y+=rowHeight;
+    y+=row.rowHeight;
    });
    y+=25;c.fillStyle='#eaf3e8';c.fillRect(45,y-20,1110,150);
    c.fillStyle='#1B5E20';c.font='bold 23px Arial';c.fillText(tr('Total Udhaar','Total Credit')+': '+money(model.totalUdhaar),70,y+25);
@@ -379,7 +380,7 @@ export default function App(){
   const money=(value:number)=>'₹'+Math.abs(value).toLocaleString(language==='ur'?'ur-PK':language==='hi'?'hi-IN':'en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
   const status=customerBillModel.status==='due'?tr('Baaki','Due')+' '+money(customerBillModel.finalBalance):customerBillModel.status==='advance'?tr('Customer ka advance','Customer advance')+' '+money(customerBillModel.finalBalance):tr('Hisaab Clear','Account Clear');
   const rows=customerBillModel.rows.map((row:any)=>'<tr><td>'+escapeHtml(row.date)+'</td><td>'+escapeHtml(row.detail)+'</td><td>'+escapeHtml(row.direction==='udhaar'?tr('+ Udhaar','+ Credit')+' '+money(row.amount):tr('− Jama','− Paid')+' '+money(row.amount))+'</td><td>'+escapeHtml((row.runningBalance<0?'−':'')+money(row.runningBalance))+'</td></tr>').join('');
-  const popup=window.open('','_blank','noopener,noreferrer');if(!popup){alert(tr('Print window block ho gayi.','Print window was blocked.'));return}
+  const popup=window.open('','_blank');if(!popup){alert(tr('Print window block ho gayi.','Print window was blocked.'));return}
   popup.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+escapeHtml(tr('Customer Bill','Customer Bill'))+'</title><style>body{font:14px Arial,sans-serif;color:#243228;padding:24px}h1{color:#1B5E20}table{width:100%;border-collapse:collapse;margin-top:20px}th,td{padding:9px;border-bottom:1px solid #ddd;text-align:left}tfoot{font-weight:bold}.status{font-size:20px;font-weight:bold;margin-top:20px}.qr{width:180px;height:180px} @media print{button{display:none}}</style></head><body><h1>KhataPro — '+escapeHtml(tr('Customer Bill','Customer Bill'))+'</h1><p>'+escapeHtml(customerBillModel.customerName)+' · '+escapeHtml(customerBillModel.customerPhone)+'</p><p>'+escapeHtml(customerBillModel.billNumber)+' · '+escapeHtml(customerBillModel.billDate)+'</p><table><thead><tr><th>'+escapeHtml(tr('Date','Date'))+'</th><th>'+escapeHtml(tr('Detail','Detail'))+'</th><th>'+escapeHtml(tr('Amount','Amount'))+'</th><th>'+escapeHtml(tr('Remaining','Remaining'))+'</th></tr></thead><tbody>'+rows+'</tbody><tfoot><tr><td colspan="2">'+escapeHtml(tr('Total Udhaar','Total Credit'))+': '+money(customerBillModel.totalUdhaar)+'</td><td colspan="2">'+escapeHtml(tr('Total Jama','Total Paid'))+': '+money(customerBillModel.totalJama)+'</td></tr></tfoot></table><p class="status">'+escapeHtml(status)+'</p>'+(customerBillQrData?'<h3>'+escapeHtml(tr('Scan to Pay','Scan to Pay'))+'</h3><img class="qr" src="'+customerBillQrData+'">':'')+'<script>window.onload=()=>window.print()<\\/script></body></html>');
   popup.document.close();
  };
