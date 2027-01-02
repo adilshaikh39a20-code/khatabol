@@ -396,3 +396,56 @@ test('control API JSON parser rejects invalid and oversized bodies', async () =>
   const large = await parseJsonBody(new Request('https://example.test', { method: 'POST', body: 'x'.repeat(20) }), 10);
   assert.deepEqual(large, { ok: false, status: 413, error: 'payload_too_large' });
 });
+
+
+import { buildCustomerBillModel, formatCustomerBillText } from '../src/customer-bill.mjs';
+
+test('customer bill sorts oldest first, excludes deleted entries and tracks running balance', () => {
+  const model = buildCustomerBillModel({
+    name: 'Asha',
+    phone: '9876543210',
+    entries: [
+      { id: '3', date: '2027-01-03', kind: 'received', amount: 30, note: 'Cash jama' },
+      { id: '2', date: '2027-01-02', kind: 'given', givenType: 'goods', amount: 80, note: 'Rice' },
+      { id: '1', date: '2027-01-01', kind: 'given', givenType: 'money', amount: 100, note: 'Cash diya' },
+      { id: '4', date: '2027-01-04', kind: 'given', amount: 999, deletedAt: '2027-01-05' },
+    ],
+  }, 'KP-1', '2027-01-04');
+  assert.deepEqual(model.rows.map((row) => row.date), ['2027-01-01', '2027-01-02', '2027-01-03']);
+  assert.deepEqual(model.rows.map((row) => row.runningBalance), [100, 180, 150]);
+  assert.equal(model.totalUdhaar, 180);
+  assert.equal(model.totalJama, 30);
+  assert.equal(model.finalBalance, 150);
+  assert.equal(model.status, 'due');
+  assert.equal(model.qrAmount, 150);
+});
+
+test('customer bill clear and advance statuses suppress payment QR', () => {
+  const clear = buildCustomerBillModel({ name: 'Clear', entries: [
+    { id: '1', date: '2027-01-01', kind: 'given', amount: 100 },
+    { id: '2', date: '2027-01-02', kind: 'received', amount: 100 },
+  ] }, 'KP-2', '2027-01-03');
+  assert.equal(clear.status, 'clear');
+  assert.equal(clear.finalBalance, 0);
+  assert.equal(clear.qrAmount, 0);
+
+  const advance = buildCustomerBillModel({ name: 'Advance', entries: [
+    { id: '1', date: '2027-01-01', kind: 'received', amount: 75 },
+  ] }, 'KP-3', '2027-01-03');
+  assert.equal(advance.status, 'advance');
+  assert.equal(advance.finalBalance, -75);
+  assert.equal(advance.qrAmount, 0);
+});
+
+test('customer bill text includes every ledger row, totals and final status', () => {
+  const model = buildCustomerBillModel({ name: 'Long Ledger', entries: Array.from({ length: 120 }, (_, index) => ({
+    id: String(index), date: '2027-01-' + String((index % 28) + 1).padStart(2, '0'),
+    kind: index % 2 ? 'received' : 'given', amount: index + 1, note: 'Entry ' + index,
+  })) }, 'KP-4', '2027-01-31');
+  const text = formatCustomerBillText(model);
+  assert.equal(model.rows.length, 120);
+  assert.match(text, /Entry 119/);
+  assert.match(text, /Total Udhaar/);
+  assert.match(text, /Total Jama/);
+  assert.match(text, /Customer ka advance|Baaki|Hisaab Clear/);
+});
