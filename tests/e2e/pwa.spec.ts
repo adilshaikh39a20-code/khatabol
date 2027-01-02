@@ -727,6 +727,8 @@ test('Settings UPI setup saves, generates, downloads, shares, edits and removes 
 });
 
 test('Installed PWA opens Payment QR and Share Report QR after an offline reload', async ({ page, context }) => {
+  page.on('console', message => { if (message.type() === 'error') console.log('OFFLINE_QR_CONSOLE_ERROR', message.text()); });
+  page.on('pageerror', error => console.log('OFFLINE_QR_PAGE_ERROR', error.stack || error.message));
   await page.addInitScript(() => {
     localStorage.setItem('khatapro-upi-id', 'shop@okaxis');
     localStorage.setItem('khatapro-upi-name', 'QA Shop');
@@ -736,6 +738,7 @@ test('Installed PWA opens Payment QR and Share Report QR after an offline reload
   await page.waitForFunction(async () => !!(await navigator.serviceWorker.getRegistration())?.active);
   await page.reload();
   await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+  expect(await page.evaluate(() => ({ id: localStorage.getItem('khatapro-upi-id'), name: localStorage.getItem('khatapro-upi-name') }))).toEqual({ id: 'shop@okaxis', name: 'QA Shop' });
   await page.getByRole('button', { name: 'Settings' }).click();
   await page.getByRole('button', { name: /Payment UPI \/ QR/ }).click();
   await expect(page.locator('.payment-qr-large')).toBeVisible({ timeout: 15000 });
@@ -745,6 +748,7 @@ test('Installed PWA opens Payment QR and Share Report QR after an offline reload
   await context.setOffline(true);
   await page.reload();
   await expect(page.locator('.offline-banner')).toBeVisible();
+  expect(await page.evaluate(() => ({ id: localStorage.getItem('khatapro-upi-id'), name: localStorage.getItem('khatapro-upi-name') }))).toEqual({ id: 'shop@okaxis', name: 'QA Shop' });
   await page.getByRole('button', { name: 'Settings' }).click();
   await page.getByRole('button', { name: /Payment UPI \/ QR/ }).click();
   await expect(page.locator('.payment-qr-large')).toBeVisible({ timeout: 15000 });
