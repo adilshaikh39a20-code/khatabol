@@ -122,7 +122,7 @@ export default function App(){
  const [upiName,setUpiName]=useState(()=>localStorage.getItem('khatapro-upi-name')||'');
  const [upiModal,setUpiModal]=useState(false),[upiSetupOpen,setUpiSetupOpen]=useState(false),[upiDraft,setUpiDraft]=useState(''),[upiNameDraft,setUpiNameDraft]=useState(''),[upiError,setUpiError]=useState('');
  const [paymentQrData,setPaymentQrData]=useState(''),[paymentQrLoading,setPaymentQrLoading]=useState(false);
- const [customerBillOpen,setCustomerBillOpen]=useState(false),[customerBillData,setCustomerBillData]=useState(''),[customerBillText,setCustomerBillText]=useState(''),[customerBillNumber,setCustomerBillNumber]=useState(''),[customerBillBusy,setCustomerBillBusy]=useState(false),[customerBillModel,setCustomerBillModel]=useState<any>(null),[customerBillQrData,setCustomerBillQrData]=useState(''),[customerBillImages,setCustomerBillImages]=useState<string[]>([]);
+ const [customerBillOpen,setCustomerBillOpen]=useState(false),[customerBillText,setCustomerBillText]=useState(''),[customerBillNumber,setCustomerBillNumber]=useState(''),[customerBillBusy,setCustomerBillBusy]=useState(false),[customerBillModel,setCustomerBillModel]=useState<any>(null),[customerBillQrData,setCustomerBillQrData]=useState(''),[customerBillImages,setCustomerBillImages]=useState<string[]>([]);
  useEffect(()=>{writeStorage('khatapro-auto-reminder',String(autoReminderEnabled));writeStorage('khatapro-auto-cash','true');writeStorage('khatapro-auto-backup-reminder',String(autoBackupReminderEnabled))},[autoReminderEnabled,autoBackupReminderEnabled]);
  const [batchReminderOpen,setBatchReminderOpen]=useState(false);
  const [lastAmount,setLastAmount]=useState(()=>localStorage.getItem('khatapro-last-amount')||'');
@@ -335,7 +335,7 @@ export default function App(){
    const top=520,summaryHeight=300,qrHeight=qr?300:40;
    const rowLayouts=model.rows.map((row:any)=>{const words=String(row.detail).split(/\\s+/);const lines:string[]=[];let line='';words.forEach((word:string)=>{const candidate=line?line+' '+word:word;if(candidate.length>42&&line){lines.push(line);line=word}else line=candidate});if(line)lines.push(line);return {...row,detailLines:lines.length?lines:[''],rowHeight:Math.max(58,(lines.length*24)+20)}});
    const pages:any[][]=[];let currentPage:any[]=[];let currentHeight=0;
-   rowLayouts.forEach((row:any)=>{if(currentPage.length&&currentHeight+row.rowHeight>24000){pages.push(currentPage);currentPage=[];currentHeight=0}currentPage.push(row);currentHeight+=row.rowHeight});
+   rowLayouts.forEach((row:any)=>{if(currentPage.length&&currentHeight+row.rowHeight>6000){pages.push(currentPage);currentPage=[];currentHeight=0}currentPage.push(row);currentHeight+=row.rowHeight});
    if(currentPage.length||!pages.length)pages.push(currentPage);
    const money=(value:number)=>'₹'+Math.abs(value).toLocaleString(language==='ur'?'ur-PK':language==='hi'?'hi-IN':'en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
    const signed=(value:number)=>(value<0?'−':'')+money(value);
@@ -377,7 +377,7 @@ export default function App(){
     const data=await new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(Error('read'));reader.readAsDataURL(blob)});
     images.push(data);
    }
-   setCustomerBillModel(model);setCustomerBillQrData(qr);setCustomerBillImages(images);setCustomerBillData(images[0]||'');setCustomerBillText(text);setCustomerBillNumber(model.billNumber);setCustomerBillOpen(true);
+   setCustomerBillModel(model);setCustomerBillQrData(qr);setCustomerBillImages(images);setCustomerBillText(text);setCustomerBillNumber(model.billNumber);setCustomerBillOpen(true);
   }catch(error){console.error('Customer bill generation failed',error);alert(tr('Customer bill nahi ban saka. Dobara try karein.','Could not generate the customer bill. Please try again.','گاہک کا بل نہیں بن سکا، دوبارہ کوشش کریں۔'))}
   finally{setCustomerBillBusy(false)}
  };
