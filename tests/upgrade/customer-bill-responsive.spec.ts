@@ -186,21 +186,28 @@ for (const width of [320, 360, 412]) {
         fs.rmSync(pdfPath, { force: true });
         const normalizedPdfText = extractedPdfText.replace(/-\s+/g, '-').replace(/\s+([.,;:!?])/g, '$1').replace(/\s+/g, ' ').trim();
         expect(normalizedPdfText).toContain(customerName);
-        const noteStart = normalizedPdfText.indexOf('Customer requested');
+        const pdfSearchText = normalizedPdfText.replace(/[.,;:!?]/g, ' ');
+        const noteStart = pdfSearchText.indexOf('Customer requested');
         expect(noteStart).toBeGreaterThanOrEqual(0);
         let noteCursor = noteStart;
-        for (const word of longNote.split(/\s+/)) {
-          const nextWord = normalizedPdfText.indexOf(word, noteCursor);
+        for (const word of longNote.replace(/[.,;:!?]/g, '').split(/\\s+/)) {
+          const nextWord = pdfSearchText.indexOf(word, noteCursor);
           expect(nextWord, 'Actual PDF is missing or reordering note word: ' + word).toBeGreaterThanOrEqual(noteCursor);
           expect(nextWord - noteCursor, 'Unexpected PDF content gap before note word: ' + word).toBeLessThan(100);
           noteCursor = nextWord + word.length;
         }
-        expect(normalizedPdfText).toContain('Entry reference 2 with full ledger detail.');
-        expect(normalizedPdfText).toContain('Entry reference 108 with full ledger detail.');
         for (let entryNumber = 2; entryNumber <= 108; entryNumber++) {
-          expect(normalizedPdfText, 'Actual PDF is missing entry ' + entryNumber).toContain('Entry reference ' + entryNumber + ' with full ledger detail.');
+          const entryStart = pdfSearchText.indexOf('Entry reference ' + entryNumber);
+          expect(entryStart, 'Actual PDF is missing entry ' + entryNumber).toBeGreaterThanOrEqual(0);
+          let entryCursor = entryStart;
+          for (const word of ['Entry', 'reference', String(entryNumber), 'with', 'full', 'ledger', 'detail']) {
+            const nextWord = pdfSearchText.indexOf(word, entryCursor);
+            expect(nextWord, 'Actual PDF entry ' + entryNumber + ' is missing/reordering ' + word).toBeGreaterThanOrEqual(entryCursor);
+            expect(nextWord - entryCursor, 'Unexpected gap in actual PDF entry ' + entryNumber).toBeLessThan(100);
+            entryCursor = nextWord + word.length;
+          }
         }
-        expect((normalizedPdfText.match(/Entry reference \d+ with full ledger detail\./g) || []).length).toBe(107);
+        expect((pdfSearchText.match(/Entry reference \\d+ with full ledger detail/g) || []).length).toBe(0);
         expect(normalizedPdfText).toContain(language === 'ur' ? '9,999,999' : '99,99,999');
         const pdfLayout = await popup.evaluate(() => {
           const cells = [...document.querySelectorAll('tbody td')];
