@@ -599,6 +599,8 @@ test('Customer ledger received and money-given actions persist distinct payment 
   let person = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]')[0]);
   expect(person.entries.at(-1)).toMatchObject({ kind: 'received', amount: 50 });
 
+  // Saving a ledger entry intentionally returns to the customer list.
+  await page.getByRole('button', { name: /QA Reminder Customer/ }).click();
   await page.getByRole('button', { name: 'Add Entry' }).click();
   const moneyForm = page.locator('.new-entry-screen');
   await moneyForm.locator('.entry-kind-toggle').getByRole('button', { name: /Diya/ }).click();
@@ -609,6 +611,7 @@ test('Customer ledger received and money-given actions persist distinct payment 
   person = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]')[0]);
   expect(person.entries.at(-1)).toMatchObject({ kind: 'given', givenType: 'money', amount: 60, paymentMode: 'Bank' });
 
+  await page.getByRole('button', { name: /QA Reminder Customer/ }).click();
   await page.getByRole('button', { name: 'Edit', exact: true }).first().click();
   const edit = page.locator('.new-entry-screen');
   await edit.locator('input[type="number"]').fill('55');
