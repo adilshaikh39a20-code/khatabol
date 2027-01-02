@@ -2,7 +2,7 @@ name: KhataPro CI
 
 on:
   push:
-    branches: [stable-v2, bill-v2]
+    branches: [stable-v2, bill-v2, v112-startup-snapshot-safety]
   pull_request:
     branches: [main]
 
