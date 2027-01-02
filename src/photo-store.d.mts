@@ -1,0 +1,1 @@
+export function mirrorPeoplePhotos(people: Array<{id:string;photo?:string;entries?:Array<{id:string;photo?:string}>}>, indexedDBFactory?: IDBFactory | null): Promise<{copied:number;failed:number;supported:boolean}>;

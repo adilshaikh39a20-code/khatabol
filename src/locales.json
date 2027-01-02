@@ -40,7 +40,7 @@
     "Total Aaya": "Total In",
     "Total Gaya": "Total Out",
     "Net": "Net",
-    "Total Udhaar": "Total Outstanding",
+    "Total Udhaar": "Total Credit",
     "Aaya vs Gaya": "Received vs Paid",
     "Aaya": "In",
     "Gaya": "Out",
@@ -580,7 +580,7 @@
     "Bill image download ho gayi. WhatsApp mein image attach karein.": "Bill image downloaded. Attach it in WhatsApp.",
     "Mujhe lena hai (Customer se)": "To take from customer",
     "Mujhe dena hai (Customer ko)": "To give to customer",
-    "Hisaab Clear": "Clear Account",
+    "Hisaab Clear": "Account Clear",
     "Mera Hisaab Summary": "My Wallet Summary",
     "Total Kamai": "Total Income",
     "Bachat": "Savings",
@@ -672,7 +672,16 @@
     "Online only · No ad is currently served": "Online only · No ad is currently served",
     "Share & Grow": "Share & Grow",
     "Share KhataPro with another shopkeeper. Help more dukandars keep simple hisaab.": "Share KhataPro with another shopkeeper and help more shopkeepers manage their accounts.",
-    "Bazaar": "Deals"
+    "Bazaar": "Deals",
+    "+ Udhaar": "+ Credit",
+    "− Jama": "− Paid",
+    "Remaining": "Remaining",
+    "Total Jama": "Total Paid",
+    "Baaki": "Due",
+    "Customer ka advance": "Customer advance",
+    "Detail": "Detail",
+    "Advance": "Advance",
+    "PDF / Print": "PDF / Print"
   },
   "ur": {
     "0": "0",
@@ -1304,7 +1313,7 @@
     "Bill image download ho gayi. WhatsApp mein image attach karein.": "بل کی تصویر ڈاؤن لوڈ ہو گئی۔ واٹس ایپ میں منسلک کریں۔",
     "Mujhe lena hai (Customer se)": "گاہک سے وصول کرنا ہے",
     "Mujhe dena hai (Customer ko)": "گاہک کو ادا کرنا ہے",
-    "Hisaab Clear": "مسح کھاتہ",
+    "Hisaab Clear": "حساب صاف",
     "Mera Hisaab Summary": "میرے حساب کا خلاصہ",
     "Total Kamai": "کل آمدنی",
     "Bachat": "بچت",
@@ -1396,7 +1405,16 @@
     "Online only · No ad is currently served": "صرف آن لائن · فی الحال کوئی اشتہار نہیں",
     "Share & Grow": "شیئر کریں اور آگے بڑھیں",
     "Share KhataPro with another shopkeeper. Help more dukandars keep simple hisaab.": "خاتاپرو دوسرے دکانداروں کے ساتھ شیئر کریں اور ان کا حساب آسان بنائیں۔",
-    "Bazaar": "بازار"
+    "Bazaar": "بازار",
+    "+ Udhaar": "+ ادھار",
+    "− Jama": "− جمع",
+    "Remaining": "باقی",
+    "Total Jama": "کل جمع",
+    "Baaki": "باقی",
+    "Customer ka advance": "گاہک کی پیشگی رقم",
+    "Detail": "تفصیل",
+    "Advance": "پیشگی",
+    "PDF / Print": "PDF / پرنٹ"
   },
   "hi": {
     "0": "०",
@@ -2033,7 +2051,7 @@
     "Bill image download ho gayi. WhatsApp mein image attach karein.": "बिल की इमेज डाउनलोड हो गई। WhatsApp में अटैच करें।",
     "Mujhe lena hai (Customer se)": "ग्राहक से लेना है",
     "Mujhe dena hai (Customer ko)": "ग्राहक को देना है",
-    "Hisaab Clear": "खाता साफ़ करें",
+    "Hisaab Clear": "हिसाब साफ",
     "Mera Hisaab Summary": "मेरे हिसाब का सारांश",
     "Total Kamai": "कुल कमाई",
     "Bachat": "बचत",
@@ -2125,6 +2143,15 @@
     "Online only · No ad is currently served": "सिर्फ ऑनलाइन · अभी कोई विज्ञापन नहीं",
     "Share & Grow": "शेयर करें और आगे बढ़ें",
     "Share KhataPro with another shopkeeper. Help more dukandars keep simple hisaab.": "KhataPro दूसरे दुकानदारों के साथ शेयर करें और उनका हिसाब आसान बनाएँ।",
-    "Bazaar": "बाज़ार"
+    "Bazaar": "बाज़ार",
+    "+ Udhaar": "+ उधार",
+    "− Jama": "− जमा",
+    "Remaining": "शेष राशि",
+    "Total Jama": "कुल जमा",
+    "Baaki": "बाकी",
+    "Customer ka advance": "ग्राहक की अग्रिम राशि",
+    "Detail": "विवरण",
+    "Advance": "अग्रिम",
+    "PDF / Print": "PDF / प्रिंट"
   }
 }
