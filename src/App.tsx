@@ -333,45 +333,96 @@ export default function App(){
     const paymentLink='upi://pay?pa='+encodeURIComponent(savedId)+'&pn='+encodeURIComponent(savedName)+'&am='+model.qrAmount.toFixed(2)+'&cu=INR&tn='+encodeURIComponent('KhataPro payment · '+p.name);
     qr=await makeQrDataUrl(paymentLink,{width:720,margin:2,errorCorrectionLevel:'M',color:{dark:'#000000',light:'#FFFFFF'}});
    }
-   const top=520,summaryHeight=300,qrHeight=qr?300:40;
-   const rowLayouts=model.rows.map((row:any)=>{const words=String(row.detail).split(/\s+/);const lines:string[]=[];let line='';words.forEach((word:string)=>{const candidate=line?line+' '+word:word;if(candidate.length>42&&line){lines.push(line);line=word}else line=candidate});if(line)lines.push(line);return {...row,detailLines:lines.length?lines:[''],rowHeight:Math.max(58,(lines.length*24)+20)}});
-   const pages:any[][]=[];let currentPage:any[]=[];let currentHeight=0;
-   rowLayouts.forEach((row:any)=>{if(currentPage.length&&currentHeight+row.rowHeight>6000){pages.push(currentPage);currentPage=[];currentHeight=0}currentPage.push(row);currentHeight+=row.rowHeight});
-   if(currentPage.length||!pages.length)pages.push(currentPage);
+   const canvasMeasure=document.createElement('canvas');
+   const measure=canvasMeasure.getContext('2d');
+   if(!measure)throw Error('canvas measure');
+   const wrapCanvasText=(value:string,maxWidth:number,font:string)=>{
+    measure.font=font;
+    const words=String(value??'').split(/\\s+/).filter(Boolean);
+    const lines:string[]=[];let line='';
+    const pushLongWord=(word:string)=>{
+     let part='';
+     for(const char of word){const next=part+char;if(part&&measure.measureText(next).width>maxWidth){lines.push(part);part=char}else part=next}
+     return part;
+    };
+    words.forEach(word=>{
+     const candidate=line?line+' '+word:word;
+     if(measure.measureText(candidate).width<=maxWidth){line=candidate;return}
+     if(line){lines.push(line);line=''}
+     if(measure.measureText(word).width<=maxWidth){line=word;return}
+     line=pushLongWord(word);
+    });
+    if(line)lines.push(line);
+    return lines.length?lines:[''];
+   };
    const money=(value:number)=>'₹'+Math.abs(value).toLocaleString(language==='ur'?'ur-PK':language==='hi'?'hi-IN':'en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
    const signed=(value:number)=>(value<0?'−':'')+money(value);
+   const dateFont='20px Arial',detailFont='20px Arial',amountFont='bold 20px Arial';
+   const rowLayouts=model.rows.map((row:any)=>{
+    const dateLines=wrapCanvasText(row.date,135,dateFont);
+    const detailLines=wrapCanvasText(row.detail,430,detailFont);
+    const amountLines=wrapCanvasText((row.direction==='udhaar'?'+ Udhaar':'− Jama')+' '+money(row.amount),215,amountFont);
+    const balanceLines=wrapCanvasText(signed(row.runningBalance),215,amountFont);
+    const lineCount=Math.max(dateLines.length,detailLines.length,amountLines.length,balanceLines.length);
+    return {...row,dateLines,detailLines,amountLines,balanceLines,rowHeight:Math.max(58,lineCount*27+22)};
+   });
+   const pages:any[][]=[];let currentPage:any[]=[];let currentHeight=0;
+   rowLayouts.forEach((row:any)=>{
+    if(currentPage.length&&currentHeight+row.rowHeight>5200){pages.push(currentPage);currentPage=[];currentHeight=0}
+    currentPage.push(row);currentHeight+=row.rowHeight;
+   });
+   if(currentPage.length||!pages.length)pages.push(currentPage);
+   const headerHeight=500,summaryHeight=190,qrHeight=qr?300:35;
    const images:string[]=[];
    for(let pageIndex=0;pageIndex<pages.length;pageIndex++){
     const pageRows=pages[pageIndex],lastPage=pageIndex===pages.length-1;
-    const height=Math.max(900,top+pageRows.reduce((total:number,row:any)=>total+row.rowHeight,0)+(lastPage?summaryHeight+qrHeight:100));
+    const rowHeight=pageRows.reduce((total:number,row:any)=>total+row.rowHeight,0);
+    const height=Math.max(900,headerHeight+rowHeight+(lastPage?summaryHeight+qrHeight:90)+70);
     const cv=document.createElement('canvas');cv.width=1200;cv.height=height;
     const c=cv.getContext('2d');if(!c)throw Error('canvas');
     c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);
     c.fillStyle='#1B5E20';c.fillRect(0,0,1200,150);
     try{const logo=new Image();logo.src='/icon.svg';await new Promise<void>((resolve,reject)=>{logo.onload=()=>resolve();logo.onerror=()=>reject(Error('logo'))});c.drawImage(logo,42,22,100,105)}catch{}
     c.fillStyle='#fff';c.font='bold 48px Arial';c.fillText('KhataPro',170,78);c.font='25px Arial';c.fillText(tr('Customer Bill','Customer Bill')+' · '+(pageIndex+1)+'/'+pages.length,170,120);
-    c.fillStyle='#243228';c.font='bold 27px Arial';c.fillText(tr('Customer','Customer')+': '+p.name,55,205);
-    c.font='21px Arial';c.fillText(tr('Phone','Phone')+': '+(p.phone||'—'),55,245);
-    c.fillText(tr('Bill No','Bill No')+': '+model.billNumber,55,285);
-    c.fillText(tr('Date','Date')+': '+model.billDate,55,325);
-    c.fillStyle='#1B5E20';c.font='bold 24px Arial';c.fillText(tr('Date','Date'),55,390);c.fillText(tr('Detail','Detail'),245,390);c.fillText(tr('Amount','Amount'),730,390);c.fillText(tr('Remaining','Remaining'),930,390);
-    let y=top;
+    let y=190;
+    const drawWrapped=(value:string,x:number,baseline:number,maxWidth:number,font:string,lineHeight:number,color:string)=>{
+     const lines=wrapCanvasText(value,maxWidth,font);c.font=font;c.fillStyle=color;
+     lines.forEach((line,index)=>c.fillText(line,x,baseline+index*lineHeight));
+     return lines.length*lineHeight;
+    };
+    y+=drawWrapped(tr('Customer','Customer')+': '+p.name,55,y,1090,'bold 27px Arial',34,'#243228')+8;
+    y+=drawWrapped(tr('Phone','Phone')+': '+(p.phone||'—'),55,y,1090,'21px Arial',27,'#243228')+4;
+    y+=drawWrapped(tr('Bill No','Bill No')+': '+model.billNumber,55,y,1090,'21px Arial',27,'#243228')+4;
+    y+=drawWrapped(tr('Date','Date')+': '+model.billDate,55,y,1090,'21px Arial',27,'#243228')+24;
+    c.fillStyle='#1B5E20';c.font='bold 21px Arial';
+    c.fillText(tr('Date','Date'),55,y);c.fillText(tr('Detail','Detail'),210,y);c.fillText(tr('Amount','Amount'),675,y);c.fillText(tr('Remaining','Remaining'),940,y);
+    y+=22;
     pageRows.forEach((row:any,index:number)=>{
-     c.fillStyle=index%2?'#f5f8f4':'#fff';c.fillRect(45,y-34,1110,row.rowHeight);
-     c.fillStyle='#243228';c.font='20px Arial';c.fillText(row.date,55,y);
-     row.detailLines.forEach((line:string,lineIndex:number)=>c.fillText(line,245,y-((row.detailLines.length-1)*11)+(lineIndex*24),450));
-     c.fillStyle=row.direction==='udhaar'?'#b3261e':'#1B5E20';c.fillText((row.direction==='udhaar'?'+ Udhaar':'− Jama')+' '+money(row.amount),730,y);
-     c.fillStyle='#243228';c.fillText(signed(row.runningBalance),930,y);
+     c.fillStyle=index%2?'#f5f8f4':'#fff';c.fillRect(45,y-22,1110,row.rowHeight);
+     const drawLines=(lines:string[],x:number,font:string,color:string)=>{
+      c.font=font;c.fillStyle=color;
+      lines.forEach((line:string,lineIndex:number)=>c.fillText(line,x,y+lineIndex*27));
+     };
+     drawLines(row.dateLines,55,dateFont,'#243228');
+     drawLines(row.detailLines,210,detailFont,'#243228');
+     drawLines(row.amountLines,675,amountFont,row.direction==='udhaar'?'#b3261e':'#1B5E20');
+     drawLines(row.balanceLines,940,amountFont,'#243228');
      y+=row.rowHeight;
     });
     if(lastPage){
-     y+=25;c.fillStyle='#eaf3e8';c.fillRect(45,y-20,1110,150);
-     c.fillStyle='#1B5E20';c.font='bold 23px Arial';c.fillText(tr('Total Udhaar','Total Credit')+': '+money(model.totalUdhaar),70,y+25);
-     c.fillText(tr('Total Jama','Total Paid')+': '+money(model.totalJama),70,y+65);
-     c.font='bold 29px Arial';
+     y+=24;c.fillStyle='#eaf3e8';c.fillRect(45,y-18,1110,150);
+     drawWrapped(tr('Total Udhaar','Total Credit')+': '+money(model.totalUdhaar),70,y+24,1060,'bold 23px Arial',30,'#1B5E20');
+     drawWrapped(tr('Total Jama','Total Paid')+': '+money(model.totalJama),70,y+62,1060,'bold 23px Arial',30,'#1B5E20');
      const status=model.status==='due'?tr('Baaki','Due')+' '+money(model.finalBalance):model.status==='advance'?tr('Customer ka advance','Customer advance')+' '+money(model.finalBalance):tr('Hisaab Clear','Account Clear');
-     c.fillText(status,70,y+115);
-     if(qr){const qi=new Image();qi.src=qr;await new Promise<void>((resolve,reject)=>{qi.onload=()=>resolve();qi.onerror=()=>reject(Error('qr'))});const qy=y+180;c.fillStyle='#243228';c.font='bold 24px Arial';c.fillText(tr('Scan to Pay','Scan to Pay')+' · '+money(model.qrAmount),760,qy-20);c.drawImage(qi,900,qy,190,190);c.font='18px Arial';c.fillText(savedId,760,qy+55);c.fillText(savedName,760,qy+90)}
+     drawWrapped(status,70,y+112,1060,'bold 29px Arial',36,'#1B5E20');
+     if(qr){
+      const qi=new Image();qi.src=qr;await new Promise<void>((resolve,reject)=>{qi.onload=()=>resolve();qi.onerror=()=>reject(Error('qr'))});
+      const qy=y+180;c.fillStyle='#243228';c.font='bold 24px Arial';
+      drawWrapped(tr('Scan to Pay','Scan to Pay')+' · '+money(model.qrAmount),650,qy-20,480,'bold 24px Arial',30,'#243228');
+      c.drawImage(qi,900,qy,190,190);
+      drawWrapped(savedId,650,qy+48,230,'18px Arial',23,'#243228');
+      drawWrapped(savedName,650,qy+100,230,'18px Arial',23,'#243228');
+     }
     }else{c.fillStyle='#6b7567';c.font='bold 20px Arial';c.fillText(tr('Continued on next page','Continued on next page'),55,y+35)}
     c.fillStyle='#6b7567';c.font='18px Arial';c.fillText(tr('Created with KhataPro','Created with KhataPro'),55,height-30);
     const blob=await new Promise<Blob>((resolve,reject)=>cv.toBlob(value=>value?resolve(value):reject(Error('png')),'image/png'));
