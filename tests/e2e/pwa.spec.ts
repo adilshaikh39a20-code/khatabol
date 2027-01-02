@@ -811,6 +811,7 @@ test('Backup reminder Later, WhatsApp backup share and both Share App buttons wo
   });
   await mockUserBackend(page);
   await page.goto('/');
+  await page.getByRole('button', { name: 'Settings' }).click();
   const reminder = page.locator('.backup-reminder-card');
   await expect(reminder).toBeVisible();
   await reminder.getByRole('button', { name: 'Baad me' }).click();
@@ -906,14 +907,19 @@ test('Entry Camera / Gallery photo is saved on the correct ledger entry', async 
   const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/a6kAAAAASUVORK5CYII=', 'base64');
   const [chooser] = await Promise.all([page.waitForEvent('filechooser'), form.getByRole('button', { name: 'Camera / Gallery' }).click()]);
   await chooser.setFiles({ name: 'entry-slip.png', mimeType: 'image/png', buffer: png });
-  await expect(form.locator('.reminder-slip')).toBeVisible();
+  await expect(form.locator('.reminder-slip')).toHaveAttribute('src', /^data:image\\/jpeg/);
   await form.locator('.amount-chips').getByRole('button', { name: '₹50' }).click();
   await form.getByRole('button', { name: 'Yesterday' }).click();
-  await form.getByRole('button', { name: 'Save / Add Entry' }).click();
+  const saveButton = form.getByRole('button', { name: 'Save / Add Entry' });
+  await expect(saveButton).toBeEnabled();
+  await saveButton.click();
   const person = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]')[0]);
   const yesterday = await page.evaluate(() => { const d = new Date(); d.setDate(d.getDate() - 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); });
-  expect(person.entries.at(-1).photo).toMatch(/^data:image\//);
-  expect(person.entries.at(-1)).toMatchObject({ kind: 'given', amount: 50, date: yesterday });
+  console.log('ENTRY_PHOTO_QA', JSON.stringify(person.entries.map(entry => ({ id: entry.id, amount: entry.amount, hasPhoto: !!entry.photo, mime: entry.photo?.slice(0, 24) }))));
+  const savedEntry = person.entries.find(entry => entry.amount === 50);
+  expect(savedEntry).toBeTruthy();
+  expect(savedEntry.photo).toMatch(/^data:image\\//);
+  expect(savedEntry).toMatchObject({ kind: 'given', amount: 50, date: yesterday });
 });
 
 test('Batch reminder opens for multiple overdue customers and opens the selected customer reminder', async ({ page }) => {
