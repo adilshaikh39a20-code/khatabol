@@ -302,6 +302,43 @@ test('production PWA registers cache v111 and reloads offline from its precache'
   await context.setOffline(false);
 });
 
+test('PWA updates an older active service worker to the current precache and works offline', async ({ page, context }) => {
+  await page.route('**/sw.js*', async route => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/javascript',
+      body: "self.addEventListener('install', event => event.waitUntil(self.skipWaiting())); self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));",
+    });
+  });
+  await mockUserBackend(page);
+  await page.goto('http://127.0.0.1:4175/');
+  await page.waitForFunction(async () => {
+    const registration = await navigator.serviceWorker.getRegistration();
+    return !!registration?.active;
+  });
+  await page.unroute('**/sw.js*');
+  await page.evaluate(async () => {
+    const registration = await navigator.serviceWorker.getRegistration();
+    if (!registration) throw new Error('Service worker registration missing');
+    await registration.update();
+  });
+  await page.waitForFunction(async () => {
+    const keys = await caches.keys();
+    return keys.some(name => name.includes('khatapro-v111'));
+  });
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller && navigator.serviceWorker.controller.state === 'activated');
+  const registrationState = await page.evaluate(async () => {
+    const registration = await navigator.serviceWorker.getRegistration();
+    return { active: registration?.active?.state, cacheNames: await caches.keys() };
+  });
+  expect(registrationState.active).toBe('activated');
+  expect(registrationState.cacheNames.some(name => name.includes('khatapro-v111'))).toBe(true);
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.getByText('KhataPro', { exact: true }).first()).toBeVisible();
+  await context.setOffline(false);
+});
+
 test('User PWA ErrorBoundary shows recovery UI instead of a blank screen', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('khatapro-data', '[]'));
   await page.route('**/src/App.tsx*', async (route) => {
