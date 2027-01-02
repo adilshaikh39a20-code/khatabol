@@ -125,6 +125,7 @@ for (const width of [320, 360, 412]) {
       await expect(modal.locator('.customer-bill-row:not(.customer-bill-row-head)')).toHaveCount(108);
       await expect(modal.locator('.customer-bill-qr')).toBeVisible();
       const appFooter = ({hinglish:'KhataPro free me use karein',hi:'खाताप्रो मुफ्त में इस्तेमाल करें',en:'Use KhataPro for free',ur:'خاتاپرو مفت استعمال کریں'})[language] + ': https://khatabol-zfvx.onrender.com';
+      await expect(modal.locator('.customer-bill-footer')).toContainText(appFooter);
       await expect.poll(() => page.evaluate(() => window.__khataBillCanvasText?.some(text => String(text).includes('https://khatabol-zfvx.onrender.com')))).toBe(true);
       await expect(modal.locator('.customer-bill-preview')).toHaveCount(mode === 'after' ? 0 : 1);
       const suffix = width + '-' + language;
