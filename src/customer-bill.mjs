@@ -81,7 +81,7 @@ export function formatCustomerBillText(model, labels = {}) {
     ? (labels.udhaar || 'Udhaar +') + ' ' + money(row.amount)
     : (labels.jama || 'Jama −') + ' ' + money(row.amount);
   return [
-    model.merchantName,
+    (labels.merchant || 'Dukandar') + ': ' + model.merchantName,
     model.merchantPhone ? (labels.phone || 'Phone') + ': ' + model.merchantPhone : '',
     (labels.customer || 'Customer') + ': ' + model.customerName,
     (labels.date || 'Date') + ': ' + model.billDate,
