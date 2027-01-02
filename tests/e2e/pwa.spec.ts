@@ -389,7 +389,7 @@ test('Share Report Select All, Clear All, invalid Custom range and Generate Repo
   await dates.nth(1).fill('2027-01-01');
   await generate.click();
   await expect(page.getByRole('alert')).toContainText('Select a valid date range');
-  await page.getByRole('button', { name: 'All Time' }).click();
+  await page.locator('.report-share-period').getByRole('button', { name: 'All Time' }).click();
   await generate.click();
   await expect(page.getByRole('dialog').getByRole('heading', { name: 'KhataPro Report' })).toBeVisible();
 });
