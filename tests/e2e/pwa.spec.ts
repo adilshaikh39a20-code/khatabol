@@ -901,6 +901,26 @@ test('Customer camera picker, Remove photo and current-location action update on
   expect(person.photo).toBeUndefined();
 });
 
+test('Customer ledger amount chip and Today/Yesterday shortcuts persist the chosen date and amount', async ({ page }) => {
+  await seedLedger(page);
+  await mockUserBackend(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: /QA Reminder Customer/ }).click();
+  await page.getByRole('button', { name: 'Add Entry' }).click();
+  const form = page.locator('.new-entry-screen');
+  const amountChip = form.locator('.amount-chips').getByRole('button', { name: '₹100' });
+  await amountChip.click();
+  await form.getByRole('button', { name: 'Today' }).click();
+  const today = await page.evaluate(() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); });
+  await form.getByRole('button', { name: 'Yesterday' }).click();
+  const yesterday = await page.evaluate(() => { const d = new Date(); d.setDate(d.getDate() - 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); });
+  await form.locator('.new-entry-scroll > .seg').nth(1).getByRole('button', { name: /Maal udhaar/ }).click();
+  await form.getByRole('button', { name: 'Save / Add Entry' }).click();
+  const person = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]')[0]);
+  expect(today).not.toBe(yesterday);
+  expect(person.entries.at(-1)).toMatchObject({ kind: 'given', givenType: 'goods', amount: 100, date: yesterday, paymentMode: 'Udhaar' });
+});
+
 test('Entry Camera / Gallery photo is saved on the correct ledger entry', async ({ page }) => {
   await seedLedger(page);
   await mockUserBackend(page);
