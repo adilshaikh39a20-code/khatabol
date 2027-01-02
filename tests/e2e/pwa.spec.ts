@@ -1131,6 +1131,8 @@ test('Customer Bill screen, WhatsApp text, image and PDF use the full same ledge
   await expect(advanceBill).toContainText('Customer ka advance');
   await expect(advanceBill.locator('.customer-bill-qr')).toHaveCount(0);
   await page.locator('.report-share-overlay').click({ position: { x: 2, y: 2 } });
+  await page.evaluate(() => { localStorage.setItem('khatapro-upi-id', 'shop@okaxis'); localStorage.setItem('khatapro-upi-name', 'QA Shop'); });
+  await page.reload();
 
   await page.getByRole('button', { name: /Bill Long Ledger/ }).click();
   await page.getByRole('button', { name: 'Share Bill' }).click();
