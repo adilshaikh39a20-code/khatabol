@@ -240,3 +240,30 @@
 - Production-mode photo IndexedDB copy and preservation of the original localStorage photo: PASS.
 - Production-mode cache v111 registration and offline reload: PASS.
 - Current mobile Playwright suite: 15 tests; latest fully passing run #81. Node unit suite: 24 tests PASS. Vite build PASS. Deno Edge Function type-check PASS.
+
+
+## QA checkpoint — 2027-01-02
+
+### Run #73 — goods-credit finding
+- Run #73 failed in the goods-credit Playwright assertion: expected `givenType: "goods"`, received `undefined`.
+- At the Run #73 commit, the test clicked the generic `getByRole('button', { name: /Maal udhaar|Goods on credit/ })` and immediately submitted without waiting for the selected state. It only read `entries[0].givenType`; it did not verify the whole saved entry.
+- Source inspection: `src/App.tsx` at Run #73 commit contains the Goods button handler `setGivenType('goods')`; `addE` requires `givenType` for a given entry and persists `givenType` plus `paymentMode: 'Udhaar'` for goods. Current `main` has the same relevant handler/save logic (main App source SHA `0e6d4b8df0c6896b3c645c2dc8fdd500fde3b25b`).
+- The revised stable-v2 test scopes the Goods button to `.new-entry-screen .seg`, waits for its `on` class, and then asserts the entire stored entry: `kind: given`, `givenType: goods`, `paymentMode: Udhaar`, `amount: 125`. This test passed in Run #95.
+- Assessment: evidence points to the original test's click/state timing/locator setup, not a confirmed app-code defect. Main source has matching code. A live main/v111 runtime reproduction was NOT performed; production was not touched. Therefore no claim of physical/live runtime proof is made.
+
+### E2E runs
+- Run #90: 21 passed, 3 failed. All three failures were Playwright strict-mode locator ambiguities (Custom, Recycle, Expense select); the logs do not show an app assertion failure.
+- Run #95: 23 passed, 1 failed. Passing scenarios include goods-credit save, Reports reconciliation, Share Report, reminder snooze/payment/pause-resume, expense exact amount, photo Gallery/IndexedDB, backup/restore, languages, and cache-v111 offline reload. The Recycle Bin transaction-restore test timed out; this remains FAIL / unresolved and must not be called a passing feature.
+- Latest Run #95: https://github.com/adilshaikh39a20-code/khatabol/actions/runs/53252525032
+- Run #90: https://github.com/adilshaikh39a20-code/khatabol/actions/runs/53252080528
+
+### Per-button inventory
+- Updated `docs/QA-BUTTON-INVENTORY.md` with a test-name column for every button.
+- User PWA: 34 PASS, 1 FAIL (transaction Recycle test timed out; app defect not yet proven), 52 NOT TESTED.
+- Owner PWA: 10 PASS (mocked backend), 0 FAIL, 0 NOT TESTED.
+- PASS means the mapped automated scenario actually exercised the button and verified its intended state/data/result. NOT TESTED includes actions that have not been individually exercised.
+- Physical Android checks (GPS, Camera, Biometric, WhatsApp/share sheet, install/update and hardware Back) remain in `docs/QA-PHONE-CHECKLIST.md` and are NOT TESTED until executed on a phone.
+
+### Safety boundary
+- No production code, main branch, production Render service, or production Supabase data was changed or written during this check.
+- No production deploy was attempted.
