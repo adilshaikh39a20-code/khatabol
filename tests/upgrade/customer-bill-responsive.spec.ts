@@ -95,7 +95,7 @@ for (const width of [320, 360, 412]) {
         expect(layout.rows).toBe(108);
       }
       const popupPromise = page.waitForEvent('popup');
-      await page.getByRole('button', { name: /PDF \/ Print/ }).click();
+      await page.locator('.report-receipt-actions button').last().click();
       const popup = await popupPromise;
       await popup.waitForLoadState('domcontentloaded');
       await popup.setViewportSize({ width, height: 852 });
