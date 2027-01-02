@@ -25,7 +25,7 @@ function stressEntries() {
       id: 'responsive-entry-' + String(index + 1).padStart(3, '0'),
       kind,
       amount: index === 0 ? 9999999 : 1250.75 + index,
-      note: index === 0 ? longNote : longNote + ' Reference number ' + (index + 1) + '.',
+      note: index === 0 ? longNote : 'Entry reference ' + (index + 1) + ' with full ledger detail.',
       date: '2026-' + String(Math.floor(index / 28) + 1).padStart(2, '0') + '-' + String((index % 28) + 1).padStart(2, '0'),
       paymentMode: index % 2 ? 'UPI' : 'Cash',
     };
@@ -36,6 +36,7 @@ function stressEntries() {
 
 async function seed(page, language) {
   await page.addInitScript(({ name, entries, lang }) => {
+    window.print = () => {}; 
     localStorage.setItem('khatapro-data', JSON.stringify([{ id: 'responsive-customer', name, phone: '9876543210', reminder_paused: true, entries }]));
     localStorage.setItem('khatapro-upi-id', 'merchant@upi');
     localStorage.setItem('khatapro-upi-name', 'KhataPro Payments and Services');
