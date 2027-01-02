@@ -841,6 +841,10 @@ test('Customer statement and bill share actions include the customer and create 
   await expect(bill).toBeVisible();
   await bill.getByRole('button', { name: 'WhatsApp Share' }).click();
   await expect.poll(() => page.evaluate(() => (window as any).__shareCalls.length)).toBe(2);
+  const billShare = await page.evaluate(() => (window as any).__shareCalls[1]);
+  expect(billShare.text).toContain('KhataPro free me use karein: https://khatabol-zfvx.onrender.com');
+  expect(billShare.text).not.toContain('upi://pay');
+  expect(billShare.fileCount).toBeGreaterThan(0);
   const [billDownload] = await Promise.all([page.waitForEvent('download'), bill.getByRole('button', { name: 'Save as Image' }).click()]);
   expect(billDownload.suggestedFilename()).toContain('KhataPro');
 });
