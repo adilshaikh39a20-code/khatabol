@@ -282,7 +282,7 @@ for (const width of [320, 360, 412]) {
     await expect(actionBar).toBeVisible();
     await expect(actionBar.locator('button')).toHaveCount(3);
     for (const button of await actionBar.locator('button').all()) { const box = await button.boundingBox(); expect(box && box.width > 0 && box.height >= 44).toBeTruthy(); expect(box.y + box.height).toBeLessThanOrEqual(852); }
-    await expect(modal.locator('.customer-bill-totals h3')).toContainText('10');
+    await expect(modal.locator('.customer-bill-net')).toContainText('10');
     const suffix = 'phone-' + width;
     await page.screenshot({ path: path.join(output, mode + '-' + suffix + '-top.png'), fullPage: true });
     await modal.locator('.customer-bill-ledger').evaluate(el => { el.scrollTop = el.scrollHeight; });
@@ -351,3 +351,66 @@ for (const width of [320, 360, 412]) {
     }
   });
 }
+
+
+test('Customer Bill share sends image and balance/app-link caption directly when file sharing is supported', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 852 });
+  await mockBackend(page);
+  await page.addInitScript(() => {
+    window.__sharePayload = null;
+    Object.defineProperty(navigator, 'canShare', { configurable: true, value: data => !!data?.files?.length });
+    Object.defineProperty(navigator, 'share', { configurable: true, value: async data => {
+      window.__sharePayload = { title: data.title, text: data.text, fileCount: data.files?.length || 0, fileName: data.files?.[0]?.name, fileType: data.files?.[0]?.type };
+    } });
+    localStorage.setItem('khatapro-data', JSON.stringify([{ id: 'direct-share-customer', name: 'Direct Share Customer', phone: '9876543210', entries: [
+      { id: 'direct-share-entry', kind: 'given', givenType: 'money', amount: 250, date: '2027-01-02', note: 'Direct share test' }
+    ] }]));
+    localStorage.setItem('khatapro-upi-id', 'merchant@upi');
+    localStorage.setItem('khatapro-upi-name', 'Test Merchant');
+    localStorage.setItem('khatapro-language', 'hinglish');
+  });
+  await page.goto('/');
+  await page.locator('button.person').filter({ hasText: 'Direct Share Customer' }).first().click();
+  await page.locator('.customer-profile-history-head button').click();
+  const modal = page.locator('.customer-bill-modal');
+  await expect(modal).toBeVisible();
+  const download = page.waitForEvent('download', { timeout: 800 }).then(() => true).catch(() => false);
+  await modal.locator('.customer-bill-action-bar button').nth(0).click();
+  await expect.poll(() => page.evaluate(() => window.__sharePayload?.fileCount || 0)).toBe(1);
+  const payload = await page.evaluate(() => window.__sharePayload);
+  expect(payload.text).toContain('Aapko ₹250.00 dene hain');
+  expect(payload.text).toContain('https://khatabol-zfvx.onrender.com');
+  expect(payload.fileType).toBe('image/png');
+  expect(await download).toBe(false);
+});
+
+test('Customer Bill due, clear and advance states show QR only for due', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 852 });
+  await mockBackend(page);
+  await page.addInitScript(() => {
+    const cases = [
+      { id: 'due', name: 'Due Customer', entries: [{ id: 'due-entry', kind: 'given', amount: 100, date: '2027-01-01', note: 'Credit' }] },
+      { id: 'clear', name: 'Clear Customer', entries: [{ id: 'clear-g', kind: 'given', amount: 100, date: '2027-01-01', note: 'Credit' }, { id: 'clear-r', kind: 'received', amount: 100, date: '2027-01-02', note: 'Paid' }] },
+      { id: 'advance', name: 'Advance Customer', entries: [{ id: 'advance-r', kind: 'received', amount: 150, date: '2027-01-01', note: 'Extra paid' }] },
+    ];
+    localStorage.setItem('khatapro-data', JSON.stringify(cases));
+    localStorage.setItem('khatapro-upi-id', 'merchant@upi');
+    localStorage.setItem('khatapro-upi-name', 'Test Merchant');
+    localStorage.setItem('khatapro-language', 'hinglish');
+  });
+  await page.goto('/');
+  for (const item of [
+    { name: 'Due Customer', status: 'Aapko ₹100.00 dene hain', qr: true, row: '₹100.00' },
+    { name: 'Clear Customer', status: 'Hisaab Clear', qr: false, row: '₹0.00' },
+    { name: 'Advance Customer', status: 'Aapka ₹150.00 advance jama hai', qr: false, row: 'Advance ₹150.00' },
+  ]) {
+    await page.locator('button.person').filter({ hasText: item.name }).first().click();
+    await page.locator('.customer-profile-history-head button').click();
+    const modal = page.locator('.customer-bill-modal');
+    await expect(modal.locator('.customer-bill-status')).toContainText(item.status);
+    await expect(modal.locator('.customer-bill-qr')).toHaveCount(item.qr ? 1 : 0);
+    await expect(modal.locator('.customer-bill-row:not(.customer-bill-row-head)').last()).toContainText(item.row);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(100);
+  }
+});
