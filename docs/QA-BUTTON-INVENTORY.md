@@ -100,16 +100,16 @@ Source: `stable-v2` (`src/App.tsx`, `owner-app/index.html`). PASS is assigned on
 
 | # | Source line | Button label | Action | Test name / verification | Status |
 |---:|---:|---|---|---|
-| 1 | 23 | App Install Karein | Owner PWA exercises every primary dashboard action with mocked backend | PASS |
-| 2 | 23 | Jaankari Taaza Karein | Owner PWA exercises every primary dashboard action with mocked backend | PASS |
-| 3 | 26 | UPI / Tip Save Karein | Owner PWA exercises every primary dashboard action with mocked backend | PASS |
-| 4 | 27 | Ad Save Karein | Owner PWA exercises every primary dashboard action with mocked backend | PASS |
-| 5 | 28 | Home Ad Save | Owner PWA refreshes dashboard and saves a Home Ad through mocked API only; Owner PWA exercises every primary dashboard action with mocked backend | PASS |
-| 6 | 28 | + Naya Offer Jodein | Owner PWA exercises every primary dashboard action with mocked backend | PASS |
-| 7 | 28 | Deals Save Karein | Owner PWA exercises every primary dashboard action with mocked backend | PASS |
-| 8 | 29 | Notice Save Karein | Owner PWA exercises every primary dashboard action with mocked backend | PASS |
-| 9 | 30 | App Share Link Copy | Owner PWA exercises every primary dashboard action with mocked backend | PASS |
-| 10 | 31 | Sab Kuch Save Karein | Owner PWA exercises every primary dashboard action with mocked backend | PASS |
+| 1 | 23 | App Install Karein | none | Owner PWA exercises every primary dashboard action with mocked backend | PASS |
+| 2 | 23 | Jaankari Taaza Karein | none | Owner PWA exercises every primary dashboard action with mocked backend | PASS |
+| 3 | 26 | UPI / Tip Save Karein | none | Owner PWA exercises every primary dashboard action with mocked backend | PASS |
+| 4 | 27 | Ad Save Karein | none | Owner PWA exercises every primary dashboard action with mocked backend | PASS |
+| 5 | 28 | Home Ad Save | none | Owner PWA refreshes dashboard and saves a Home Ad through mocked API only; Owner PWA exercises every primary dashboard action with mocked backend | PASS |
+| 6 | 28 | + Naya Offer Jodein | none | Owner PWA exercises every primary dashboard action with mocked backend | PASS |
+| 7 | 28 | Deals Save Karein | none | Owner PWA exercises every primary dashboard action with mocked backend | PASS |
+| 8 | 29 | Notice Save Karein | none | Owner PWA exercises every primary dashboard action with mocked backend | PASS |
+| 9 | 30 | App Share Link Copy | none | Owner PWA exercises every primary dashboard action with mocked backend | PASS |
+| 10 | 31 | Sab Kuch Save Karein | none | Owner PWA exercises every primary dashboard action with mocked backend | PASS |
 
 Owner PASS coverage is from the mocked-backend Playwright test exercising dashboard refresh, install instructions, UPI/Tip Save, Ad Save, Home Ad Save, Add Deal, Deals Save, Notice Save, App Share Link Copy and Save All. The test host blocks every non-GET request.
 
