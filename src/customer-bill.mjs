@@ -1,3 +1,6 @@
+export const KHATAPRO_APP_LINK = 'https://khatabol-zfvx.onrender.com';
+export const KHATAPRO_APP_FOOTER = 'KhataPro free me use karein: ' + KHATAPRO_APP_LINK;
+
 const roundMoney = (value) => Math.round((Number(value || 0) + Number.EPSILON) * 100) / 100;
 
 export function buildCustomerBillModel(person, billNumber, billDate) {
@@ -63,5 +66,7 @@ export function formatCustomerBillText(model, labels = {}) {
     (labels.totalUdhaar || 'Total Udhaar') + ': ' + money(model.totalUdhaar),
     (labels.totalJama || 'Total Jama') + ': ' + money(model.totalJama),
     status,
+    '',
+    KHATAPRO_APP_FOOTER,
   ].filter(Boolean).join('\n');
 }
