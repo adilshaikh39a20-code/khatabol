@@ -304,8 +304,8 @@ export default function App(){
   if(customerBillBusy)return;
   const savedId=(localStorage.getItem('khatapro-upi-id')||upiId).trim();
   const savedName=(localStorage.getItem('khatapro-upi-name')||upiName).trim()||'KhataPro';
-  if(!savedId||!validUpi(savedId)){alert(tr('Pehle Settings mein valid UPI ID save karein.','Save a valid UPI ID in Settings first.','پہلے سیٹنگز میں درست UPI ID محفوظ کریں۔'));return}
   const model=buildCustomerBillModel(p,'KP-'+today().replace(/-/g,'')+'-'+(p.id.replace(/[^a-z0-9]/gi,'').slice(-6)||'CUSTOM').toUpperCase()+'-'+crypto.getRandomValues(new Uint32Array(1))[0].toString(36).slice(-4).toUpperCase(),today());
+  if(model.qrAmount>0&&(!savedId||!validUpi(savedId))){alert(tr('Pehle Settings mein valid UPI ID save karein.','Save a valid UPI ID in Settings first.','پہلے سیٹنگز میں درست UPI ID محفوظ کریں۔'));return}
   if(model.finalBalance<=0) {
    model.billNumber='KP-'+today().replace(/-/g,'')+'-'+(p.id.replace(/[^a-z0-9]/gi,'').slice(-6)||'CUSTOM').toUpperCase();
   }
