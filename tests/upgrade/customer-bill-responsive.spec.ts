@@ -91,7 +91,7 @@ for (const width of [320, 360, 412]) {
         const image = images.nth(index);
         await expect.poll(() => image.evaluate(img => img.complete && img.naturalWidth === 1200)).toBe(true);
         const source = await image.getAttribute('src');
-        expect(source).toMatch(/^data:image\\/png;base64,/);
+        expect(source?.startsWith('data:image/png;base64,')).toBe(true);
         fs.writeFileSync(path.join(output, mode + '-raw-saved-image-' + suffix + '-page-' + (index + 1) + '.png'), Buffer.from(source.split(',')[1], 'base64'));
         await image.screenshot({ path: path.join(output, mode + '-saved-image-' + suffix + '-page-' + (index + 1) + '.png') });
       }
