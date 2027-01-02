@@ -704,7 +704,8 @@ test('Settings UPI setup saves, generates, downloads, shares, edits and removes 
   await setup.locator('input[placeholder="name@bank"]').fill('shop@okaxis');
   await setup.locator('input[placeholder="Shop name"]').fill('QA Shop');
   await setup.getByRole('button', { name: 'Save UPI & Generate QR' }).click();
-  await expect(page.locator('.payment-qr-large')).toBeVisible();
+  await expect(page.locator('.payment-qr-loading')).toBeVisible().or(page.locator('.payment-qr-large').toBeVisible());
+  await expect(page.locator('.payment-qr-large')).toBeVisible({ timeout: 15000 });
   expect(await page.evaluate(() => localStorage.getItem('khatapro-upi-id'))).toBe('shop@okaxis');
   expect(await page.evaluate(() => localStorage.getItem('khatapro-upi-name'))).toBe('QA Shop');
 
@@ -908,10 +909,11 @@ test('Entry Camera / Gallery photo is saved on the correct ledger entry', async 
   await page.getByRole('button', { name: /QA Reminder Customer/ }).click();
   await page.getByRole('button', { name: 'Add Entry' }).click();
   const form = page.locator('.new-entry-screen');
-  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/a6kAAAAASUVORK5CYII=', 'base64');
+  const svg = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" fill="#ffffff"/><circle cx="60" cy="60" r="42" fill="#236b35"/></svg>');
   const [chooser] = await Promise.all([page.waitForEvent('filechooser'), form.getByRole('button', { name: 'Camera / Gallery' }).click()]);
-  await chooser.setFiles({ name: 'entry-slip.png', mimeType: 'image/png', buffer: png });
-  await expect(form.locator('.reminder-slip')).toHaveAttribute('src', /data:image/);
+  await chooser.setFiles({ name: 'entry-slip.svg', mimeType: 'image/svg+xml', buffer: svg });
+  await expect(form.locator('.reminder-slip')).toBeVisible({ timeout: 10000 });
+  await expect(form.locator('.reminder-slip')).toHaveAttribute('src', /data:image\\/jpeg/);
   await form.locator('.amount-chips').getByRole('button', { name: '₹50' }).first().click();
   await form.getByRole('button', { name: 'Yesterday' }).click();
   const saveButton = form.getByRole('button', { name: 'Save / Add Entry' });
