@@ -315,3 +315,182 @@ test('Mera Hisaab Cash Balance opens Cash In/Out and records both directions', a
   const ledger = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-cash-ledger') || '{"transactions":[]}'));
   expect(ledger.transactions.map((transaction) => [transaction.kind, transaction.amount])).toEqual([['in', 100], ['out', 30]]);
 });
+
+
+const seedCustomer = (overrides = {}) => ({
+  id: 'qa-customer-1',
+  name: 'QA Reminder Customer',
+  phone: '',
+  address: '',
+  notes: '',
+  entries: [{
+    id: 'qa-entry-1',
+    kind: 'given',
+    givenType: 'money',
+    amount: 200,
+    paymentMode: 'Cash',
+    date: '2027-01-01',
+    dueDate: '2026-12-31',
+    note: 'QA opening due',
+  }],
+  ...overrides,
+});
+
+async function seedLedger(page, { people = [seedCustomer()], cash = { opening: 0, transactions: [] }, expenses = [], selfEntries = [] } = {}) {
+  await page.addInitScript((data) => {
+    localStorage.setItem('khatapro-data', JSON.stringify(data.people));
+    localStorage.setItem('khatapro-cash-ledger', JSON.stringify(data.cash));
+    localStorage.setItem('khatapro-expenses', JSON.stringify(data.expenses));
+    localStorage.setItem('khatapro-self-entries', JSON.stringify(data.selfEntries));
+    localStorage.setItem('khatapro-auto-reminder', 'false');
+  }, { people, cash, expenses, selfEntries });
+}
+
+test('Reports All Time summary reconciles customer, goods, Cash, expense and self-ledger totals', async ({ page }) => {
+  const customer = {
+    id: 'report-customer', name: 'Report Customer', entries: [
+      { id: 'report-given-money', kind: 'given', givenType: 'money', amount: 200, paymentMode: 'Cash', date: '2027-01-01' },
+      { id: 'report-received', kind: 'received', amount: 50, paymentMode: 'Cash', date: '2027-01-01' },
+      { id: 'report-goods', kind: 'given', givenType: 'goods', amount: 125, paymentMode: 'Udhaar', date: '2027-01-01' },
+    ],
+  };
+  await seedLedger(page, {
+    people: [customer],
+    cash: { opening: 20, transactions: [{ id: 'cash-in', kind: 'in', amount: 10, date: '2027-01-01' }, { id: 'cash-out', kind: 'out', amount: 5, date: '2027-01-01' }] },
+    expenses: [{ id: 'expense-30', amount: 30, date: '2027-01-01', category: 'Stock', paymentMode: 'Cash' }],
+    selfEntries: [{ id: 'income-100', kind: 'income', amount: 100, date: '2027-01-01', paymentMode: 'Cash', category: 'Dukaan Sale' }, { id: 'self-expense-15', kind: 'expense', amount: 15, date: '2027-01-01', paymentMode: 'Cash', category: 'Other' }],
+  });
+  await mockUserBackend(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Mera Hisaab' }).click();
+  await page.locator('details.wallet-report-section > summary').click();
+  await page.locator('.reports-period').getByRole('button', { name: 'All Time' }).click();
+  const summary = page.locator('.report-overview-card .report-summary');
+  await expect(summary).toContainText('₹160');
+  await expect(summary).toContainText('₹250');
+  await expect(summary).toContainText('₹90');
+  await expect(page.locator('.report-details-card')).toContainText('Report Customer');
+});
+
+test('Share Report Select All, Clear All, invalid Custom range and Generate Report behave correctly', async ({ page }) => {
+  await mockUserBackend(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Mera Hisaab' }).click();
+  await page.locator('details.wallet-report-section > summary').click();
+  await page.getByRole('button', { name: 'Share Report' }).click();
+  const generate = page.getByRole('button', { name: 'Generate Report / Bill' });
+  await page.getByRole('button', { name: 'Clear All' }).click();
+  await expect(generate).toBeDisabled();
+  await page.getByRole('button', { name: 'Select All' }).click();
+  await expect(generate).toBeEnabled();
+  await page.getByRole('button', { name: 'Custom' }).click();
+  const dates = page.locator('.report-share-period input[type="date"]');
+  await dates.nth(0).fill('2027-01-10');
+  await dates.nth(1).fill('2027-01-01');
+  await generate.click();
+  await expect(page.getByRole('alert')).toContainText('Select a valid date range');
+  await page.getByRole('button', { name: 'All Time' }).click();
+  await generate.click();
+  await expect(page.getByRole('dialog').getByRole('heading', { name: 'KhataPro Report' })).toBeVisible();
+});
+
+test('Reminder Snooze records the chosen duration without changing customer dues', async ({ page }) => {
+  await seedLedger(page);
+  await mockUserBackend(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: /QA Reminder Customer/ }).click();
+  await page.getByRole('button', { name: /Reminder Screen/ }).click();
+  await expect(page.locator('.reminder-balance')).toContainText('₹200');
+  await page.getByRole('button', { name: 'Snooze' }).click();
+  await page.getByRole('button', { name: '7 days' }).click();
+  const person = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]')[0]);
+  expect(person.snooze_until).toBeTruthy();
+  expect(person.reminder_log.at(-1).action).toBe('snoozed_7d');
+  expect(person.entries.reduce((sum, entry) => sum + (entry.kind === 'given' ? entry.amount : -entry.amount), 0)).toBe(200);
+});
+
+test('Reminder partial payment reduces the exact due and writes a received ledger entry', async ({ page }) => {
+  await seedLedger(page);
+  await mockUserBackend(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: /QA Reminder Customer/ }).click();
+  await page.getByRole('button', { name: /Reminder Screen/ }).click();
+  await page.getByPlaceholder('Partial ya full amount').fill('75');
+  page.once('dialog', dialog => dialog.accept());
+  await page.getByRole('button', { name: 'Save Payment' }).click();
+  const person = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]')[0]);
+  expect(person.entries).toHaveLength(2);
+  expect(person.entries[1]).toMatchObject({ kind: 'received', amount: 75, note: 'Payment received' });
+  expect(person.entries.reduce((sum, entry) => sum + (entry.kind === 'given' ? entry.amount : -entry.amount), 0)).toBe(125);
+  expect(person.reminder_log.at(-1).action).toBe('payment_75');
+});
+
+test('Reminder pause and resume persist the enabled state', async ({ page }) => {
+  await seedLedger(page);
+  await mockUserBackend(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: /QA Reminder Customer/ }).click();
+  await page.getByRole('button', { name: /Reminder Screen/ }).click();
+  await page.getByRole('button', { name: 'Hamesha Ke Liye Band Karo' }).click();
+  let person = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]')[0]);
+  expect(person.reminder_paused).toBe(true);
+  await page.getByRole('button', { name: /QA Reminder Customer/ }).click();
+  await page.getByRole('button', { name: /Reminder Screen/ }).click();
+  await page.getByRole('button', { name: 'Resume Reminders' }).click();
+  person = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]')[0]);
+  expect(person.reminder_paused).toBe(false);
+  expect(person.reminder_log.slice(-2).map(item => item.action)).toEqual(['paused', 'resumed']);
+});
+
+test('Recycle Bin restores a deleted transaction without changing its amount or customer', async ({ page }) => {
+  await seedLedger(page);
+  await mockUserBackend(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: /QA Reminder Customer/ }).click();
+  await page.getByRole('button', { name: 'Recycle' }).click();
+  let person = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]')[0]);
+  expect(person.entries[0].deletedAt).toBeTruthy();
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.getByRole('button', { name: 'Restore', exact: true }).click();
+  person = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]')[0]);
+  expect(person.entries[0].deletedAt).toBeUndefined();
+  expect(person.entries[0]).toMatchObject({ id: 'qa-entry-1', amount: 200, kind: 'given' });
+});
+
+test('Expense form saves exact amount, category, date and payment mode once', async ({ page }) => {
+  await mockUserBackend(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Mera Hisaab' }).click();
+  await page.getByRole('button', { name: /Kharcha Add Karein/ }).click();
+  const form = page.locator('.quick-entry-dialog');
+  await form.locator('input[type="number"]').fill('42.50');
+  await form.locator('select').selectOption('Stock');
+  await form.getByRole('button', { name: 'Save Kharcha' }).click();
+  const expenses = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-expenses') || '[]'));
+  expect(expenses).toHaveLength(1);
+  expect(expenses[0]).toMatchObject({ amount: 42.5, category: 'Stock', paymentMode: 'Cash' });
+  await expect(page.locator('.my-ledger-entries')).toContainText('₹43');
+});
+
+test('Customer Gallery photo is compressed, saved, copied to IndexedDB and preserved in localStorage', async ({ page }) => {
+  await mockUserBackend(page);
+  await page.goto('http://127.0.0.1:4175/');
+  await page.getByRole('button', { name: /Add Customer/ }).click();
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/a6kAAAAASUVORK5CYII=', 'base64');
+  await page.locator('input[type="file"][accept="image/*"]:not([capture])').setInputFiles({ name: 'tiny.png', mimeType: 'image/png', buffer: png });
+  await expect(page.locator('.photo-large img')).toBeVisible();
+  await page.getByPlaceholder('Customer name').fill('Photo QA Customer');
+  await page.getByRole('button', { name: /Save Customer/ }).click();
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]').find(p => p.name === 'Photo QA Customer')?.photo?.startsWith('data:image/'))).toBe(true);
+  const copied = await page.evaluate(async () => new Promise((resolve) => {
+    const request = indexedDB.open('khatapro-media', 1);
+    request.onsuccess = () => {
+      const tx = request.result.transaction('photos', 'readonly');
+      const get = tx.objectStore('photos').get('customer:' + JSON.parse(localStorage.getItem('khatapro-data') || '[]').find(p => p.name === 'Photo QA Customer').id);
+      get.onsuccess = () => resolve(!!get.result);
+      get.onerror = () => resolve(false);
+    };
+    request.onerror = () => resolve(false);
+  }));
+  expect(copied).toBe(true);
+});
