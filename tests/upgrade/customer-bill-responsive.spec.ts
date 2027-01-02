@@ -9,8 +9,19 @@ const output = process.env.BILL_CAPTURE_DIR || 'artifacts/customer-bill';
 const customerName = 'Shree-Mahalakshmi-Trading-and-Wholesale-Customer-Name-That-Must-Wrap-Without-Hiding-Any-Characters-ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const longNote = 'Customer requested a detailed written explanation for this transaction including product names, delivery information, payment reference, and a complete note that must wrap naturally onto additional lines without truncation or ellipsis.';
 
-async function mockBackend(page) {
-  await page.addInitScript(() => { Object.defineProperty(navigator, 'share', { configurable: true, value: undefined }); Object.defineProperty(navigator, 'canShare', { configurable: true, value: undefined }); });
+async function mockBackend(page, shareSupported = false) {
+  await page.addInitScript((supported) => {
+    if (supported) {
+      window.__sharePayload = null;
+      Object.defineProperty(navigator, 'canShare', { configurable: true, value: data => !!data?.files?.length });
+      Object.defineProperty(navigator, 'share', { configurable: true, value: async data => {
+        window.__sharePayload = { title: data.title, text: data.text, fileCount: data.files?.length || 0, fileName: data.files?.[0]?.name, fileType: data.files?.[0]?.type };
+      } });
+    } else {
+      Object.defineProperty(navigator, 'share', { configurable: true, value: undefined });
+      Object.defineProperty(navigator, 'canShare', { configurable: true, value: undefined });
+    }
+  }, shareSupported);
   await page.route('**/functions/v1/khatapro-control**', async route => {
     const url = new URL(route.request().url());
     if (url.searchParams.get('action') === 'config') {
@@ -356,13 +367,8 @@ for (const width of [320, 360, 412]) {
 
 test('Customer Bill share sends image and balance/app-link caption directly when file sharing is supported', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 852 });
-  await mockBackend(page);
+  await mockBackend(page, true);
   await page.addInitScript(() => {
-    window.__sharePayload = null;
-    Object.defineProperty(navigator, 'canShare', { configurable: true, value: data => !!data?.files?.length });
-    Object.defineProperty(navigator, 'share', { configurable: true, value: async data => {
-      window.__sharePayload = { title: data.title, text: data.text, fileCount: data.files?.length || 0, fileName: data.files?.[0]?.name, fileType: data.files?.[0]?.type };
-    } });
     localStorage.setItem('khatapro-data', JSON.stringify([{ id: 'direct-share-customer', name: 'Direct Share Customer', phone: '9876543210', entries: [
       { id: 'direct-share-entry', kind: 'given', givenType: 'money', amount: 250, date: '2027-01-02', note: 'Direct share test' }
     ] }]));
