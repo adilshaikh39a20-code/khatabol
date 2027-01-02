@@ -6049,3 +6049,7 @@ body {
 
 .customer-bill-footer{margin:12px 2px 4px;padding-top:10px;border-top:1px solid #e1e8df;color:#586154;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
 .customer-bill-footer a{color:#1b5e20;text-decoration:underline;overflow-wrap:anywhere}
+
+.customer-bill-header .customer-bill-identity-label{margin:6px 0 1px;color:#1b5e20;font-weight:750}
+.customer-bill-header .customer-bill-customer-name{margin:1px 0 5px;font-size:15px;font-weight:750;unicode-bidi:isolate}
+.customer-bill-header .customer-bill-merchant-name{unicode-bidi:isolate}
