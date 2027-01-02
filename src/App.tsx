@@ -13,7 +13,7 @@ import locales from './locales.json';
 import {BookOpen,Plus,Search,UserRound,Settings,ArrowDownLeft,ArrowUpRight,Download,Upload,Check,Camera,MapPin,Phone,FileText,Edit3,MessageCircle,Copy,QrCode,UserPlus,Wallet,TrendingUp,ReceiptText,Bell,Trash2,HandHeart,Store,Share2} from 'lucide-react';
 import {calculateLedgerBalances,isGoodsGiven,customerBalance,isDateInPeriod,sumExpensesForPeriod,calculateReportTotals,calculateMonthTotals,normalizePartialPayment,mergeCustomerPeople,calculateShareReportTotals} from './ledger.mjs';
 import {mirrorPeoplePhotos} from './photo-store.mjs';
-import {buildCustomerBillModel,formatCustomerBillText,KHATAPRO_APP_FOOTER,KHATAPRO_APP_LINK} from './customer-bill.mjs';
+import {buildCustomerBillModel,formatCustomerBillText,KHATAPRO_APP_LINK} from './customer-bill.mjs';
 import {loadPeople,loadCash,loadExpenses,loadSelfEntries,loadOpeningOnline,isStorageKeyBlocked,getRecoverySnapshots} from './data-safety.mjs';
 type Entry={id:string;kind:'given'|'received';givenType?:'goods'|'money';amount:number;note:string;date:string;createdAt?:string;category?:string;photo?:string;paymentMode?:'Cash'|'UPI'|'Card'|'Bank'|'Udhaar';dueDate?:string;isPartial?:boolean;deletedAt?:string};
 
