@@ -1052,3 +1052,74 @@ test('Customer Gallery photo is compressed, saved, copied to IndexedDB and prese
   }));
   expect(copied).toBe(true);
 });
+
+
+test('Customer Bill screen, WhatsApp text, image and PDF use the full same ledger for due, clear and advance', async ({ page }) => {
+  const due = seedCustomer({ id: 'bill-due', name: 'Bill Due', entries: [
+    { id: 'due-1', kind: 'given', givenType: 'money', amount: 100, paymentMode: 'Cash', date: '2027-01-01', note: 'First credit' },
+    { id: 'due-2', kind: 'received', amount: 25, paymentMode: 'Cash', date: '2027-01-02', note: 'Partial jama' },
+    { id: 'due-deleted', kind: 'given', amount: 500, paymentMode: 'Cash', date: '2027-01-03', note: 'Deleted row', deletedAt: '2027-01-04T00:00:00.000Z' },
+  ] });
+  const clear = seedCustomer({ id: 'bill-clear', name: 'Bill Clear', entries: [
+    { id: 'clear-1', kind: 'given', amount: 50, paymentMode: 'Cash', date: '2027-01-01', note: 'Credit' },
+    { id: 'clear-2', kind: 'received', amount: 50, paymentMode: 'Cash', date: '2027-01-02', note: 'Paid' },
+  ] });
+  const advance = seedCustomer({ id: 'bill-advance', name: 'Bill Advance', entries: [
+    { id: 'advance-1', kind: 'received', amount: 75, paymentMode: 'Cash', date: '2027-01-01', note: 'Extra payment' },
+  ] });
+  await seedLedger(page, { people: [due, clear, advance] });
+  await page.addInitScript(() => {
+    localStorage.setItem('khatapro-upi-id', 'shop@okaxis');
+    localStorage.setItem('khatapro-upi-name', 'QA Shop');
+    (window as any).__shareCalls = [];
+    (window as any).__printedHtml = '';
+    Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => true });
+    Object.defineProperty(navigator, 'share', { configurable: true, value: async (data: any) => { (window as any).__shareCalls.push(data); } });
+    window.open = (() => ({ document: {
+      write: (html: string) => { (window as any).__printedHtml = html; },
+      close: () => {},
+    } })) as any;
+  });
+  await mockUserBackend(page);
+  await page.goto('/');
+
+  await page.getByRole('button', { name: /Bill Due/ }).click();
+  await page.getByRole('button', { name: 'Share Bill' }).click();
+  const dueBill = page.getByRole('dialog', { name: 'Customer Bill' });
+  await expect(dueBill).toBeVisible();
+  await expect(dueBill.locator('.customer-bill-row')).toHaveCount(3);
+  await expect(dueBill).toContainText('First credit');
+  await expect(dueBill).toContainText('Partial jama');
+  await expect(dueBill).not.toContainText('Deleted row');
+  await expect(dueBill).toContainText('Baaki');
+  await expect(dueBill.locator('.customer-bill-qr')).toBeVisible();
+  const rowDates = await dueBill.locator('.customer-bill-row:not(.customer-bill-row-head) span:first-child').allTextContents();
+  expect(rowDates).toEqual(['2027-01-01', '2027-01-02']);
+  await dueBill.getByRole('button', { name: 'WhatsApp Share' }).click();
+  await expect.poll(() => page.evaluate(() => (window as any).__shareCalls.length)).toBe(1);
+  const sharedText = await page.evaluate(() => (window as any).__shareCalls[0].text);
+  expect(sharedText).toContain('First credit');
+  expect(sharedText).toContain('Partial jama');
+  expect(sharedText).toContain('Total Udhaar');
+  expect(sharedText).toContain('Total Jama');
+  expect(sharedText).toContain('Baaki');
+  await dueBill.getByRole('button', { name: 'PDF / Print' }).click();
+  const printed = await page.evaluate(() => (window as any).__printedHtml);
+  expect(printed).toContain('First credit');
+  expect(printed).toContain('Partial jama');
+  expect(printed).toContain('Scan to Pay');
+  await dueBill.locator('.report-share-overlay').click({ position: { x: 2, y: 2 } });
+
+  await page.getByRole('button', { name: /Bill Clear/ }).click();
+  await page.getByRole('button', { name: 'Share Bill' }).click();
+  const clearBill = page.getByRole('dialog', { name: 'Customer Bill' });
+  await expect(clearBill).toContainText('Hisaab Clear');
+  await expect(clearBill.locator('.customer-bill-qr')).toHaveCount(0);
+  await clearBill.locator('.report-share-overlay').click({ position: { x: 2, y: 2 } });
+
+  await page.getByRole('button', { name: /Bill Advance/ }).click();
+  await page.getByRole('button', { name: 'Share Bill' }).click();
+  const advanceBill = page.getByRole('dialog', { name: 'Customer Bill' });
+  await expect(advanceBill).toContainText('Customer ka advance');
+  await expect(advanceBill.locator('.customer-bill-qr')).toHaveCount(0);
+});
