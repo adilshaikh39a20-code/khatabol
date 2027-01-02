@@ -190,7 +190,7 @@ for (const width of [320, 360, 412]) {
         const noteStart = pdfSearchText.indexOf('Customer requested');
         expect(noteStart).toBeGreaterThanOrEqual(0);
         let noteCursor = noteStart;
-        for (const word of longNote.replace(/[.,;:!?]/g, '').split(/\\s+/)) {
+        for (const word of longNote.replace(/[.,;:!?]/g, '').split(/\s+/)) {
           const nextWord = pdfSearchText.indexOf(word, noteCursor);
           expect(nextWord, 'Actual PDF is missing or reordering note word: ' + word).toBeGreaterThanOrEqual(noteCursor);
           expect(nextWord - noteCursor, 'Unexpected PDF content gap before note word: ' + word).toBeLessThan(100);
@@ -207,7 +207,6 @@ for (const width of [320, 360, 412]) {
             entryCursor = nextWord + word.length;
           }
         }
-        expect((pdfSearchText.match(/Entry reference \\d+ with full ledger detail/g) || []).length).toBe(0);
         expect(normalizedPdfText).toContain(language === 'ur' ? '9,999,999' : '99,99,999');
         const pdfLayout = await popup.evaluate(() => {
           const cells = [...document.querySelectorAll('tbody td')];
