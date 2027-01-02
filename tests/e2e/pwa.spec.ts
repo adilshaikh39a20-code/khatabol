@@ -781,6 +781,91 @@ test('Backup reminder Later, WhatsApp backup share and both Share App buttons wo
   await expect.poll(() => page.evaluate(() => (window as any).__shareCalls.length)).toBe(3);
 });
 
+test('Customer list Show 100 more customers reveals the remaining customers', async ({ page }) => {
+  const people = Array.from({ length: 105 }, (_, index) => ({ id: 'bulk-' + index, name: 'Bulk Customer ' + index, phone: '', entries: [] }));
+  await page.addInitScript((rows) => localStorage.setItem('khatapro-data', JSON.stringify(rows)), people);
+  await mockUserBackend(page);
+  await page.goto('/');
+  await expect(page.locator('button.person')).toHaveCount(100);
+  await page.getByRole('button', { name: /Show 100 more customers|Aur 100 customers dekhein/ }).click();
+  await expect(page.locator('button.person')).toHaveCount(105);
+  await expect(page.getByRole('button', { name: /Bulk Customer 104/ })).toBeVisible();
+});
+
+test('Quick customer picker changes customer, selects Liya payment and saves to the chosen customer', async ({ page }) => {
+  const first = seedCustomer({ id: 'quick-first', name: 'Quick First' });
+  const second = seedCustomer({ id: 'quick-second', name: 'Quick Second', entries: [] });
+  await seedLedger(page, { people: [first, second] });
+  await mockUserBackend(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: /Quick First/ }).click();
+  await page.getByRole('button', { name: 'Add Entry' }).click();
+  await page.getByRole('button', { name: 'Change' }).click();
+  const picker = page.locator('.quick-customer-screen');
+  await picker.getByRole('button', { name: 'Liya / Payment' }).click();
+  await picker.getByRole('button', { name: /Quick Second/ }).click();
+  const form = page.locator('.new-entry-screen');
+  await expect(form.locator('.entry-kind-toggle button').nth(1)).toHaveClass(/on/);
+  await form.locator('input[type="number"]').fill('35');
+  await form.getByRole('button', { name: 'Save / Add Entry' }).click();
+  const people = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]'));
+  expect(people.find(person => person.id === 'quick-second').entries.at(-1)).toMatchObject({ kind: 'received', amount: 35 });
+  expect(people.find(person => person.id === 'quick-first').entries).toHaveLength(1);
+});
+
+test('Quick customer picker Naya Customer add karein opens and saves a new customer', async ({ page }) => {
+  await seedLedger(page);
+  await mockUserBackend(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: /QA Reminder Customer/ }).click();
+  await page.getByRole('button', { name: 'Add Entry' }).click();
+  await page.getByRole('button', { name: 'Change' }).click();
+  await page.locator('.quick-customer-screen').getByRole('button', { name: 'Naya Customer add karein' }).click();
+  await page.getByPlaceholder('Customer name').fill('Quick Added Customer');
+  await page.getByRole('button', { name: /Save Customer/ }).click();
+  const people = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]'));
+  expect(people.find(person => person.name === 'Quick Added Customer')).toBeTruthy();
+});
+
+test('Customer camera picker, Remove photo and current-location action update only the form fields', async ({ page, context }) => {
+  await context.grantPermissions(['geolocation']);
+  await context.setGeolocation({ latitude: 19.076, longitude: 72.8777 });
+  await mockUserBackend(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: /Add Customer/ }).click();
+  await page.getByRole('button', { name: 'Set Current Location' }).click();
+  await expect(page.locator('textarea').first()).toContainText('GPS 19.07600, 72.87770');
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/a6kAAAAASUVORK5CYII=', 'base64');
+  const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.getByRole('button', { name: 'Camera' }).click()]);
+  await chooser.setFiles({ name: 'camera-qa.png', mimeType: 'image/png', buffer: png });
+  await expect(page.locator('.photo-large img')).toBeVisible();
+  await page.getByRole('button', { name: 'Remove photo' }).click();
+  await expect(page.locator('.photo-large img')).toHaveCount(0);
+  await page.getByPlaceholder('Customer name').fill('Location QA Customer');
+  await page.getByRole('button', { name: /Save Customer/ }).click();
+  const person = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]').find(p => p.name === 'Location QA Customer'));
+  expect(person.address).toContain('GPS 19.07600, 72.87770');
+  expect(person.photo).toBeUndefined();
+});
+
+test('Entry Camera / Gallery photo is saved on the correct ledger entry', async ({ page }) => {
+  await seedLedger(page);
+  await mockUserBackend(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: /QA Reminder Customer/ }).click();
+  await page.getByRole('button', { name: 'Add Entry' }).click();
+  const form = page.locator('.new-entry-screen');
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/a6kAAAAASUVORK5CYII=', 'base64');
+  const [chooser] = await Promise.all([page.waitForEvent('filechooser'), form.getByRole('button', { name: 'Camera / Gallery' }).click()]);
+  await chooser.setFiles({ name: 'entry-slip.png', mimeType: 'image/png', buffer: png });
+  await expect(form.locator('.reminder-slip')).toBeVisible();
+  await form.locator('input[type="number"]').fill('25');
+  await form.getByRole('button', { name: 'Save / Add Entry' }).click();
+  const person = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]')[0]);
+  expect(person.entries.at(-1).photo).toMatch(/^data:image\//);
+  expect(person.entries.at(-1)).toMatchObject({ kind: 'given', amount: 25 });
+});
+
 test('Customer Gallery photo is compressed, saved, copied to IndexedDB and preserved in localStorage', async ({ page }) => {
   await mockUserBackend(page);
   await page.goto('http://127.0.0.1:4175/');
