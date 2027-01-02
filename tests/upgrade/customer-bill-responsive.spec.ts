@@ -219,7 +219,7 @@ for (const width of [320, 360, 412]) {
     await expect(modal.locator('.customer-bill-totals h3')).toContainText('10');
     const suffix = 'phone-' + width;
     await page.screenshot({ path: path.join(output, mode + '-' + suffix + '-top.png'), fullPage: true });
-    await modal.evaluate(el => { el.scrollTop = el.scrollHeight; });
+    await modal.locator('.customer-bill-ledger').evaluate(el => { el.scrollTop = el.scrollHeight; });
     await page.waitForTimeout(150);
     await page.screenshot({ path: path.join(output, mode + '-' + suffix + '-scrolled.png'), fullPage: true });
     const imageDownloadPromise = page.waitForEvent('download');
@@ -251,9 +251,10 @@ for (const width of [320, 360, 412]) {
         buttonRects: buttons.map(rect),
         titleRect: rect(el.querySelector('.report-share-head h2')),
         qrRect: qr ? rect(qr) : null,
-        modalScrollHeight: el.scrollHeight,
-        modalClientHeight: el.clientHeight,
-        modalScrollTop: el.scrollTop,
+        ledgerScrollHeight: el.querySelector('.customer-bill-ledger').scrollHeight,
+        ledgerClientHeight: el.querySelector('.customer-bill-ledger').clientHeight,
+        ledgerScrollTop: el.querySelector('.customer-bill-ledger').scrollTop,
+        actionBarBottom: el.querySelector('.customer-bill-action-bar').getBoundingClientRect().bottom,
       };
     });
     if (mode === 'after') {
@@ -263,8 +264,9 @@ for (const width of [320, 360, 412]) {
       expect(layout.qrComplete, JSON.stringify(layout)).toBe(true);
       expect(layout.rowCount).toBe(2);
       expect(layout.dataLabels).toHaveLength(8);
-      expect(layout.modalScrollHeight).toBeGreaterThan(layout.modalClientHeight);
-      expect(layout.modalScrollTop).toBeGreaterThan(0);
+      expect(layout.ledgerScrollHeight).toBeGreaterThan(layout.ledgerClientHeight);
+      expect(layout.ledgerScrollTop).toBeGreaterThan(0);
+      expect(layout.actionBarBottom).toBeLessThanOrEqual(852);
       expect(layout.buttonRects.every(r => r.left >= 0 && r.right <= width + 1)).toBe(true);
     }
   });
