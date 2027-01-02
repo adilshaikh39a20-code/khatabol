@@ -726,6 +726,39 @@ test('Settings UPI setup saves, generates, downloads, shares, edits and removes 
   expect(await page.evaluate(() => localStorage.getItem('khatapro-upi-name'))).toBeNull();
 });
 
+test('Installed PWA opens Payment QR and Share Report QR after an offline reload', async ({ page, context }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('khatapro-upi-id', 'shop@okaxis');
+    localStorage.setItem('khatapro-upi-name', 'QA Shop');
+  });
+  await mockUserBackend(page);
+  await page.goto('/');
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.getByRole('button', { name: /Payment UPI \/ QR/ }).click();
+  await expect(page.locator('.payment-qr-large')).toBeVisible({ timeout: 15000 });
+  await expect(page.locator('.payment-qr-large')).toHaveAttribute('src', /data:image/);
+  await page.locator('.fullpage-modal-overlay').click({ position: { x: 4, y: 4 } });
+
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.locator('.offline-banner')).toBeVisible();
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.getByRole('button', { name: /Payment UPI \/ QR/ }).click();
+  await expect(page.locator('.payment-qr-large')).toBeVisible({ timeout: 15000 });
+  await expect(page.locator('.payment-qr-large')).toHaveAttribute('src', /data:image/);
+  await page.locator('.fullpage-modal-overlay').click({ position: { x: 4, y: 4 } });
+
+  await page.getByRole('button', { name: 'Mera Hisaab' }).click();
+  await page.locator('details.wallet-report-section > summary').click();
+  await page.getByRole('button', { name: 'Share Report' }).click();
+  await page.getByRole('button', { name: 'Select All' }).click();
+  await page.getByRole('button', { name: 'Generate Report / Bill' }).click();
+  const reportQr = page.locator('.report-receipt-qr img[alt="UPI Payment QR"]');
+  await expect(reportQr).toBeVisible({ timeout: 15000 });
+  await expect(reportQr).toHaveAttribute('src', /data:image/);
+});
+
 test('Reminder Payment QR uses saved UPI details and includes the customer payment request', async ({ page }) => {
   await seedLedger(page);
   await page.addInitScript(() => {
