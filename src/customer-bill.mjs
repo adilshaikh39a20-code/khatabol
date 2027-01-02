@@ -39,7 +39,9 @@ export function buildCustomerBillModel(person, billNumber, billDate, merchant = 
     return {
       id: String(entry.id || ''),
       date: String(entry.date || ''),
-      detail: String(entry.note || (entry.givenType === 'goods' ? 'Maal udhaar' : isUdhaar ? 'Paise diye' : 'Jama')),
+      detail: String(entry.note || (entry.givenType === 'goods' ? 'Maal udhaar' : isUdhaar ? 'Paise diye' : 'Liya')),
+      detailIsDefault: !entry.note,
+      detailType: entry.givenType === 'goods' ? 'goods' : isUdhaar ? 'given' : 'received',
       direction: isUdhaar ? 'udhaar' : 'jama',
       amount: entry.amount,
       runningBalance,
@@ -68,9 +70,9 @@ export function buildCustomerBillModel(person, billNumber, billDate, merchant = 
 export function formatCustomerBillText(model, labels = {}) {
   const money = (value) => '₹' + Math.abs(value).toLocaleString(labels.numberLocale || 'en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const status = model.status === 'due'
-    ? (labels.dueLead || 'Aapko dene hain') + ' ' + money(model.finalBalance)
+    ? (labels.duePrefix || 'Aapko') + ' ' + money(model.finalBalance) + (labels.dueSuffix ? ' ' + labels.dueSuffix : '')
     : model.status === 'advance'
-      ? (labels.advanceLead || 'Aapka advance jama hai') + ' ' + money(model.finalBalance)
+      ? (labels.advancePrefix || 'Aapka') + ' ' + money(model.finalBalance) + (labels.advanceSuffix ? ' ' + labels.advanceSuffix : '')
       : (labels.clear || 'Hisaab Clear');
   const rowBalance = (row) => row.runningBalance < 0
     ? (labels.advance || 'Advance') + ' ' + money(row.runningBalance)
