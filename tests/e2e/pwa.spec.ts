@@ -807,7 +807,7 @@ test('Share Report WhatsApp, Copy, Save Image and Print actions perform their ou
   await page.getByRole('button', { name: 'Select All' }).click();
   await page.getByRole('button', { name: 'Generate Report / Bill' }).click();
   const actions = page.locator('.report-receipt-actions');
-  await actions.getByRole('button', { name: 'WhatsApp Share' }).click();
+  await actions.getByRole('button', { name: 'Share Bill' }).click();
   await expect.poll(() => page.evaluate(() => (window as any).__shareCalls.length)).toBe(1);
   await actions.getByRole('button', { name: 'Copy as Text' }).click();
   await expect.poll(() => page.evaluate(() => (window as any).__copiedText.length)).toBeGreaterThan(20);
@@ -839,7 +839,7 @@ test('Customer statement and bill share actions include the customer and create 
   await page.getByRole('button', { name: 'Share Bill' }).click();
   const bill = page.getByRole('dialog', { name: 'Customer Bill' });
   await expect(bill).toBeVisible();
-  await bill.getByRole('button', { name: 'WhatsApp Share' }).click();
+  await bill.getByRole('button', { name: 'Share Bill' }).click();
   await expect.poll(() => page.evaluate(() => (window as any).__shareCalls.length)).toBe(2);
   const billShare = await page.evaluate(() => (window as any).__shareCalls[1]);
   expect(billShare.text).toContain('KhataPro free me use karein: https://khatabol-zfvx.onrender.com');
@@ -1111,7 +1111,7 @@ test('Customer Bill screen, WhatsApp text, image and PDF use the full same ledge
   await expect(dueBill.locator('.customer-bill-qr')).toBeVisible();
   const rowDates = await dueBill.locator('.customer-bill-row:not(.customer-bill-row-head) span:first-child').allTextContents();
   expect(rowDates).toEqual(['2027-01-01', '2027-01-02']);
-  await dueBill.getByRole('button', { name: 'WhatsApp Share' }).click();
+  await dueBill.getByRole('button', { name: 'Share Bill' }).click();
   await expect.poll(() => page.evaluate(() => (window as any).__shareCalls.length)).toBe(1);
   const sharedText = await page.evaluate(() => (window as any).__shareCalls[0].text);
   expect(sharedText).toContain('First credit');
@@ -1154,7 +1154,7 @@ test('Customer Bill screen, WhatsApp text, image and PDF use the full same ledge
   await expect(longBill.locator('.customer-bill-preview img')).toHaveCount(0);
   await expect(longBill.locator('.customer-bill-action-bar button')).toHaveCount(3);
   await expect(longBill).toContainText('Long entry 119');
-  await longBill.getByRole('button', { name: 'WhatsApp Share' }).click();
+  await longBill.getByRole('button', { name: 'Share Bill' }).click();
   await expect.poll(() => page.evaluate(() => (window as any).__shareCalls.length)).toBe(2);
   expect(await page.evaluate(() => (window as any).__shareCalls[1].text)).toContain('Long entry 119');
   expect(await page.evaluate(() => (window as any).__shareCalls[1].files.length)).toBe(2);
