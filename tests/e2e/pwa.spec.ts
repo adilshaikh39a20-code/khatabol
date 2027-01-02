@@ -506,6 +506,111 @@ test('Expense form saves exact amount, category, date and payment mode once', as
   await expect(page.locator('.my-ledger-entries')).toContainText('₹42.5');
 });
 
+test('User PWA self-ledger entry menu edits and deletes the selected income safely', async ({ page }) => {
+  await mockUserBackend(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Mera Hisaab' }).click();
+  await page.getByRole('button', { name: /Kamai Add Karein/ }).click();
+  const income = page.locator('.report-income-dialog');
+  await income.locator('input[type="number"]').fill('100');
+  await income.getByRole('button', { name: 'Save Kamai' }).click();
+  await expect(page.locator('.my-ledger-entry-row')).toHaveCount(1);
+  await page.locator('.my-ledger-entry-menu-trigger').click();
+  await page.getByRole('menuitem', { name: 'Edit' }).click();
+  await page.locator('.report-income-dialog input[type="number"]').fill('125');
+  await page.locator('.report-income-dialog').getByRole('button', { name: 'Save Kamai' }).click();
+  let entries = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-self-entries') || '[]'));
+  expect(entries).toHaveLength(1);
+  expect(entries[0].amount).toBe(125);
+  await page.locator('.my-ledger-entry-menu-trigger').click();
+  page.once('dialog', dialog => dialog.accept());
+  await page.getByRole('menuitem', { name: 'Delete' }).click();
+  await expect(page.locator('.my-ledger-entry-row')).toHaveCount(0);
+  entries = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-self-entries') || '[]'));
+  expect(entries).toHaveLength(0);
+});
+
+test('Cash and expense amount/date/category shortcuts save the exact selected values', async ({ page }) => {
+  await mockUserBackend(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Mera Hisaab' }).click();
+  const yesterday = await page.evaluate(() => {
+    const d = new Date(); d.setDate(d.getDate() - 1);
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  });
+  await page.getByRole('button', { name: /Cash Balance/ }).click();
+  const cash = page.locator('.quick-entry-dialog');
+  await cash.locator('.amount-chips').getByRole('button', { name: '₹500' }).click();
+  await cash.getByRole('button', { name: 'Yesterday' }).click();
+  await cash.getByRole('button', { name: 'Save Cash Entry' }).click();
+  const cashLedger = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-cash-ledger') || '{"transactions":[]}'));
+  expect(cashLedger.transactions).toHaveLength(1);
+  expect(cashLedger.transactions[0]).toMatchObject({ amount: 500, date: yesterday, kind: 'in' });
+
+  await page.getByRole('button', { name: /Kharcha Add Karein/ }).click();
+  let expense = page.locator('.quick-entry-dialog');
+  await expense.locator('.amount-chips').getByRole('button', { name: '₹200' }).click();
+  await expense.getByRole('button', { name: 'Bus / Auto' }).click();
+  await expense.getByRole('button', { name: 'Yesterday' }).click();
+  await expense.getByRole('button', { name: 'Save Kharcha' }).click();
+  let expenses = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-expenses') || '[]'));
+  expect(expenses[0]).toMatchObject({ amount: 200, category: 'Bus / Auto', date: yesterday });
+
+  await page.getByRole('button', { name: /Kharcha Add Karein/ }).click();
+  expense = page.locator('.quick-entry-dialog');
+  await expense.locator('input[placeholder="Add custom category"]').fill('QA Custom');
+  await expense.getByRole('button', { name: 'Add', exact: true }).click();
+  await expense.locator('input[type="number"]').fill('35');
+  await expense.getByRole('button', { name: 'Save Kharcha' }).click();
+  expenses = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-expenses') || '[]'));
+  expect(expenses).toHaveLength(2);
+  expect(expenses[1]).toMatchObject({ amount: 35, category: 'QA Custom' });
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-expense-categories') || '[]'))).toContain('QA Custom');
+});
+
+test('Customer ledger received and money-given actions persist distinct payment modes and edit entry', async ({ page }) => {
+  await seedLedger(page);
+  await mockUserBackend(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: /QA Reminder Customer/ }).click();
+  await page.getByRole('button', { name: 'Add Entry' }).click();
+  const form = page.locator('.new-entry-screen');
+  await form.locator('.entry-kind-toggle').getByRole('button', { name: /Liya/ }).click();
+  await form.locator('input[type="number"]').fill('50');
+  await form.getByRole('button', { name: 'Save / Add Entry' }).click();
+  let person = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]')[0]);
+  expect(person.entries.at(-1)).toMatchObject({ kind: 'received', amount: 50 });
+
+  await page.getByRole('button', { name: 'Add Entry' }).click();
+  const moneyForm = page.locator('.new-entry-screen');
+  await moneyForm.locator('.entry-kind-toggle').getByRole('button', { name: /Diya/ }).click();
+  await moneyForm.getByRole('button', { name: 'Paise diye' }).click();
+  await moneyForm.locator('input[type="number"]').fill('60');
+  await moneyForm.locator('select').selectOption('Bank');
+  await moneyForm.getByRole('button', { name: 'Save / Add Entry' }).click();
+  person = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]')[0]);
+  expect(person.entries.at(-1)).toMatchObject({ kind: 'given', givenType: 'money', amount: 60, paymentMode: 'Bank' });
+
+  await page.getByRole('button', { name: 'Edit', exact: true }).first().click();
+  const edit = page.locator('.new-entry-screen');
+  await edit.locator('input[type="number"]').fill('55');
+  await edit.getByRole('button', { name: 'Save / Add Entry' }).click();
+  person = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]')[0]);
+  expect(person.entries.find(entry => entry.id === 'qa-entry-1').amount).toBe(55);
+});
+
+test('Recycle Bin restores a deleted entry from the Settings list without changing source fields', async ({ page }) => {
+  const deleted = { ...seedCustomer(), entries: [{ ...seedCustomer().entries[0], deletedAt: '2027-01-01T00:00:00.000Z' }] };
+  await seedLedger(page, { people: [deleted] });
+  await mockUserBackend(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.getByRole('button', { name: 'Restore', exact: true }).click();
+  const person = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]')[0]);
+  expect(person.entries[0].deletedAt).toBeUndefined();
+  expect(person.entries[0]).toMatchObject({ id: 'qa-entry-1', amount: 200, kind: 'given' });
+});
+
 test('Customer Gallery photo is compressed, saved, copied to IndexedDB and preserved in localStorage', async ({ page }) => {
   await mockUserBackend(page);
   await page.goto('http://127.0.0.1:4175/');
