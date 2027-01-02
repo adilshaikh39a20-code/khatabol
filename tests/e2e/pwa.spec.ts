@@ -817,6 +817,41 @@ test('Share Report WhatsApp, Copy, Save Image and Print actions perform their ou
   expect(await page.evaluate(() => (window as any).__printCalled)).toBe(true);
 });
 
+test('Customer Bill language selector changes screen, share text and PDF independently of app language', async ({ page }) => {
+  await seedLedger(page, { people: [{ ...seedCustomer(), entries: [
+    { id: 'same-day-b', date: '2027-01-02', kind: 'given', amount: 20, note: 'Second saved entry', createdAt: '2027-01-02T10:02:00.000Z' },
+    { id: 'same-day-a', date: '2027-01-02', kind: 'given', amount: 10, note: 'First saved entry', createdAt: '2027-01-02T10:01:00.000Z' },
+  ] }] });
+  await page.addInitScript(() => {
+    localStorage.setItem('khatapro-language', 'hinglish');
+    localStorage.setItem('khatapro-upi-id', 'shop@okaxis');
+    (window as any).__shareCalls = [];
+    Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => true });
+    Object.defineProperty(navigator, 'share', { configurable: true, value: async (data: any) => { (window as any).__shareCalls.push(data); } });
+    window.open = (() => ({ document: { write: (html: string) => { (window as any).__printedHtml = html; }, close() {} }, focus() {}, print() {} })) as any;
+  });
+  await mockUserBackend(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: /QA Reminder Customer/ }).click();
+  await page.getByRole('button', { name: 'Share Bill' }).click();
+  const bill = page.getByRole('dialog', { name: 'Customer Bill' });
+  await expect(bill.getByRole('combobox', { name: 'Bill language' })).toHaveValue('hinglish');
+  let dates = await bill.locator('.customer-bill-row:not(.customer-bill-row-head) span:first-child').allTextContents();
+  expect(dates).toEqual(['2027-01-02', '2027-01-02']);
+  let details = await bill.locator('.customer-bill-row:not(.customer-bill-row-head) span:nth-child(2)').allTextContents();
+  expect(details).toEqual(['First saved entry', 'Second saved entry']);
+  await bill.getByRole('combobox', { name: 'Bill language' }).selectOption('en');
+  await expect(bill).toContainText('Shop:');
+  await expect(bill).toContainText('Customer:');
+  await bill.getByRole('button', { name: 'Share Bill' }).click();
+  await expect.poll(() => page.evaluate(() => (window as any).__shareCalls.length)).toBe(1);
+  expect((await page.evaluate(() => (window as any).__shareCalls[0].text)) as string).toContain('Shop:');
+  expect((await page.evaluate(() => (window as any).__shareCalls[0].text)) as string).toContain('https://khatabol-zfvx.onrender.com');
+  await bill.getByRole('button', { name: 'PDF / Print' }).click();
+  expect(await page.evaluate(() => (window as any).__printedHtml)).toContain('Shop:');
+  await page.locator('.report-share-overlay').click({ position: { x: 2, y: 2 } });
+});
+
 test('Customer statement and bill share actions include the customer and create downloadable bill image', async ({ page }) => {
   await seedLedger(page, { people: [{ ...seedCustomer(), phone: '9876543210' }] });
   await page.addInitScript(() => {
