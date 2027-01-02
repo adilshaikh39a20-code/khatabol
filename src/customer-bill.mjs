@@ -45,7 +45,7 @@ export function buildCustomerBillModel(person, billNumber, billDate) {
 }
 
 export function formatCustomerBillText(model, labels = {}) {
-  const money = (value) => '₹' + Math.abs(value).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const money = (value) => '₹' + Math.abs(value).toLocaleString(labels.numberLocale || 'en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const signedMoney = (value) => (value < 0 ? '−' : '') + money(value);
   const direction = (row) => row.direction === 'udhaar' ? (labels.udhaar || '+ Udhaar') : (labels.jama || '− Jama');
   const status = model.status === 'due'
