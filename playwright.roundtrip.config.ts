@@ -4,5 +4,5 @@ export default defineConfig({
  fullyParallel: false,
  retries: process.env.CI ? 1 : 0,
  reporter: 'list',
- use: { browserName: 'chromium', viewport: { width: 393, height: 852 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, trace: 'retain-on-failure' },
+ use: { baseURL: 'http://127.0.0.1:4176', browserName: 'chromium', viewport: { width: 393, height: 852 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, trace: 'retain-on-failure' },
 });
