@@ -70,7 +70,7 @@ for (const width of [320, 360, 412]) {
       await page.goto('/');
       await expect(page.locator('.app')).toHaveAttribute('dir', language === 'ur' ? 'rtl' : 'ltr');
       await page.locator('button.person').filter({ hasText: customerName }).first().click();
-      await page.getByRole('button', { name: /Share Bill/ }).click();
+      await page.locator('.customer-profile-history-head button').click();
       const modal = page.locator('.customer-bill-modal');
       await expect(modal).toBeVisible({ timeout: 15000 });
       await expect(modal.locator('.customer-bill-row:not(.customer-bill-row-head)')).toHaveCount(108);
