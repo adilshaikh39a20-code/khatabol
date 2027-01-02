@@ -13,6 +13,7 @@ import locales from './locales.json';
 import {BookOpen,Plus,Search,UserRound,Settings,ArrowDownLeft,ArrowUpRight,Download,Upload,Check,Camera,MapPin,Phone,FileText,Edit3,MessageCircle,Copy,QrCode,UserPlus,Wallet,TrendingUp,ReceiptText,Bell,Trash2,HandHeart,Store,Share2} from 'lucide-react';
 import {calculateLedgerBalances,isGoodsGiven,customerBalance,isDateInPeriod,sumExpensesForPeriod,calculateReportTotals,calculateMonthTotals,normalizePartialPayment,mergeCustomerPeople,calculateShareReportTotals} from './ledger.mjs';
 import {mirrorPeoplePhotos} from './photo-store.mjs';
+import {buildCustomerBillModel,formatCustomerBillText} from './customer-bill.mjs';
 import {loadPeople,loadCash,loadExpenses,loadSelfEntries,loadOpeningOnline,isStorageKeyBlocked,getRecoverySnapshots} from './data-safety.mjs';
 type Entry={id:string;kind:'given'|'received';givenType?:'goods'|'money';amount:number;note:string;date:string;category?:string;photo?:string;paymentMode?:'Cash'|'UPI'|'Card'|'Bank'|'Udhaar';dueDate?:string;isPartial?:boolean;deletedAt?:string};
 
@@ -121,7 +122,7 @@ export default function App(){
  const [upiName,setUpiName]=useState(()=>localStorage.getItem('khatapro-upi-name')||'');
  const [upiModal,setUpiModal]=useState(false),[upiSetupOpen,setUpiSetupOpen]=useState(false),[upiDraft,setUpiDraft]=useState(''),[upiNameDraft,setUpiNameDraft]=useState(''),[upiError,setUpiError]=useState('');
  const [paymentQrData,setPaymentQrData]=useState(''),[paymentQrLoading,setPaymentQrLoading]=useState(false);
- const [customerBillOpen,setCustomerBillOpen]=useState(false),[customerBillData,setCustomerBillData]=useState(''),[customerBillText,setCustomerBillText]=useState(''),[customerBillNumber,setCustomerBillNumber]=useState(''),[customerBillBusy,setCustomerBillBusy]=useState(false);
+ const [customerBillOpen,setCustomerBillOpen]=useState(false),[customerBillData,setCustomerBillData]=useState(''),[customerBillText,setCustomerBillText]=useState(''),[customerBillNumber,setCustomerBillNumber]=useState(''),[customerBillBusy,setCustomerBillBusy]=useState(false),[customerBillModel,setCustomerBillModel]=useState<any>(null),[customerBillQrData,setCustomerBillQrData]=useState('');
  useEffect(()=>{writeStorage('khatapro-auto-reminder',String(autoReminderEnabled));writeStorage('khatapro-auto-cash','true');writeStorage('khatapro-auto-backup-reminder',String(autoBackupReminderEnabled))},[autoReminderEnabled,autoBackupReminderEnabled]);
  const [batchReminderOpen,setBatchReminderOpen]=useState(false);
  const [lastAmount,setLastAmount]=useState(()=>localStorage.getItem('khatapro-last-amount')||'');
@@ -299,9 +300,89 @@ export default function App(){
  useEffect(()=>{setCustomerListLimit(100)},[normalizedCustomerQuery]);
  const visiblePeopleRows=useMemo(()=>visiblePeople.slice(0,customerListLimit),[visiblePeople,customerListLimit]);
  const screenDepth=(newPerson||newEntry||reminderOpen||quickExpenseOpen||quickCashOpen||reportIncomeOpen||upiSetupOpen)?2:(installHelpOpen||showBackupReminder||upiModal||customerBillOpen||shareReceiptOpen||shareReportOpen||batchReminderOpen||demo||quickOpen||person)?1:0;
- const generateCustomerBill=async(p:Person)=>{if(customerBillBusy)return;const savedId=(localStorage.getItem('khatapro-upi-id')||upiId).trim(),savedName=(localStorage.getItem('khatapro-upi-name')||upiName).trim()||'KhataPro';if(!savedId||!validUpi(savedId)){alert(tr('Pehle Settings mein valid UPI ID save karein.','Save a valid UPI ID in Settings first.','پہلے سیٹنگز میں درست UPI ID محفوظ کریں۔'));return}const pending=Math.max(0,bal(p));if(pending<=0){alert(tr('Is customer ka pending amount nahi hai, QR nahi banega.','This customer has no pending amount, so a payment QR cannot be created.','اس گاہک کی کوئی بقایا رقم نہیں، اس لیے QR نہیں بنے گا۔'));return}setCustomerBillBusy(true);try{const d=today(),idTail=(p.id.replace(/[^a-z0-9]/gi,'').slice(-6)||'CUSTOM').toUpperCase(),rand=crypto.getRandomValues(new Uint32Array(1))[0].toString(36).slice(-4).toUpperCase(),no='KP-'+d.replace(/-/g,'')+'-'+idTail+'-'+rand,qr=await makeQrDataUrl('upi://pay?pa='+encodeURIComponent(savedId)+'&pn='+encodeURIComponent(savedName)+'&am='+pending.toFixed(2)+'&cu=INR',{width:460,margin:4,errorCorrectionLevel:'H',color:{dark:'#000000',light:'#FFFFFF'}}),entries=[...p.entries].filter(e=>!e.deletedAt).sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id)).slice(0,5),money='₹'+pending.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}),msg=['KhataPro — Customer Bill','Bill No: '+no,'Date: '+d,'Customer: '+p.name,'Phone: '+(p.phone||'—'),'Pending amount: '+money+' — '+balanceDirectionLabel(bal(p)),'Last 5 entries:',...entries.map(e=>e.date+' | '+(e.kind==='given'?(e.givenType==='goods'?'Maal':'Paise'):'Jama')+' | ₹'+e.amount.toLocaleString(language==='ur'?'ur-PK':language==='hi'?'hi-IN':'en-IN')),'UPI ID: '+savedId,'UPI Name: '+savedName,'UPI QR amount: '+pending.toFixed(2)+' INR','Created with KhataPro','Open/download KhataPro: '+appShareUrl].join('\n');const cv=document.createElement('canvas');cv.width=1000;cv.height=1040;const c=cv.getContext('2d');if(!c)throw Error('canvas');c.fillStyle='#fff';c.fillRect(0,0,1000,1040);c.fillStyle='#1B5E20';c.fillRect(0,0,1000,155);try{const logo=new Image();logo.src='/icon.svg';await new Promise<void>((r,j)=>{logo.onload=()=>r();logo.onerror=()=>j(Error('logo'))});c.drawImage(logo,38,25,100,105)}catch{}c.fillStyle='#fff';c.font='bold 48px Arial';c.fillText('KhataPro',165,78);c.font='24px Arial';c.fillText(tr('Customer Bill','Customer Bill'),165,120);c.fillStyle='#243228';c.font='bold 28px Arial';c.fillText(tr('Customer','Customer')+': '+p.name,55,215);c.font='22px Arial';c.fillText(tr('Phone','Phone')+': '+(p.phone||'—'),55,255);c.fillText(tr('Bill No','Bill No')+': '+no,55,300);c.fillText(tr('Date','Date')+': '+d,55,340);c.fillStyle='#f0f7ef';c.fillRect(45,375,910,125);c.fillStyle='#1B5E20';c.font='bold 25px Arial';c.fillText(tr('Pending Amount','Pending Amount'),75,420);c.font='bold 19px Arial';c.fillText(balanceDirectionLabel(bal(p)),75,452);c.font='bold 42px Arial';c.fillText(money,75,490);c.fillStyle='#243228';c.font='bold 27px Arial';c.fillText(tr('Last 5 Entries','Last 5 Entries'),55,555);c.font='bold 19px Arial';c.fillText(tr('Date','Date')+'        '+tr('Type','Type')+'                         '+tr('Amount','Amount'),60,600);c.font='20px Arial';entries.forEach((e,i)=>{let y=645+i*48;c.fillStyle=i%2?'#f7f9f6':'#fff';c.fillRect(50,y-28,550,40);c.fillStyle='#263228';c.fillText(e.date+'     '+(e.kind==='given'?(e.givenType==='goods'?tr('Maal udhaar','Goods on credit'):tr('Paise diye','Money given')):tr('Jama','Received'))+'     ₹'+e.amount.toLocaleString(language==='ur'?'ur-PK':language==='hi'?'hi-IN':'en-IN'),65,y)});c.fillStyle='#1B5E20';c.font='bold 25px Arial';c.textAlign='center';c.fillText(tr('Scan to Pay','Scan to Pay'),800,590);const qi=new Image();qi.src=qr;await new Promise<void>((r,j)=>{qi.onload=()=>r();qi.onerror=()=>j(Error('qr'))});c.drawImage(qi,700,610,200,200);c.fillStyle='#243228';c.direction=language==='ur'?'rtl':'ltr';c.font='bold 18px Arial';c.fillText(savedId,800,840);c.font='17px Arial';c.fillText(savedName,800,870);c.font='16px Arial';c.fillText('₹'+pending.toFixed(2)+' INR',800,895);c.direction='ltr';c.textAlign='left';c.fillStyle='#6b7567';c.font='18px Arial';c.fillText(tr('Created with KhataPro','Created with KhataPro'),55,990);c.fillText(no,55,1018);const blob=await new Promise<Blob>((r,j)=>cv.toBlob(b=>b?r(b):j(Error('png')),'image/png'));const data=await new Promise<string>((r,j)=>{const rd=new FileReader();rd.onload=()=>r(String(rd.result));rd.onerror=()=>j(Error('read'));rd.readAsDataURL(blob)});setCustomerBillData(data);setCustomerBillText(msg);setCustomerBillNumber(no);setCustomerBillOpen(true)}catch{alert(tr('Customer bill nahi ban saka. Dobara try karein.','Could not generate the customer bill. Please try again.','گاہک کا بل نہیں بن سکا، دوبارہ کوشش کریں۔'))}finally{setCustomerBillBusy(false)}};
+ const generateCustomerBill=async(p:Person)=>{
+  if(customerBillBusy)return;
+  const savedId=(localStorage.getItem('khatapro-upi-id')||upiId).trim();
+  const savedName=(localStorage.getItem('khatapro-upi-name')||upiName).trim()||'KhataPro';
+  if(!savedId||!validUpi(savedId)){alert(tr('Pehle Settings mein valid UPI ID save karein.','Save a valid UPI ID in Settings first.','پہلے سیٹنگز میں درست UPI ID محفوظ کریں۔'));return}
+  const model=buildCustomerBillModel(p,'KP-'+today().replace(/-/g,'')+'-'+(p.id.replace(/[^a-z0-9]/gi,'').slice(-6)||'CUSTOM').toUpperCase()+'-'+crypto.getRandomValues(new Uint32Array(1))[0].toString(36).slice(-4).toUpperCase(),today());
+  if(model.finalBalance<=0) {
+   model.billNumber='KP-'+today().replace(/-/g,'')+'-'+(p.id.replace(/[^a-z0-9]/gi,'').slice(-6)||'CUSTOM').toUpperCase();
+  }
+  setCustomerBillBusy(true);
+  try{
+   const labels={
+    title:tr('KhataPro — Customer Bill','KhataPro — Customer Bill'),
+    billNumber:tr('Bill No','Bill No'),
+    date:tr('Date','Date'),
+    customer:tr('Customer','Customer'),
+    phone:tr('Phone','Phone'),
+    udhaar:tr('+ Udhaar','+ Credit'),
+    jama:tr('− Jama','− Paid'),
+    remaining:tr('Remaining','Remaining'),
+    totalUdhaar:tr('Total Udhaar','Total Credit'),
+    totalJama:tr('Total Jama','Total Paid'),
+    due:tr('Baaki','Due'),
+    clear:tr('Hisaab Clear','Account Clear'),
+    advance:tr('Customer ka advance','Customer advance'),
+   };
+   const text= formatCustomerBillText(model,labels);
+   let qr='';
+   if(model.qrAmount>0){
+    const paymentLink='upi://pay?pa='+encodeURIComponent(savedId)+'&pn='+encodeURIComponent(savedName)+'&am='+model.qrAmount.toFixed(2)+'&cu=INR&tn='+encodeURIComponent('KhataPro payment · '+p.name);
+    qr=await makeQrDataUrl(paymentLink,{width:720,margin:2,errorCorrectionLevel:'M',color:{dark:'#000000',light:'#FFFFFF'}});
+   }
+   const rowHeight=54,top=520,summaryHeight=300,qrHeight=qr?300:40;
+   const height=Math.max(900,top+model.rows.length*rowHeight+summaryHeight+qrHeight);
+   if(height>32767)throw new Error('Customer bill exceeds image page limit; use PDF/WhatsApp text for the complete ledger.');
+   const cv=document.createElement('canvas');cv.width=1200;cv.height=height;
+   const c=cv.getContext('2d');if(!c)throw Error('canvas');
+   c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);
+   c.fillStyle='#1B5E20';c.fillRect(0,0,1200,150);
+   try{const logo=new Image();logo.src='/icon.svg';await new Promise<void>((resolve,reject)=>{logo.onload=()=>resolve();logo.onerror=()=>reject(Error('logo'))});c.drawImage(logo,42,22,100,105)}catch{}
+   c.fillStyle='#fff';c.font='bold 48px Arial';c.fillText('KhataPro',170,78);c.font='25px Arial';c.fillText(tr('Customer Bill','Customer Bill'),170,120);
+   c.fillStyle='#243228';c.font='bold 27px Arial';c.fillText(tr('Customer','Customer')+': '+p.name,55,205);
+   c.font='21px Arial';c.fillText(tr('Phone','Phone')+': '+(p.phone||'—'),55,245);
+   c.fillText(tr('Bill No','Bill No')+': '+model.billNumber,55,285);
+   c.fillText(tr('Date','Date')+': '+model.billDate,55,325);
+   const money=(value:number)=>'₹'+Math.abs(value).toLocaleString(language==='ur'?'ur-PK':language==='hi'?'hi-IN':'en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+   const signed=(value:number)=>(value<0?'−':'')+money(value);
+   c.fillStyle='#1B5E20';c.font='bold 24px Arial';c.fillText(tr('Date','Date'),55,390);c.fillText(tr('Detail','Detail'),245,390);c.fillText(tr('Amount','Amount'),730,390);c.fillText(tr('Remaining','Remaining'),930,390);
+   let y=top;
+   model.rows.forEach((row:any,index:number)=>{
+    c.fillStyle=index%2?'#f5f8f4':'#fff';c.fillRect(45,y-34,1110,rowHeight);
+    c.fillStyle='#243228';c.font='20px Arial';c.fillText(row.date,55,y);
+    c.fillText(String(row.detail).slice(0,34),245,y);
+    c.fillStyle=row.direction==='udhaar'?'#b3261e':'#1B5E20';c.fillText((row.direction==='udhaar'?'+ Udhaar':'− Jama')+' '+money(row.amount),730,y);
+    c.fillStyle='#243228';c.fillText(signed(row.runningBalance),930,y);
+    y+=rowHeight;
+   });
+   y+=25;c.fillStyle='#eaf3e8';c.fillRect(45,y-20,1110,150);
+   c.fillStyle='#1B5E20';c.font='bold 23px Arial';c.fillText(tr('Total Udhaar','Total Credit')+': '+money(model.totalUdhaar),70,y+25);
+   c.fillText(tr('Total Jama','Total Paid')+': '+money(model.totalJama),70,y+65);
+   c.font='bold 29px Arial';
+   const status=model.status==='due'?tr('Baaki','Due')+' '+money(model.finalBalance):model.status==='advance'?tr('Customer ka advance','Customer advance')+' '+money(model.finalBalance):tr('Hisaab Clear','Account Clear');
+   c.fillText(status,70,y+115);
+   if(qr){const qi=new Image();qi.src=qr;await new Promise<void>((resolve,reject)=>{qi.onload=()=>resolve();qi.onerror=()=>reject(Error('qr'))});const qy=y+180;c.fillStyle='#243228';c.font='bold 24px Arial';c.fillText(tr('Scan to Pay','Scan to Pay')+' · '+money(model.qrAmount),760,qy-20);c.drawImage(qi,900,qy,190,190);c.font='18px Arial';c.fillText(savedId,760,qy+55);c.fillText(savedName,760,qy+90)}
+   c.fillStyle='#6b7567';c.font='18px Arial';c.fillText(tr('Created with KhataPro','Created with KhataPro'),55,height-30);
+   const blob=await new Promise<Blob>((resolve,reject)=>cv.toBlob(value=>value?resolve(value):reject(Error('png')),'image/png'));
+   const data=await new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(Error('read'));reader.readAsDataURL(blob)});
+   setCustomerBillModel(model);setCustomerBillQrData(qr);setCustomerBillData(data);setCustomerBillText(text);setCustomerBillNumber(model.billNumber);setCustomerBillOpen(true);
+  }catch(error){console.error('Customer bill generation failed',error);alert(tr('Customer bill nahi ban saka. Dobara try karein.','Could not generate the customer bill. Please try again.','گاہک کا بل نہیں بن سکا، دوبارہ کوشش کریں۔'))}
+  finally{setCustomerBillBusy(false)}
+ };
  const customerBillFile=()=>new File([Uint8Array.from(atob(customerBillData.split(',')[1]||''),ch=>ch.charCodeAt(0))],'KhataPro_'+customerBillNumber+'.png',{type:'image/png'});
  const downloadCustomerBill=async()=>{if(!customerBillData)return;try{const file=customerBillFile();if(Capacitor.isNativePlatform()){await shareNativeFile(file,'KhataPro Customer Bill',customerBillText);return}const url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download=file.name;a.click();window.setTimeout(()=>URL.revokeObjectURL(url),1000)}catch{alert(tr('Bill download nahi hua.','Bill could not be downloaded.','بل ڈاؤن لوڈ نہیں ہو سکا۔'))}};
+ const printCustomerBill=()=>{
+  if(!customerBillModel)return;
+  const escapeHtml=(value:any)=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]||char));
+  const money=(value:number)=>'₹'+Math.abs(value).toLocaleString(language==='ur'?'ur-PK':language==='hi'?'hi-IN':'en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const status=customerBillModel.status==='due'?tr('Baaki','Due')+' '+money(customerBillModel.finalBalance):customerBillModel.status==='advance'?tr('Customer ka advance','Customer advance')+' '+money(customerBillModel.finalBalance):tr('Hisaab Clear','Account Clear');
+  const rows=customerBillModel.rows.map((row:any)=>'<tr><td>'+escapeHtml(row.date)+'</td><td>'+escapeHtml(row.detail)+'</td><td>'+escapeHtml(row.direction==='udhaar'?tr('+ Udhaar','+ Credit')+' '+money(row.amount):tr('− Jama','− Paid')+' '+money(row.amount))+'</td><td>'+escapeHtml((row.runningBalance<0?'−':'')+money(row.runningBalance))+'</td></tr>').join('');
+  const popup=window.open('','_blank','noopener,noreferrer');if(!popup){alert(tr('Print window block ho gayi.','Print window was blocked.'));return}
+  popup.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+escapeHtml(tr('Customer Bill','Customer Bill'))+'</title><style>body{font:14px Arial,sans-serif;color:#243228;padding:24px}h1{color:#1B5E20}table{width:100%;border-collapse:collapse;margin-top:20px}th,td{padding:9px;border-bottom:1px solid #ddd;text-align:left}tfoot{font-weight:bold}.status{font-size:20px;font-weight:bold;margin-top:20px}.qr{width:180px;height:180px} @media print{button{display:none}}</style></head><body><h1>KhataPro — '+escapeHtml(tr('Customer Bill','Customer Bill'))+'</h1><p>'+escapeHtml(customerBillModel.customerName)+' · '+escapeHtml(customerBillModel.customerPhone)+'</p><p>'+escapeHtml(customerBillModel.billNumber)+' · '+escapeHtml(customerBillModel.billDate)+'</p><table><thead><tr><th>'+escapeHtml(tr('Date','Date'))+'</th><th>'+escapeHtml(tr('Detail','Detail'))+'</th><th>'+escapeHtml(tr('Amount','Amount'))+'</th><th>'+escapeHtml(tr('Remaining','Remaining'))+'</th></tr></thead><tbody>'+rows+'</tbody><tfoot><tr><td colspan="2">'+escapeHtml(tr('Total Udhaar','Total Credit'))+': '+money(customerBillModel.totalUdhaar)+'</td><td colspan="2">'+escapeHtml(tr('Total Jama','Total Paid'))+': '+money(customerBillModel.totalJama)+'</td></tr></tfoot></table><p class="status">'+escapeHtml(status)+'</p>'+(customerBillQrData?'<h3>'+escapeHtml(tr('Scan to Pay','Scan to Pay'))+'</h3><img class="qr" src="'+customerBillQrData+'">':'')+'<script>window.onload=()=>window.print()<\\/script></body></html>');
+  popup.document.close();
+ };
  const shareCustomerBill=async()=>{if(!customerBillData)return;try{const file=customerBillFile();if(Capacitor.isNativePlatform())await shareNativeFile(file,'KhataPro Customer Bill',customerBillText);else if(navigator.share&&navigator.canShare?.({files:[file]}))await navigator.share({files:[file],title:'KhataPro Customer Bill',text:customerBillText});else{const url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download=file.name;a.click();window.setTimeout(()=>URL.revokeObjectURL(url),1000);window.open('https://wa.me/?text='+encodeURIComponent(customerBillText),'_blank','noopener,noreferrer');alert(tr('Bill image download ho gayi. WhatsApp mein image attach karein.','Bill image downloaded. Attach it in WhatsApp.','بل کی تصویر ڈاؤن لوڈ ہو گئی۔ واٹس ایپ میں منسلک کریں۔'))}}catch(error){if((error as Error)?.name!=='AbortError')window.open('https://wa.me/?text='+encodeURIComponent(customerBillText),'_blank','noopener,noreferrer')}};
  const screenKey=installHelpOpen?'install-help':showBackupReminder?'backup-reminder':shareReceiptOpen?'share-receipt':customerBillOpen?'customer-bill':shareReportOpen?'share-report':upiSetupOpen?'upi-setup':upiModal?'upi-qr':batchReminderOpen?'batch-reminder':demo?'feature-preview':newEntry?'entry-form':newPerson?(editing?'edit-customer':'add-customer'):reminderOpen?'reminder':reportIncomeOpen?'report-income':quickExpenseOpen?'quick-expense':quickCashOpen?'quick-cash':quickOpen?'quick-entry':person?'customer-profile':'main';
  const navigationRef=useRef({depth:0,tab:'Customers',key:'main'});
