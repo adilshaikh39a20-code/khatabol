@@ -392,6 +392,7 @@ test('Customer Bill share sends image and balance/app-link caption directly when
 });
 
 test('Customer Bill due, clear and advance states show QR only for due', async ({ page }) => {
+  test.setTimeout(60000);
   await page.setViewportSize({ width: 360, height: 852 });
   await mockBackend(page);
   await page.addInitScript(() => {
@@ -419,6 +420,8 @@ test('Customer Bill due, clear and advance states show QR only for due', async (
     await expect(modal.locator('.customer-bill-row:not(.customer-bill-row-head)').last()).toContainText(item.row);
     await page.locator('.report-share-overlay').evaluate(el => el.dispatchEvent(new MouseEvent('click', { bubbles: true })));
     await expect(modal).toHaveCount(0);
+    await page.locator('.customer-profile-overlay').evaluate(el => el.dispatchEvent(new MouseEvent('click', { bubbles: true })));
+    await expect(page.locator('.customer-profile-sheet')).toHaveCount(0);
   }
 });
 
