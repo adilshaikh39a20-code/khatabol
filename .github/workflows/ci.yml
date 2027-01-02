@@ -39,7 +39,7 @@ jobs:
           BUILD_V111_DIR="$GITHUB_WORKSPACE/dist-v111" BUILD_V112_DIR="$GITHUB_WORKSPACE/dist-v112" node tests/e2e/build-switch-server.mjs &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" || true' EXIT
-          npx playwright test tests/e2e/v111-v112-roundtrip.spec.ts
+          npx playwright test --config=playwright.roundtrip.config.ts
       - name: Run remaining E2E suite
         run: npm run test:e2e
       - name: Upload Playwright traces
