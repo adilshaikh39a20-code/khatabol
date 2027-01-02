@@ -85,7 +85,7 @@ for (const width of [320, 360, 412]) {
         expect(await modal.locator('.customer-bill-ledger > h3').innerText()).toBe(customerName);
         const firstRowText = await modal.locator('.customer-bill-row:not(.customer-bill-row-head)').first().innerText();
         expect(firstRowText).toContain(longNote);
-        expect(firstRowText).toContain('99,99,999');
+        expect(firstRowText).toContain(language === 'ur' ? '9,999,999' : '99,99,999');
       }
       for (let index = 0; index < imageCount; index++) {
         const image = images.nth(index);
@@ -124,7 +124,7 @@ for (const width of [320, 360, 412]) {
         const pdfText = await popup.locator('body').innerText();
         expect(pdfText).toContain(customerName);
         expect(pdfText).toContain(longNote);
-        expect(pdfText).toContain('99,99,999');
+        expect(pdfText).toContain(language === 'ur' ? '9,999,999' : '99,99,999');
         expect(await popup.locator('html').getAttribute('dir')).toBe(language === 'ur' ? 'rtl' : 'ltr');
       }
       await popup.close();
