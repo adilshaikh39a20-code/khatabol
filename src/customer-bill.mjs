@@ -96,9 +96,6 @@ export function formatCustomerBillText(model, labels = {}) {
     (labels.remaining || 'Baaki') + ': ' + (model.finalBalance < 0 ? (labels.advance || 'Advance') + ' ' + money(model.finalBalance) : money(model.finalBalance)),
     model.status === 'clear' ? (labels.clear || 'Hisaab Clear') : '',
     '',
-    model.qrAmount > 0 && labels.upiName ? labels.upiName : '',
-    model.qrAmount > 0 && labels.merchantUpiName ? labels.merchantUpiName : '',
-    '',
     labels.appFooter || KHATAPRO_APP_FOOTER,
   ].filter((line, index, all) => line !== '' || (index > 0 && all[index - 1] !== '')).join('\n');
 }
