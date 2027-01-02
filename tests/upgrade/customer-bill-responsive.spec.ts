@@ -156,7 +156,7 @@ for (const width of [320, 360, 412]) {
       });
       await actionBar.locator('button').nth(0).click();
       const shareDownload = await shareDownloadPromise;
-      expect(shareDownload.suggestedFilename()).toMatch(/\\.png$/);
+      expect(shareDownload.suggestedFilename()).toMatch(/\.png$/);
       await shareDialogPromise;
       const downloadPromise = page.waitForEvent('download');
       await actionBar.locator('button').nth(1).click();
@@ -243,7 +243,7 @@ for (const width of [320, 360, 412]) {
     });
     await actionBar.locator('button').nth(0).click();
     const shareDownload = await shareDownloadPromise;
-    expect(shareDownload.suggestedFilename()).toMatch(/\\.png$/);
+    expect(shareDownload.suggestedFilename()).toMatch(/\.png$/);
     await shareDialogPromise;
     const imageDownloadPromise = page.waitForEvent('download');
     await actionBar.locator('button').nth(1).click();
