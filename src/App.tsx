@@ -154,7 +154,7 @@ export default function App(){
  const validUpi=(value:string)=>/^[A-Za-z0-9._-]{2,256}@[A-Za-z0-9.-]{2,64}$/.test(value.trim());
  const resetUpiSetupForm=()=>{setUpiDraft('');setUpiNameDraft('');setUpiError('')};
  const closeUpiSetup=()=>{resetUpiSetupForm();setUpiSetupOpen(false)};
- const openUpiSetup=()=>{setUpiDraft(upiId);setUpiNameDraft(upiName);setUpiError('');setUpiSetupOpen(true)};
+ const openUpiSetup=()=>{if(upiId.trim()){setPaymentQrData('');setPaymentQrLoading(true);setUpiModal(true);void makeQrDataUrl(upiLink(),{width:720,margin:2,errorCorrectionLevel:'M'}).then(data=>setPaymentQrData(data)).catch(error=>{console.error('Payment QR generation failed',error);setPaymentQrData('')}).finally(()=>setPaymentQrLoading(false));return}setUpiDraft(upiId);setUpiNameDraft(upiName);setUpiError('');setUpiSetupOpen(true)};
  const makeQrDataUrl=(value:string,options:any)=>QRCode.toDataURL(value,options);
  const saveUpi=()=>{if(!validUpi(upiDraft)){setUpiError(tr('Valid UPI ID daalein, jaise name@bank.','Enter a valid UPI ID, for example name@bank.','درست UPI ID درج کریں، جیسے name@bank۔'));return}const id=upiDraft.trim();if(!writeStorage('khatapro-upi-id',id)||!writeStorage('khatapro-upi-name',upiNameDraft.trim()))return;setUpiId(id);setUpiName(upiNameDraft.trim());showSaveFeedback();closeUpiSetup();setUpiModal(true)};
  const buildPaymentQr=async(amount?:number,customerName?:string)=>{if(!upiId)return '';return await makeQrDataUrl(upiLink(amount,customerName),{width:720,margin:2,errorCorrectionLevel:'M'})};
