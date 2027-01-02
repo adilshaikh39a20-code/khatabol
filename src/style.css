@@ -6046,3 +6046,6 @@ body {
  .customer-bill-modal>.customer-bill-action-bar{gap:4px!important;padding-inline:4px!important}
  .customer-bill-modal>.customer-bill-action-bar button{font-size:8.5px!important;padding-inline:3px!important}
 }
+
+.customer-bill-footer{margin:12px 2px 4px;padding-top:10px;border-top:1px solid #e1e8df;color:#586154;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.customer-bill-footer a{color:#1b5e20;text-decoration:underline;overflow-wrap:anywhere}
