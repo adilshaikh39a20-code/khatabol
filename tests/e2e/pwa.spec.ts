@@ -683,9 +683,9 @@ test('Reminder Payment QR uses saved UPI details and includes the customer payme
   await page.getByRole('button', { name: /Reminder Screen/ }).click();
   await page.getByRole('button', { name: 'Payment QR Bhejo' }).click();
   await expect.poll(() => page.evaluate(() => (window as any).__shareCalls.length)).toBe(1);
-  const shared = await page.evaluate(() => (window as any).__shareCalls[0]);
+  const shared = await page.evaluate(() => ({ text: (window as any).__shareCalls[0].text, fileCount: (window as any).__shareCalls[0].files?.length || 0 }));
   expect(shared.text).toContain('QA Reminder Customer');
-  expect(shared.files).toHaveLength(1);
+  expect(shared.fileCount).toBe(1);
 });
 
 test('Customer Gallery photo is compressed, saved, copied to IndexedDB and preserved in localStorage', async ({ page }) => {
