@@ -9,7 +9,7 @@ test('Customer Bill WhatsApp text ends with the separate KhataPro app link', () 
     entries: [{ id: 'given-1', kind: 'given', amount: 500, date: '2027-01-02', note: 'Goods' }],
   }, 'KP-TEST-001', '2027-01-02');
   const text = formatCustomerBillText(model);
-  assert.ok(text.includes('Dukandar: '));
+  assert.ok(text.includes('Dukandar:'));
   assert.ok(text.includes('Aapko ₹500.00 dene hain'));
   assert.equal(text.split(KHATAPRO_APP_FOOTER).length - 1, 1);
   assert.ok(text.endsWith(KHATAPRO_APP_FOOTER));
@@ -80,7 +80,7 @@ test('one-entry bill is readable and due sentence puts amount in the requested p
     dueSuffix: 'dene hain',
     numberLocale: 'en-IN',
   });
-  assert.match(text, /Dukandar: One Shop/);
+  assert.match(text, /Dukandar:\\nOne Shop/);
   assert.match(text, /Aapko ₹125\.00 dene hain/);
   assert.match(text, /Baaki/);
 });
