@@ -564,6 +564,14 @@ test('Cash and expense amount/date/category shortcuts save the exact selected va
   const cashLedger = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-cash-ledger') || '{"transactions":[]}'));
   expect(cashLedger.transactions).toHaveLength(1);
   expect(cashLedger.transactions[0]).toMatchObject({ amount: 500, date: yesterday, kind: 'in' });
+  await page.getByRole('button', { name: /Cash Balance/ }).click();
+  const cashToday = page.locator('.quick-entry-dialog');
+  await cashToday.locator('.amount-chips').getByRole('button', { name: '₹100' }).click();
+  await cashToday.getByRole('button', { name: 'Today' }).click();
+  await cashToday.getByRole('button', { name: 'Save Cash Entry' }).click();
+  const today = await page.evaluate(() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); });
+  const cashAfterToday = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-cash-ledger') || '{"transactions":[]}'));
+  expect(cashAfterToday.transactions[1]).toMatchObject({ amount: 100, date: today, kind: 'in' });
 
   await page.getByRole('button', { name: /Kharcha Add Karein/ }).click();
   let expense = page.locator('.quick-entry-dialog');
@@ -579,6 +587,7 @@ test('Cash and expense amount/date/category shortcuts save the exact selected va
   await expense.locator('input[placeholder="Add custom category"]').fill('QA Custom');
   await expense.getByRole('button', { name: 'Add', exact: true }).click();
   await expense.locator('input[type="number"]').fill('35');
+  await expense.getByRole('button', { name: 'Today' }).click();
   await expense.getByRole('button', { name: 'Save Kharcha' }).click();
   expenses = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-expenses') || '[]'));
   expect(expenses).toHaveLength(2);
@@ -859,11 +868,28 @@ test('Entry Camera / Gallery photo is saved on the correct ledger entry', async 
   const [chooser] = await Promise.all([page.waitForEvent('filechooser'), form.getByRole('button', { name: 'Camera / Gallery' }).click()]);
   await chooser.setFiles({ name: 'entry-slip.png', mimeType: 'image/png', buffer: png });
   await expect(form.locator('.reminder-slip')).toBeVisible();
-  await form.locator('input[type="number"]').fill('25');
+  await form.locator('.amount-chips').getByRole('button', { name: '₹50' }).click();
+  await form.getByRole('button', { name: 'Yesterday' }).click();
   await form.getByRole('button', { name: 'Save / Add Entry' }).click();
   const person = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]')[0]);
+  const yesterday = await page.evaluate(() => { const d = new Date(); d.setDate(d.getDate() - 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); });
   expect(person.entries.at(-1).photo).toMatch(/^data:image\//);
-  expect(person.entries.at(-1)).toMatchObject({ kind: 'given', amount: 25 });
+  expect(person.entries.at(-1)).toMatchObject({ kind: 'given', amount: 50, date: yesterday });
+});
+
+test('Batch reminder opens for multiple overdue customers and opens the selected customer reminder', async ({ page }) => {
+  const a = seedCustomer({ id: 'due-a', name: 'Batch Due A', entries: [{ id: 'due-a-entry', kind: 'given', givenType: 'money', amount: 90, paymentMode: 'Cash', date: '2026-12-01', dueDate: '2026-12-10' }] });
+  const b = seedCustomer({ id: 'due-b', name: 'Batch Due B', entries: [{ id: 'due-b-entry', kind: 'given', givenType: 'money', amount: 120, paymentMode: 'Cash', date: '2026-12-01', dueDate: '2026-12-10' }] });
+  await seedLedger(page, { people: [a, b] });
+  await page.addInitScript(() => localStorage.setItem('khatapro-auto-reminder', 'true'));
+  await mockUserBackend(page);
+  await page.goto('/');
+  const batch = page.locator('.reminder-overlay .reminder-screen');
+  await expect(batch).toContainText('Batch Due A');
+  await expect(batch).toContainText('Batch Due B');
+  await batch.getByRole('button', { name: /Batch Due A/ }).click();
+  await expect(page.locator('.reminder-overlay .reminder-screen')).toContainText('Reminder');
+  await expect(page.locator('.reminder-overlay .reminder-screen')).toContainText('₹90');
 });
 
 test('Customer Gallery photo is compressed, saved, copied to IndexedDB and preserved in localStorage', async ({ page }) => {
