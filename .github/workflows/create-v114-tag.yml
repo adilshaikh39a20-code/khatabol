@@ -24,3 +24,5 @@ jobs:
           git fetch --no-tags origin "$TARGET"
           git tag -a v114 "$TARGET" -m "KhataPro User PWA v114"
           git push origin refs/tags/v114
+
+# Follow-up branch push to trigger the release-tag workflow.
