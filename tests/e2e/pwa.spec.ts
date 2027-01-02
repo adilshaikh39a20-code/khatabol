@@ -698,6 +698,62 @@ test('Reminder Payment QR uses saved UPI details and includes the customer payme
   expect(shared.fileCount).toBe(1);
 });
 
+test('Share Report WhatsApp, Copy, Save Image and Print actions perform their output', async ({ page }) => {
+  await page.addInitScript(() => {
+    (window as any).__shareCalls = [];
+    (window as any).__copiedText = '';
+    (window as any).__printCalled = false;
+    Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => true });
+    Object.defineProperty(navigator, 'share', { configurable: true, value: async (data: any) => { (window as any).__shareCalls.push({ title: data.title, text: data.text, fileCount: data.files?.length || 0 }); } });
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (value: string) => { (window as any).__copiedText = value; } } });
+    window.open = (() => ({ document: { open() {}, write() {}, close() {} }, focus() {}, print() { (window as any).__printCalled = true; } })) as any;
+  });
+  await mockUserBackend(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Mera Hisaab' }).click();
+  await page.locator('details.wallet-report-section > summary').click();
+  await page.getByRole('button', { name: 'Share Report' }).click();
+  await page.getByRole('button', { name: 'Select All' }).click();
+  await page.getByRole('button', { name: 'Generate Report / Bill' }).click();
+  const actions = page.locator('.report-receipt-actions');
+  await actions.getByRole('button', { name: 'WhatsApp Share' }).click();
+  await expect.poll(() => page.evaluate(() => (window as any).__shareCalls.length)).toBe(1);
+  await actions.getByRole('button', { name: 'Copy as Text' }).click();
+  await expect.poll(() => page.evaluate(() => (window as any).__copiedText.length)).toBeGreaterThan(20);
+  const [imageDownload] = await Promise.all([page.waitForEvent('download'), actions.getByRole('button', { name: 'Save as Image' }).click()]);
+  expect(imageDownload.suggestedFilename()).toContain('.png');
+  await actions.getByRole('button', { name: 'Download PDF / Print' }).click();
+  expect(await page.evaluate(() => (window as any).__printCalled)).toBe(true);
+});
+
+test('Customer statement and bill share actions include the customer and create downloadable bill image', async ({ page }) => {
+  await seedLedger(page, { people: [{ ...seedCustomer(), phone: '9876543210' }] });
+  await page.addInitScript(() => {
+    localStorage.setItem('khatapro-upi-id', 'shop@okaxis');
+    localStorage.setItem('khatapro-upi-name', 'QA Shop');
+    (window as any).__shareCalls = [];
+    (window as any).__openedUrls = [];
+    Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => true });
+    Object.defineProperty(navigator, 'share', { configurable: true, value: async (data: any) => { (window as any).__shareCalls.push({ title: data.title, text: data.text, fileCount: data.files?.length || 0 }); } });
+    window.open = ((url: string) => { (window as any).__openedUrls.push(url); return null; }) as any;
+  });
+  await mockUserBackend(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: /QA Reminder Customer/ }).click();
+  await page.getByRole('button', { name: 'Share Statement Summary on WhatsApp' }).click();
+  await expect.poll(() => page.evaluate(() => (window as any).__openedUrls.length)).toBe(1);
+  expect(await page.evaluate(() => (window as any).__openedUrls[0])).toContain('wa.me');
+  await page.getByRole('button', { name: 'Share Full Statement' }).click();
+  await expect.poll(() => page.evaluate(() => (window as any).__shareCalls.length)).toBe(1);
+  await page.getByRole('button', { name: 'Share Bill' }).click();
+  const bill = page.getByRole('dialog', { name: 'Customer Bill' });
+  await expect(bill).toBeVisible();
+  await bill.getByRole('button', { name: 'WhatsApp Share' }).click();
+  await expect.poll(() => page.evaluate(() => (window as any).__shareCalls.length)).toBe(2);
+  const [billDownload] = await Promise.all([page.waitForEvent('download'), bill.getByRole('button', { name: 'Save as Image' }).click()]);
+  expect(billDownload.suggestedFilename()).toContain('KhataPro');
+});
+
 test('Customer Gallery photo is compressed, saved, copied to IndexedDB and preserved in localStorage', async ({ page }) => {
   await mockUserBackend(page);
   await page.goto('http://127.0.0.1:4175/');
