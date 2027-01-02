@@ -415,3 +415,29 @@ test('Customer Bill due, clear and advance states show QR only for due', async (
     await expect(modal).toHaveCount(0);
   }
 });
+
+
+test('new customer ledger entry persists createdAt without changing legacy records', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 852 });
+  await mockBackend(page);
+  await page.addInitScript(() => {
+    const legacy = { id: 'legacy-no-created-at', kind: 'given', amount: 40, date: '2026-12-31', note: 'Legacy row' };
+    localStorage.setItem('khatapro-data', JSON.stringify([{ id: 'created-at-customer', name: 'Created At Customer', entries: [legacy] }]));
+    localStorage.setItem('khatapro-language', 'hinglish');
+  });
+  await page.goto('/');
+  await page.locator('button.person').filter({ hasText: 'Created At Customer' }).first().click();
+  await page.locator('.customer-profile-add').click();
+  await page.getByRole('button', { name: 'Paise diye' }).click();
+  await page.locator('.entry-amount-wrap input').fill('25');
+  await page.locator('.new-entry-footer button').click();
+  await expect.poll(() => page.evaluate(() => {
+    const people = JSON.parse(localStorage.getItem('khatapro-data') || '[]');
+    const entries = people.find(p => p.id === 'created-at-customer')?.entries || [];
+    return entries.length;
+  })).toBe(2);
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]').find(p => p.id === 'created-at-customer').entries);
+  expect(saved[0].createdAt).toBeUndefined();
+  expect(typeof saved[1].createdAt).toBe('string');
+  expect(Number.isFinite(Date.parse(saved[1].createdAt))).toBe(true);
+});
