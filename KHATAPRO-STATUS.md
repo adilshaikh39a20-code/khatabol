@@ -296,3 +296,44 @@
 - Run #130: https://github.com/adilshaikh39a20-code/khatabol/actions/runs/53255726366
 - Run #131 (Backup reminder Backup action test, pending): https://github.com/adilshaikh39a20-code/khatabol/actions/runs/53255899481
 - Main, production Render services and production Supabase data remain untouched. No production deploy.
+
+
+### QA checkpoint — Customer Bill v2 and QR diagnosis (2027-01-02)
+
+#### Verified CI
+- [x] QR regression fixed. Run #145 trace showed the Settings button opened the prefilled **Set Payment UPI** setup form instead of the saved Payment QR. OFFLINE_QR_CONSOLE_ERROR and OFFLINE_QR_PAGE_ERROR were both absent; the failed locator was missing because the wrong modal was open. This was a Settings action-routing issue, not a QR encoder exception or a service-worker cache failure.
+- [x] 7247f44 changed Settings so a saved UPI ID opens/generates the Payment QR directly. 09f8c0d kept the explicit **Edit UPI** action opening the edit form.
+- [x] Run #148 PASS: 48 Playwright E2E tests, ledger tests, build and Deno check all PASS. The pre-existing offline QR test passed after the fix.
+- [x] Customer Bill v2 was developed on isolated bill-v2, tested, then merged into stable-v2 by PR #2. Merge commit: fe2d54b14c61844f15d35967872fc16a70cc5dd3.
+- [x] Run #165 on the tested bill branch PASS: 27 ledger tests, 49 Playwright E2E tests, build and Deno check all PASS. No tests/assertions were deleted or weakened.
+- [x] Customer Bill uses one shared model for screen, WhatsApp text, paginated image pages and PDF/Print. Rows are oldest-first, deleted entries are excluded, each row has + Udhaar / − Jama and a running balance, and totals/status are consistent across outputs.
+- [x] QR is generated only when final balance is positive, with the exact remaining amount. Clear and advance bills do not require UPI setup and do not show a QR.
+- [x] Long ledgers are not sliced: image output paginates, while screen, PDF/Print and WhatsApp text retain the full ledger. Added 120-entry multi-page coverage.
+- [x] Hinglish, Hindi, English and Urdu bill labels/number formatting added.
+
+#### Git history — major work groups
+| Date | Representative commit(s) | Work |
+|---|---|---|
+| 2026-12-31 | 722119b, 2be9981, 497d857 | Private Owner PWA, dashboard/analytics, Bazaar and Home Ad controls. |
+| 2027-01-01 | ac08638, c95bdd2, 49e61a3, e42b20d, 0c21bb4 | Started stable-v2 QA track; extracted/tested ledger calculations, protected malformed local data, added IndexedDB photo copy and read-only test modes. |
+| 2027-01-01 | 37b427f, 981d3da, 9cdb260, 50c388a | Owner API security validation, Deno CI, mobile Playwright configuration and ErrorBoundary recovery coverage. |
+| 2027-01-01 to 2027-01-02 | 952f472, 28ffbe6, 691438b, b5ed614 | Exhaustive per-button inventory, Android checklist, offline QR test introduction and subsequent lazy QR encoder regression. |
+| 2027-01-02 | 8de87b2, 7247f44, 09f8c0d | Restored static QR encoder and corrected saved-QR / Edit UPI Settings routing. |
+| 2027-01-02 | 9999b66, ff992b8, 6289746, 28ebc5f, fe2d54b | Customer Bill v2 shared model, complete screen/image/PDF/WhatsApp outputs, long-ledger pagination, tests and merge to stable-v2. |
+
+#### Branch and deployment boundary
+- Main branch remains at b6548fb75087d01de9cdc3ba675eae3738706a65; stable-v2 is 153+ commits ahead. Main was not modified or merged into.
+- Production Render User PWA (khatabol) and Owner PWA (khatapro-owner) remain on main commit b6548fb. No production deploy or production Supabase write was performed.
+- stable-v2 is the test branch. Customer Bill merge may auto-deploy only the stable-v2 test User PWA; it does not deploy main/production. Owner stable-v2 test app code was not changed.
+- bill-v2 remains as a separate source branch after its PR merge; no Render service is configured to deploy that branch.
+
+#### Button and device QA
+- [x] Updated docs/QA-BUTTON-INVENTORY.md: User PWA 88 button occurrences — 86 PASS, 0 FAIL, 2 NOT TESTED. Owner PWA 10 — 10 PASS, 0 FAIL, 0 NOT TESTED. Combined: 96 PASS, 0 FAIL, 2 NOT TESTED (98 occurrences).
+- [ ] User PWA #85 Theek hai demo modal — NOT TESTED; no exercised UI path currently opens that modal.
+- [ ] User PWA #86 Unlock with Phone — NOT TESTED; requires physical Android/native credential flow.
+- [ ] Every item in docs/QA-PHONE-CHECKLIST.md remains NOT TESTED until performed on a physical device: GPS, camera/gallery and photo persistence, biometric/device credential, native WhatsApp/share sheet, install/update/offline relaunch, iOS Safari Home Screen install/share, hardware Back, rotation/background resume and low-storage recovery.
+- [x] No main branch, production Render service, or production Supabase data was changed. No production deployment was attempted.
+- Run #145 diagnosis: https://github.com/adilshaikh39a20-code/khatabol/actions/runs/53261896856
+- Run #148 QR fix green: https://github.com/adilshaikh39a20-code/khatabol/actions/runs/53262902577
+- Run #165 Customer Bill branch green: https://github.com/adilshaikh39a20-code/khatabol/actions/runs/53264411244
+- PR #2: https://github.com/adilshaikh39a20-code/khatabol/pull/2
