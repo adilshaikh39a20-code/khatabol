@@ -15,7 +15,7 @@ import {calculateLedgerBalances,isGoodsGiven,customerBalance,isDateInPeriod,sumE
 import {mirrorPeoplePhotos} from './photo-store.mjs';
 import {buildCustomerBillModel,formatCustomerBillText,KHATAPRO_APP_FOOTER,KHATAPRO_APP_LINK} from './customer-bill.mjs';
 import {loadPeople,loadCash,loadExpenses,loadSelfEntries,loadOpeningOnline,isStorageKeyBlocked,getRecoverySnapshots} from './data-safety.mjs';
-type Entry={id:string;kind:'given'|'received';givenType?:'goods'|'money';amount:number;note:string;date:string;category?:string;photo?:string;paymentMode?:'Cash'|'UPI'|'Card'|'Bank'|'Udhaar';dueDate?:string;isPartial?:boolean;deletedAt?:string};
+type Entry={id:string;kind:'given'|'received';givenType?:'goods'|'money';amount:number;note:string;date:string;createdAt?:string;category?:string;photo?:string;paymentMode?:'Cash'|'UPI'|'Card'|'Bank'|'Udhaar';dueDate?:string;isPartial?:boolean;deletedAt?:string};
 
 type CashTxn={id:string;kind:'in'|'out';amount:number;date:string;note:string};
 type Expense={id:string;amount:number;date:string;category:string;note:string;paymentMode?:'Cash'|'UPI'|'Card'|'Bank'|'Udhaar'};
@@ -264,7 +264,7 @@ export default function App(){
  if(editing){if(!save(people.map(p=>p.id===editing?{...p,...fields}:p))){customerSubmitGuard.current=false;return}}else{const p:Person={id:crypto.randomUUID(),...fields,entries:[]};if(!save([...people,p])){customerSubmitGuard.current=false;return}setPerson(p.id)}
  customerSubmitGuard.current=false;resetForm();setNewPerson(false);setQuickAddCustomer(false);setPerson(null);setTab('Customers')};
  const editCustomerEntry=(e:Entry)=>{setEditingEntryId(e.id);setKind(e.kind);setGivenType(e.kind==='given'?(e.givenType||null):null);setAmount(String(e.amount));setNote(e.note||'');setDate(e.date);setPaymentMode((['Cash','UPI','Bank'].includes(e.paymentMode||'')?e.paymentMode:'Cash') as 'Cash'|'UPI'|'Bank');setEntryPhoto(e.photo||'');setEntryCategory(e.category||'');setEntryDueDate(e.dueDate||'');setEntryReminderEnabled(!!e.dueDate);setIsPartial(!!e.isPartial);setNewEntry(true)};
- const addE=()=>{const rawAmount=Number(amount);if(entrySubmitGuard.current||!active)return;if(kind==='given'&&!givenType){alert(tr('Pehle Maal udhaar ya Paise diye chunein.','Choose Maal udhaar or Paise diye first.'));return}if((kind==='received'||givenType==='money')&&!['Cash','UPI','Bank'].includes(paymentMode)){alert(tr('Cash, UPI ya Bank method select karein.','Select Cash, UPI or Bank.'));return}const n=Math.round((rawAmount+Number.EPSILON)*100)/100;const parsedDate=new Date(date+'T00:00:00');if(!Number.isFinite(n)||n<=0||!Number.isSafeInteger(Math.round(n*100))||!validLedgerDate(date)||(entryReminderEnabled&&(!validLedgerDate(entryDueDate)||entryDueDate<date))){alert(tr('Valid amount aur date daalein.','Enter a valid amount and date.','درست رقم اور تاریخ درج کریں۔'));return}entrySubmitGuard.current=true;if(!save(people.map(p=>p.id===active.id?{...p,entries:editingEntryId?p.entries.map(e=>e.id===editingEntryId?{...e,kind,amount:n,note:note.trim(),date,photo:entryPhoto||undefined,givenType:kind==='given'?givenType:undefined,paymentMode:kind==='given'&&givenType==='goods'?'Udhaar':paymentMode,dueDate:entryReminderEnabled?entryDueDate:undefined,isPartial:isPartial||undefined,category:entryCategory.trim()||undefined}:e):[...p.entries,{id:crypto.randomUUID(),kind,amount:n,note:note.trim(),date,photo:entryPhoto||undefined,...(kind==='given'?{givenType}:{}),paymentMode:kind==='given'&&givenType==='goods'?'Udhaar':paymentMode,dueDate:entryReminderEnabled?entryDueDate:undefined,isPartial:isPartial||undefined,category:entryCategory.trim()||undefined}]}:p))){entrySubmitGuard.current=false;return}entrySubmitGuard.current=false;if(writeStorage('khatapro-last-amount',n.toFixed(2)))setLastAmount(n.toFixed(2));setAmount('');setNote('');setEntryPhoto('');setEntryDueDate('');setEntryCategory('');setCustomEntryCategory('');setEntryReminderEnabled(false);setIsPartial(false);setGivenType(null);setEditingEntryId(null);setPaymentMode('Cash');setNewEntry(false);setPerson(null);setTab('Customers')};
+ const addE=()=>{const rawAmount=Number(amount);if(entrySubmitGuard.current||!active)return;if(kind==='given'&&!givenType){alert(tr('Pehle Maal udhaar ya Paise diye chunein.','Choose Maal udhaar or Paise diye first.'));return}if((kind==='received'||givenType==='money')&&!['Cash','UPI','Bank'].includes(paymentMode)){alert(tr('Cash, UPI ya Bank method select karein.','Select Cash, UPI or Bank.'));return}const n=Math.round((rawAmount+Number.EPSILON)*100)/100;const parsedDate=new Date(date+'T00:00:00');if(!Number.isFinite(n)||n<=0||!Number.isSafeInteger(Math.round(n*100))||!validLedgerDate(date)||(entryReminderEnabled&&(!validLedgerDate(entryDueDate)||entryDueDate<date))){alert(tr('Valid amount aur date daalein.','Enter a valid amount and date.','درست رقم اور تاریخ درج کریں۔'));return}entrySubmitGuard.current=true;if(!save(people.map(p=>p.id===active.id?{...p,entries:editingEntryId?p.entries.map(e=>e.id===editingEntryId?{...e,kind,amount:n,note:note.trim(),date,photo:entryPhoto||undefined,givenType:kind==='given'?givenType:undefined,paymentMode:kind==='given'&&givenType==='goods'?'Udhaar':paymentMode,dueDate:entryReminderEnabled?entryDueDate:undefined,isPartial:isPartial||undefined,category:entryCategory.trim()||undefined}:e):[...p.entries,{id:crypto.randomUUID(),kind,amount:n,note:note.trim(),date,createdAt:new Date().toISOString(),photo:entryPhoto||undefined,...(kind==='given'?{givenType}:{}),paymentMode:kind==='given'&&givenType==='goods'?'Udhaar':paymentMode,dueDate:entryReminderEnabled?entryDueDate:undefined,isPartial:isPartial||undefined,category:entryCategory.trim()||undefined}]}:p))){entrySubmitGuard.current=false;return}entrySubmitGuard.current=false;if(writeStorage('khatapro-last-amount',n.toFixed(2)))setLastAmount(n.toFixed(2));setAmount('');setNote('');setEntryPhoto('');setEntryDueDate('');setEntryCategory('');setCustomEntryCategory('');setEntryReminderEnabled(false);setIsPartial(false);setGivenType(null);setEditingEntryId(null);setPaymentMode('Cash');setNewEntry(false);setPerson(null);setTab('Customers')};
  const startQuick=(k:'given'|'received')=>{setQuickKind(k);setKind(k);setGivenType(null);setAmount('');setNote('');setDate(today())};
  const lastEntry=(p:Person)=>[...p.entries.filter(e=>!e.deletedAt)].sort((a,b)=>b.date.localeCompare(a.date))[0];
  const lastUpdatedDays=(p:Person)=>{const e=lastEntry(p);if(!e)return 0;const [y,m,d]=today().split('-').map(Number),[ey,em,ed]=e.date.split('-').map(Number);return Math.max(0,Math.floor((Date.UTC(y,m-1,d)-Date.UTC(ey,em-1,ed))/86400000))};
@@ -304,7 +304,8 @@ export default function App(){
   if(customerBillBusy)return;
   const savedId=(localStorage.getItem('khatapro-upi-id')||upiId).trim();
   const savedName=(localStorage.getItem('khatapro-upi-name')||upiName).trim()||'KhataPro';
-  const model=buildCustomerBillModel(p,'KP-'+today().replace(/-/g,'')+'-'+(p.id.replace(/[^a-z0-9]/gi,'').slice(-6)||'CUSTOM').toUpperCase()+'-'+crypto.getRandomValues(new Uint32Array(1))[0].toString(36).slice(-4).toUpperCase(),today());
+  const businessPhone=(localStorage.getItem('khatapro-business-phone')||'').trim();
+  const model=buildCustomerBillModel(p,'KP-'+today().replace(/-/g,'')+'-'+(p.id.replace(/[^a-z0-9]/gi,'').slice(-6)||'CUSTOM').toUpperCase()+'-'+crypto.getRandomValues(new Uint32Array(1))[0].toString(36).slice(-4).toUpperCase(),today(),{name:savedName,phone:businessPhone});
   if(model.qrAmount>0&&(!savedId||!validUpi(savedId))){alert(tr('Pehle Settings mein valid UPI ID save karein.','Save a valid UPI ID in Settings first.','پہلے سیٹنگز میں درست UPI ID محفوظ کریں۔'));return}
   if(model.finalBalance<=0) {
    model.billNumber='KP-'+today().replace(/-/g,'')+'-'+(p.id.replace(/[^a-z0-9]/gi,'').slice(-6)||'CUSTOM').toUpperCase();
@@ -312,19 +313,24 @@ export default function App(){
   setCustomerBillBusy(true);
   try{
    const labels={
-    title:tr('KhataPro — Customer Bill','KhataPro — Customer Bill'),
-    billNumber:tr('Bill No','Bill No'),
+    title:tr('Customer Bill','Customer Bill'),
     date:tr('Date','Date'),
+    detail:tr('Detail','Detail'),
+    amount:tr('Amount','Amount'),
     customer:tr('Customer','Customer'),
     phone:tr('Phone','Phone'),
-    udhaar:tr('+ Udhaar','+ Credit'),
-    jama:tr('− Jama','− Paid'),
-    remaining:tr('Remaining','Remaining'),
+    merchant:tr('Dukandar','Shop'),
+    udhaar:tr('Udhaar +','Credit +'),
+    jama:tr('Jama −','Paid −'),
+    remaining:tr('Baaki','Remaining'),
+    advance:tr('Advance','Advance'),
     totalUdhaar:tr('Total Udhaar','Total Credit'),
     totalJama:tr('Total Jama','Total Paid'),
-    due:tr('Baaki','Due'),
+    dueLead:tr('Aapko dene hain','You owe'),
+    advanceLead:tr('Aapka advance jama hai','Your advance is deposited'),
     clear:tr('Hisaab Clear','Account Clear'),
-    advance:tr('Customer ka advance','Customer advance'),
+    upiName:tr('UPI naam','UPI name'),
+    appFooter:tr('KhataPro free me use karein')+': '+KHATAPRO_APP_LINK,
     numberLocale:language==='ur'?'ur-PK':language==='hi'?'hi-IN':'en-IN',
    };
    const text= formatCustomerBillText(model,labels);
@@ -356,13 +362,14 @@ export default function App(){
     return lines.length?lines:[''];
    };
    const money=(value:number)=>'₹'+Math.abs(value).toLocaleString(language==='ur'?'ur-PK':language==='hi'?'hi-IN':'en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
-   const signed=(value:number)=>(value<0?'−':'')+money(value);
+   const balanceText=(value:number)=>value<0?labels.advance+' '+money(value):money(value);
+   const billStatus=model.status==='due'?labels.dueLead+' '+money(model.finalBalance):model.status==='advance'?labels.advanceLead+' '+money(model.finalBalance):labels.clear;
    const dateFont='20px Arial',detailFont='20px Arial',amountFont='bold 20px Arial';
    const rowLayouts=model.rows.map((row:any)=>{
     const dateLines=wrapCanvasText(row.date,135,dateFont);
     const detailLines=wrapCanvasText(row.detail,430,detailFont);
-    const amountLines=wrapCanvasText((row.direction==='udhaar'?'+ Udhaar':'− Jama')+' '+money(row.amount),215,amountFont);
-    const balanceLines=wrapCanvasText(signed(row.runningBalance),215,amountFont);
+    const amountLines=wrapCanvasText((row.direction==='udhaar'?labels.udhaar:labels.jama)+' '+money(row.amount),215,amountFont);
+    const balanceLines=wrapCanvasText(balanceText(row.runningBalance),215,amountFont);
     const lineCount=Math.max(dateLines.length,detailLines.length,amountLines.length,balanceLines.length);
     return {...row,dateLines,detailLines,amountLines,balanceLines,rowHeight:Math.max(58,lineCount*27+22)};
    });
@@ -394,12 +401,15 @@ export default function App(){
      lines.forEach((line,index)=>c.fillText(line,x,baseline+index*lineHeight));
      return lines.length*lineHeight;
     };
-    y+=drawWrapped(tr('Customer','Customer')+': '+p.name,rtl?1145:55,y,1090,'bold 27px Arial',34,'#243228')+8;
-    y+=drawWrapped(tr('Phone','Phone')+': '+(p.phone||'—'),rtl?1145:55,y,1090,'21px Arial',27,'#243228')+4;
-    y+=drawWrapped(tr('Bill No','Bill No')+': '+model.billNumber,rtl?1145:55,y,1090,'21px Arial',27,'#243228')+4;
-    y+=drawWrapped(tr('Date','Date')+': '+model.billDate,rtl?1145:55,y,1090,'21px Arial',27,'#243228')+24;
+    y+=drawWrapped(model.merchantName,rtl?1145:55,y,1090,'bold 29px Arial',36,'#1B5E20')+4;
+    if(model.merchantPhone)y+=drawWrapped(tr('Phone','Phone')+': '+model.merchantPhone,rtl?1145:55,y,1090,'21px Arial',27,'#243228')+4;
+    y+=drawWrapped(tr('Customer','Customer')+': '+model.customerName,rtl?1145:55,y,1090,'bold 25px Arial',32,'#243228')+4;
+    y+=drawWrapped(tr('Date','Date')+': '+model.billDate,rtl?1145:55,y,1090,'21px Arial',27,'#243228')+18;
+    c.fillStyle='#eaf3e8';c.strokeStyle='#1B5E20';c.lineWidth=2;c.beginPath();c.roundRect(45,y-8,1110,104,16);c.fill();c.stroke();
+    drawWrapped(billStatus,rtl?1110:70,y+53,1040,'bold 34px Arial',42,'#1B5E20');
+    y+=128;
     c.fillStyle='#1B5E20';c.font='bold 21px Arial';
-    c.fillText(tr('Date','Date'),rtl?190:55,y);c.fillText(tr('Detail','Detail'),rtl?650:210,y);c.fillText(tr('Amount','Amount'),rtl?920:675,y);c.fillText(tr('Remaining','Remaining'),rtl?1145:940,y);
+    c.fillText(labels.date,rtl?190:55,y);c.fillText(labels.detail,rtl?650:210,y);c.fillText(labels.amount,rtl?920:675,y);c.fillText(labels.remaining,rtl?1145:940,y);
     y+=22;
     pageRows.forEach((row:any,index:number)=>{
      c.fillStyle=index%2?'#f5f8f4':'#fff';c.fillRect(45,y-22,1110,row.rowHeight);
@@ -425,10 +435,10 @@ export default function App(){
       drawWrapped(tr('Scan to Pay','Scan to Pay')+' · '+money(model.qrAmount),rtl?880:650,qy-20,480,'bold 24px Arial',30,'#243228');
       c.drawImage(qi,rtl?110:900,qy,190,190);
       drawWrapped(savedId,rtl?880:650,qy+48,230,'18px Arial',23,'#243228');
-      drawWrapped(savedName,rtl?880:650,qy+100,230,'18px Arial',23,'#243228');
+      drawWrapped(labels.upiName+': '+savedName,rtl?880:650,qy+100,230,'18px Arial',23,'#243228');
      }
     }else{c.fillStyle='#6b7567';c.font='bold 20px Arial';c.fillText(tr('Continued on next page','Continued on next page'),55,y+35)}
-    c.fillStyle='#6b7567';drawWrapped(KHATAPRO_APP_FOOTER,rtl?1145:55,height-48,1090,'18px Arial',22,'#6b7567');
+    c.fillStyle='#6b7567';drawWrapped(labels.appFooter,rtl?1145:55,height-48,1090,'18px Arial',22,'#6b7567');
     const blob=await new Promise<Blob>((resolve,reject)=>cv.toBlob(value=>value?resolve(value):reject(Error('png')),'image/png'));
     const data=await new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(Error('read'));reader.readAsDataURL(blob)});
     images.push(data);
