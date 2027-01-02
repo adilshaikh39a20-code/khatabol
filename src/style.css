@@ -5820,3 +5820,72 @@ body {
     gap: 6px;
   }
 }
+
+
+/* Customer Bill responsive correction: one vertical scroll container, no clipped sections. */
+.customer-bill-modal {
+  display: flex !important;
+  flex-direction: column !important;
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: calc(100dvh - 28px) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+.customer-bill-modal > * {
+  flex: 0 0 auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+.customer-bill-modal .customer-bill-preview {
+  flex: 0 0 auto !important;
+  min-height: 0 !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+.customer-bill-modal .customer-bill-ledger {
+  flex: 0 0 auto !important;
+  overflow: visible !important;
+}
+.customer-bill-modal .report-receipt-actions {
+  position: static !important;
+  flex: 0 0 auto !important;
+}
+@media (max-width: 600px) {
+  .report-share-overlay:has(.customer-bill-modal) {
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+  .customer-bill-modal {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+    max-height: 100dvh !important;
+    margin: 0 !important;
+    padding: calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom)) !important;
+    border-radius: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+  .customer-bill-modal .customer-bill-preview img {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+  }
+  .customer-bill-modal .customer-bill-ledger {
+    width: 100% !important;
+    margin: 12px 0 !important;
+  }
+  .customer-bill-modal .report-receipt-actions {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+  }
+}
