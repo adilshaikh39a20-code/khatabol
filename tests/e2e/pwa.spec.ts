@@ -388,7 +388,7 @@ test('Share Report Select All, Clear All, invalid Custom range and Generate Repo
   await dates.nth(0).fill('2027-01-10');
   await dates.nth(1).fill('2027-01-01');
   await generate.click();
-  await expect(page.getByRole('alert')).toContainText('Select a valid date range');
+  await expect(page.getByRole('alert')).toContainText('Valid date range select karein.');
   await page.locator('.report-share-period').getByRole('button', { name: 'All Time' }).click();
   await generate.click();
   await expect(page.getByRole('dialog').getByRole('heading', { name: 'KhataPro Report' })).toBeVisible();
@@ -450,6 +450,7 @@ test('Recycle Bin restores a deleted transaction without changing its amount or 
   await page.getByRole('button', { name: 'Recycle', exact: true }).click();
   let person = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]')[0]);
   expect(person.entries[0].deletedAt).toBeTruthy();
+  await page.locator('.customer-profile-overlay').click({ position: { x: 4, y: 4 } });
   await page.getByRole('button', { name: 'Settings' }).click();
   await page.getByRole('button', { name: 'Restore', exact: true }).click();
   person = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]')[0]);
@@ -469,7 +470,7 @@ test('Expense form saves exact amount, category, date and payment mode once', as
   const expenses = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-expenses') || '[]'));
   expect(expenses).toHaveLength(1);
   expect(expenses[0]).toMatchObject({ amount: 42.5, category: 'Stock', paymentMode: 'Cash' });
-  await expect(page.locator('.my-ledger-entries')).toContainText('₹43');
+  await expect(page.locator('.my-ledger-entries')).toContainText('₹42.5');
 });
 
 test('Customer Gallery photo is compressed, saved, copied to IndexedDB and preserved in localStorage', async ({ page }) => {
