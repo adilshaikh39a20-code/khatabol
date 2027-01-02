@@ -730,8 +730,11 @@ test('Installed PWA opens Payment QR and Share Report QR after an offline reload
   page.on('console', message => { if (message.type() === 'error') console.log('OFFLINE_QR_CONSOLE_ERROR', message.text()); });
   page.on('pageerror', error => console.log('OFFLINE_QR_PAGE_ERROR', error.stack || error.message));
   await page.addInitScript(() => {
-    localStorage.setItem('khatapro-upi-id', 'shop@okaxis');
-    localStorage.setItem('khatapro-upi-name', 'QA Shop');
+    if (!sessionStorage.getItem('__bill-upi-seeded')) {
+      localStorage.setItem('khatapro-upi-id', 'shop@okaxis');
+      localStorage.setItem('khatapro-upi-name', 'QA Shop');
+      sessionStorage.setItem('__bill-upi-seeded', 'true');
+    }
   });
   await mockUserBackend(page);
   await page.goto('http://127.0.0.1:4175/');
@@ -1124,6 +1127,7 @@ test('Customer Bill screen, WhatsApp text, image and PDF use the full same ledge
   await expect(clearBill).toContainText('Hisaab Clear');
   await expect(clearBill.locator('.customer-bill-qr')).toHaveCount(0);
   await page.locator('.report-share-overlay').click({ position: { x: 2, y: 2 } });
+  await page.locator('.customer-profile-overlay').click({ position: { x: 2, y: 2 } });
 
   await page.getByRole('button', { name: /Bill Advance/ }).click();
   await page.getByRole('button', { name: 'Share Bill' }).click();
