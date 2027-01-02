@@ -184,7 +184,7 @@ for (const width of [320, 360, 412]) {
         fs.writeFileSync(pdfPath, pdfBytes);
         const extractedPdfText = execFileSync('pdftotext', ['-layout', pdfPath, '-'], { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 });
         fs.rmSync(pdfPath, { force: true });
-        const normalizedPdfText = extractedPdfText.replace(/\\s+/g, ' ').trim();
+        const normalizedPdfText = extractedPdfText.replace(/-\\s+/g, '-').replace(/\\s+/g, ' ').trim();
         expect(normalizedPdfText).toContain(customerName);
         expect(normalizedPdfText).toContain(longNote);
         expect(normalizedPdfText).toContain('Entry reference 2 with full ledger detail.');
