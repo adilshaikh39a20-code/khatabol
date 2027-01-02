@@ -306,6 +306,8 @@
 - [x] Run #148 PASS: 48 Playwright E2E tests, ledger tests, build and Deno check all PASS. The pre-existing offline QR test passed after the fix.
 - [x] Customer Bill v2 was developed on isolated bill-v2, tested, then merged into stable-v2 by PR #2. Merge commit: fe2d54b14c61844f15d35967872fc16a70cc5dd3.
 - [x] Run #165 on the tested bill branch PASS: 27 ledger tests, 49 Playwright E2E tests, build and Deno check all PASS. No tests/assertions were deleted or weakened.
+- [x] Run #166 after merging PR #2 into stable-v2 PASS: 27 ledger tests, 49 Playwright E2E tests, build and Deno check all PASS.
+- [x] Run #169 on the final status checkpoint PASS: 27 ledger tests, 49 Playwright E2E tests, build and Deno check all PASS.
 - [x] Customer Bill uses one shared model for screen, WhatsApp text, paginated image pages and PDF/Print. Rows are oldest-first, deleted entries are excluded, each row has + Udhaar / − Jama and a running balance, and totals/status are consistent across outputs.
 - [x] QR is generated only when final balance is positive, with the exact remaining amount. Clear and advance bills do not require UPI setup and do not show a QR.
 - [x] Long ledgers are not sliced: image output paginates, while screen, PDF/Print and WhatsApp text retain the full ledger. Added 120-entry multi-page coverage.
@@ -322,7 +324,7 @@
 | 2027-01-02 | 9999b66, ff992b8, 6289746, 28ebc5f, fe2d54b | Customer Bill v2 shared model, complete screen/image/PDF/WhatsApp outputs, long-ledger pagination, tests and merge to stable-v2. |
 
 #### Branch and deployment boundary
-- Main branch remains at b6548fb75087d01de9cdc3ba675eae3738706a65; stable-v2 is 186 commits ahead and 0 behind at this checkpoint. Main was not modified or merged into.
+- Main branch remains at b6548fb75087d01de9cdc3ba675eae3738706a65; stable-v2 is 187 commits ahead and 0 behind at this checkpoint. Main was not modified or merged into.
 - Production Render User PWA (khatabol) and Owner PWA (khatapro-owner) remain on main commit b6548fb. No production deploy or production Supabase write was performed.
 - stable-v2 is the test branch. Its User PWA test service is LIVE at dep-dcsa76qfngtc73f3hp0g, commit 71108422f2f47af6f7cd324f4bf8c56b21648bab (auto-deploy from stable-v2). The Owner test service remains LIVE at dep-dcrn6itbedkc73dbj8e0, commit 340b62ea84f2820f9062c8a96631cf8c724d9a8e; Owner stable-v2 test app code was not changed. Neither test service is production.
 - bill-v2 remains as a separate source branch after its PR merge; no Render service is configured to deploy that branch.
@@ -336,4 +338,6 @@
 - Run #145 diagnosis: https://github.com/adilshaikh39a20-code/khatabol/actions/runs/53261896856
 - Run #148 QR fix green: https://github.com/adilshaikh39a20-code/khatabol/actions/runs/53262902577
 - Run #165 Customer Bill branch green: https://github.com/adilshaikh39a20-code/khatabol/actions/runs/53264411244
+- Run #166 merged stable-v2 green: https://github.com/adilshaikh39a20-code/khatabol/actions/runs/53264641614
+- Run #169 final status checkpoint green: https://github.com/adilshaikh39a20-code/khatabol/actions/runs/53264866311
 - PR #2: https://github.com/adilshaikh39a20-code/khatabol/pull/2
