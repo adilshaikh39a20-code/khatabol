@@ -317,6 +317,35 @@ test('Mera Hisaab Cash Balance opens Cash In/Out and records both directions', a
 });
 
 
+test('PWA Android install prompt is invoked and install button hides after appinstalled', async ({ page }) => {
+  await mockUserBackend(page);
+  await page.goto('/');
+  const install = page.getByRole('button', { name: /INSTALL APP/ });
+  await expect(install).toBeVisible();
+  await page.evaluate(() => {
+    const event = new Event('beforeinstallprompt', { cancelable: true });
+    Object.defineProperty(event, 'prompt', { value: async () => {} });
+    Object.defineProperty(event, 'userChoice', { value: Promise.resolve({ outcome: 'accepted', platform: 'web' }) });
+    window.dispatchEvent(event);
+  });
+  await install.click();
+  await expect(page.getByRole('button', { name: /INSTALL APP/ })).toHaveCount(0);
+});
+
+test('PWA iPhone Add to Home Screen instructions open and dismiss; installed standalone hides install button', async ({ page }) => {
+  await mockUserBackend(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: /INSTALL APP/ }).click();
+  const help = page.getByRole('dialog', { name: 'Install KhataPro' });
+  await expect(help).toContainText('Safari');
+  await expect(help).toContainText('Add to Home Screen');
+  await help.getByRole('button', { name: 'Samajh gaya' }).click();
+  await expect(help).toHaveCount(0);
+  await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', { configurable: true, get: () => true }));
+  await page.reload();
+  await expect(page.getByRole('button', { name: /INSTALL APP/ })).toHaveCount(0);
+});
+
 const seedCustomer = (overrides = {}) => ({
   id: 'qa-customer-1',
   name: 'QA Reminder Customer',
