@@ -1,0 +1,112 @@
+import { test, expect } from '@playwright/test';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const mode = process.env.BILL_CAPTURE_MODE || 'after';
+const output = process.env.BILL_CAPTURE_DIR || 'artifacts/customer-bill';
+const customerName = 'Shree-Mahalakshmi-Trading-and-Wholesale-Customer-Name-That-Must-Wrap-Without-Hiding-Any-Characters-ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const longNote = 'Customer requested a detailed written explanation for this transaction including product names, delivery information, payment reference, and a complete note that must wrap naturally onto additional lines without truncation or ellipsis.';
+
+async function mockBackend(page) {
+  await page.route('**/functions/v1/khatapro-control**', async route => {
+    const url = new URL(route.request().url());
+    if (url.searchParams.get('action') === 'config') {
+      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ config: { upiId: 'merchant@upi', upiName: 'KhataPro Payments and Services', adEnabled: false, deals: [], notice: '' } }) });
+      return;
+    }
+    await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true }) });
+  });
+}
+
+function stressEntries() {
+  return Array.from({ length: 108 }, (_, index) => ({
+    id: 'responsive-entry-' + String(index + 1).padStart(3, '0'),
+    kind: index % 4 === 3 ? 'received' : 'given',
+    givenType: 'money',
+    amount: index === 0 ? 9999999 : 1250.75 + index,
+    note: index === 0 ? longNote : longNote + ' Reference number ' + (index + 1) + '.',
+    date: '2026-' + String(Math.floor(index / 28) + 1).padStart(2, '0') + '-' + String((index % 28) + 1).padStart(2, '0'),
+    paymentMode: index % 2 ? 'UPI' : 'Cash',
+  }));
+}
+
+async function seed(page, language) {
+  await page.addInitScript(({ name, entries, lang }) => {
+    localStorage.setItem('khatapro-data', JSON.stringify([{ id: 'responsive-customer', name, phone: '9876543210', entries }]));
+    localStorage.setItem('khatapro-upi-id', 'merchant@upi');
+    localStorage.setItem('khatapro-upi-name', 'KhataPro Payments and Services');
+    localStorage.setItem('khatapro-language', lang);
+  }, { name: customerName, entries: stressEntries(), lang: language });
+}
+
+async function noOverlap(page) {
+  return page.evaluate(() => {
+    const modal = document.querySelector('.customer-bill-modal');
+    const ledger = document.querySelector('.customer-bill-ledger');
+    const rows = [...document.querySelectorAll('.customer-bill-row:not(.customer-bill-row-head)')];
+    const overflow = (el) => el.scrollWidth > el.clientWidth + 1;
+    const badCells = rows.flatMap(row => [...row.children].filter(el => overflow(el) || el.getBoundingClientRect().left < modal.getBoundingClientRect().left - 1 || el.getBoundingClientRect().right > modal.getBoundingClientRect().right + 1).map(el => el.textContent));
+    const overlaps = rows.some(row => {
+      const boxes = [...row.children].map(el => el.getBoundingClientRect());
+      return boxes.some((a, i) => boxes.slice(i + 1).some(b => a.width && b.width && a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1));
+    });
+    return { modalOverflow: overflow(modal), ledgerOverflow: overflow(ledger), badCells, overlaps, rows: rows.length };
+  });
+}
+
+for (const width of [320, 360, 412]) {
+  for (const language of ['hinglish', 'ur']) {
+    test('Customer Bill full-content layout ' + width + 'px ' + language, async ({ page }) => {
+      fs.mkdirSync(output, { recursive: true });
+      await page.setViewportSize({ width, height: 852 });
+      await mockBackend(page);
+      await seed(page, language);
+      await page.goto('/');
+      await expect(page.locator('.app')).toHaveAttribute('dir', language === 'ur' ? 'rtl' : 'ltr');
+      await page.locator('button.person').filter({ hasText: customerName }).first().click();
+      await page.getByRole('button', { name: /Share Bill/ }).click();
+      const modal = page.locator('.customer-bill-modal');
+      await expect(modal).toBeVisible({ timeout: 60000 });
+      await expect(modal.locator('.customer-bill-row:not(.customer-bill-row-head)')).toHaveCount(108);
+      await expect(modal.locator('.customer-bill-qr')).toBeVisible();
+      await expect(modal.locator('.customer-bill-preview img').first()).toBeVisible();
+      const suffix = width + '-' + language;
+      await page.screenshot({ path: path.join(output, mode + '-screen-' + suffix + '.png'), fullPage: true });
+      const images = modal.locator('.customer-bill-preview img');
+      const imageCount = await images.count();
+      expect(imageCount).toBeGreaterThan(0);
+      for (let index = 0; index < imageCount; index++) {
+        const image = images.nth(index);
+        await expect.poll(() => image.evaluate(img => img.complete && img.naturalWidth === 1200)).toBe(true);
+        await image.screenshot({ path: path.join(output, mode + '-saved-image-' + suffix + '-page-' + (index + 1) + '.png') });
+      }
+      if (mode === 'after') {
+        const layout = await noOverlap(page);
+        expect(layout.modalOverflow, JSON.stringify(layout)).toBe(false);
+        expect(layout.ledgerOverflow, JSON.stringify(layout)).toBe(false);
+        expect(layout.badCells, JSON.stringify(layout)).toEqual([]);
+        expect(layout.overlaps, JSON.stringify(layout)).toBe(false);
+        expect(layout.rows).toBe(108);
+      }
+      const popupPromise = page.waitForEvent('popup');
+      await page.getByRole('button', { name: /PDF \/ Print/ }).click();
+      const popup = await popupPromise;
+      await popup.waitForLoadState('domcontentloaded');
+      await expect(popup.locator('tbody tr')).toHaveCount(108);
+      await expect(popup.locator('.qr')).toHaveCount(1);
+      await popup.screenshot({ path: path.join(output, mode + '-pdf-' + suffix + '.png'), fullPage: true });
+      if (mode === 'after') {
+        const pdfLayout = await popup.evaluate(() => ({
+          documentOverflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+          badCells: [...document.querySelectorAll('tbody td')].filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.textContent),
+          rows: document.querySelectorAll('tbody tr').length,
+        }));
+        expect(pdfLayout.documentOverflow, JSON.stringify(pdfLayout)).toBe(false);
+        expect(pdfLayout.badCells, JSON.stringify(pdfLayout)).toEqual([]);
+        expect(pdfLayout.rows).toBe(108);
+        expect(await popup.locator('body').getAttribute('dir')).toBe(language === 'ur' ? 'rtl' : 'ltr');
+      }
+      await popup.close();
+    });
+  }
+}
