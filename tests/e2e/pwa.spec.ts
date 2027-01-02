@@ -383,7 +383,7 @@ test('Share Report Select All, Clear All, invalid Custom range and Generate Repo
   await expect(generate).toBeDisabled();
   await page.getByRole('button', { name: 'Select All' }).click();
   await expect(generate).toBeEnabled();
-  await page.getByRole('button', { name: 'Custom' }).click();
+  await page.locator('.report-share-period').getByRole('button', { name: 'Custom', exact: true }).click();
   const dates = page.locator('.report-share-period input[type="date"]');
   await dates.nth(0).fill('2027-01-10');
   await dates.nth(1).fill('2027-01-01');
@@ -447,7 +447,7 @@ test('Recycle Bin restores a deleted transaction without changing its amount or 
   await mockUserBackend(page);
   await page.goto('/');
   await page.getByRole('button', { name: /QA Reminder Customer/ }).click();
-  await page.getByRole('button', { name: 'Recycle' }).click();
+  await page.getByRole('button', { name: 'Recycle', exact: true }).click();
   let person = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-data') || '[]')[0]);
   expect(person.entries[0].deletedAt).toBeTruthy();
   await page.getByRole('button', { name: 'Settings' }).click();
@@ -464,7 +464,7 @@ test('Expense form saves exact amount, category, date and payment mode once', as
   await page.getByRole('button', { name: /Kharcha Add Karein/ }).click();
   const form = page.locator('.quick-entry-dialog');
   await form.locator('input[type="number"]').fill('42.50');
-  await form.locator('select').selectOption('Stock');
+  await form.locator('select').first().selectOption('Stock');
   await form.getByRole('button', { name: 'Save Kharcha' }).click();
   const expenses = await page.evaluate(() => JSON.parse(localStorage.getItem('khatapro-expenses') || '[]'));
   expect(expenses).toHaveLength(1);
