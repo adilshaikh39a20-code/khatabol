@@ -632,6 +632,62 @@ test('Recycle Bin restores a deleted entry from the Settings list without changi
   expect(person.entries[0]).toMatchObject({ id: 'qa-entry-1', amount: 200, kind: 'given' });
 });
 
+test('Settings UPI setup saves, generates, downloads, shares, edits and removes payment details', async ({ page }) => {
+  await page.addInitScript(() => {
+    (window as any).__shareCalls = [];
+    Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => true });
+    Object.defineProperty(navigator, 'share', { configurable: true, value: async (data: any) => { (window as any).__shareCalls.push(data); } });
+  });
+  await mockUserBackend(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.getByRole('button', { name: /Payment UPI \/ QR/ }).click();
+  const setup = page.locator('.payment-qr-dialog');
+  await setup.locator('input[placeholder="name@bank"]').fill('shop@okaxis');
+  await setup.locator('input[placeholder="Shop name"]').fill('QA Shop');
+  await setup.getByRole('button', { name: 'Save UPI & Generate QR' }).click();
+  await expect(page.locator('.payment-qr-large')).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem('khatapro-upi-id'))).toBe('shop@okaxis');
+  expect(await page.evaluate(() => localStorage.getItem('khatapro-upi-name'))).toBe('QA Shop');
+
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'Download QR' }).click(),
+  ]);
+  expect(download.suggestedFilename()).toContain('KhataPro_Payment_QR');
+  await page.getByRole('button', { name: 'WhatsApp Bhejo' }).click();
+  await expect.poll(() => page.evaluate(() => (window as any).__shareCalls.length)).toBe(1);
+
+  await page.getByRole('button', { name: 'Edit UPI' }).click();
+  await page.locator('.payment-qr-dialog input[placeholder="name@bank"]').fill('newshop@okaxis');
+  await page.locator('.payment-qr-dialog').getByRole('button', { name: 'Save UPI & Generate QR' }).click();
+  expect(await page.evaluate(() => localStorage.getItem('khatapro-upi-id'))).toBe('newshop@okaxis');
+  page.once('dialog', dialog => dialog.accept());
+  await page.getByRole('button', { name: 'Remove UPI' }).click();
+  expect(await page.evaluate(() => localStorage.getItem('khatapro-upi-id'))).toBeNull();
+  expect(await page.evaluate(() => localStorage.getItem('khatapro-upi-name'))).toBeNull();
+});
+
+test('Reminder Payment QR uses saved UPI details and includes the customer payment request', async ({ page }) => {
+  await seedLedger(page);
+  await page.addInitScript(() => {
+    localStorage.setItem('khatapro-upi-id', 'shop@okaxis');
+    localStorage.setItem('khatapro-upi-name', 'QA Shop');
+    (window as any).__shareCalls = [];
+    Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => true });
+    Object.defineProperty(navigator, 'share', { configurable: true, value: async (data: any) => { (window as any).__shareCalls.push(data); } });
+  });
+  await mockUserBackend(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: /QA Reminder Customer/ }).click();
+  await page.getByRole('button', { name: /Reminder Screen/ }).click();
+  await page.getByRole('button', { name: 'Payment QR Bhejo' }).click();
+  await expect.poll(() => page.evaluate(() => (window as any).__shareCalls.length)).toBe(1);
+  const shared = await page.evaluate(() => (window as any).__shareCalls[0]);
+  expect(shared.text).toContain('QA Reminder Customer');
+  expect(shared.files).toHaveLength(1);
+});
+
 test('Customer Gallery photo is compressed, saved, copied to IndexedDB and preserved in localStorage', async ({ page }) => {
   await mockUserBackend(page);
   await page.goto('http://127.0.0.1:4175/');
