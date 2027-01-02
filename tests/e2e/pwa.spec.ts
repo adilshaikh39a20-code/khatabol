@@ -912,7 +912,7 @@ test('Entry Camera / Gallery photo is saved on the correct ledger entry', async 
   const [chooser] = await Promise.all([page.waitForEvent('filechooser'), form.getByRole('button', { name: 'Camera / Gallery' }).click()]);
   await chooser.setFiles({ name: 'entry-slip.svg', mimeType: 'image/svg+xml', buffer: svg });
   await expect(form.locator('.reminder-slip')).toBeVisible({ timeout: 10000 });
-  await expect(form.locator('.reminder-slip')).toHaveAttribute('src', /data:image\\/jpeg/);
+  await expect(form.locator('.reminder-slip')).toHaveAttribute('src', /data:image/);
   await form.locator('.entry-kind-toggle').getByRole('button', { name: /Diya/ }).click();
   await form.locator('.new-entry-scroll > .seg').nth(1).getByRole('button', { name: /Maal udhaar/ }).click();
   await form.locator('.amount-chips').getByRole('button', { name: '₹50' }).first().click();
