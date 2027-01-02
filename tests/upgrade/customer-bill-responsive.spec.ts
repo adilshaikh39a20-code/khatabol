@@ -148,12 +148,16 @@ for (const width of [320, 360, 412]) {
         expect(layout.rows).toBe(108);
       }
       const shareDownloadPromise = page.waitForEvent('download');
-      const shareDialogPromise = page.waitForEvent('dialog');
+      const shareDialogPromise = page.waitForEvent('dialog').then(async dialog => {
+        expect(dialog.type()).toBe('alert');
+        expect(dialog.message()).toContain('WhatsApp');
+        await dialog.accept();
+        return dialog;
+      });
       await actionBar.locator('button').nth(0).click();
       const shareDownload = await shareDownloadPromise;
       expect(shareDownload.suggestedFilename()).toMatch(/\\.png$/);
-      const shareDialog = await shareDialogPromise;
-      await shareDialog.accept();
+      await shareDialogPromise;
       const downloadPromise = page.waitForEvent('download');
       await actionBar.locator('button').nth(1).click();
       const savedBill = await downloadPromise;
@@ -231,12 +235,16 @@ for (const width of [320, 360, 412]) {
     await page.waitForTimeout(150);
     await page.screenshot({ path: path.join(output, mode + '-' + suffix + '-scrolled.png'), fullPage: true });
     const shareDownloadPromise = page.waitForEvent('download');
-    const shareDialogPromise = page.waitForEvent('dialog');
+    const shareDialogPromise = page.waitForEvent('dialog').then(async dialog => {
+      expect(dialog.type()).toBe('alert');
+      expect(dialog.message()).toContain('WhatsApp');
+      await dialog.accept();
+      return dialog;
+    });
     await actionBar.locator('button').nth(0).click();
     const shareDownload = await shareDownloadPromise;
     expect(shareDownload.suggestedFilename()).toMatch(/\\.png$/);
-    const shareDialog = await shareDialogPromise;
-    await shareDialog.accept();
+    await shareDialogPromise;
     const imageDownloadPromise = page.waitForEvent('download');
     await actionBar.locator('button').nth(1).click();
     const imageDownload = await imageDownloadPromise;
