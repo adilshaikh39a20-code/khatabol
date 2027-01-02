@@ -267,3 +267,16 @@
 ### Safety boundary
 - No production code, main branch, production Render service, or production Supabase data was changed or written during this check.
 - No production deploy was attempted.
+
+### QA checkpoint — Recycle Bin + PWA install (2027-01-02)
+- [x] Run #95 failure root cause isolated: the test used Playwright `page.goBack()` on an SPA `pushState/popstate` transition; Playwright waited for a document load event that does not fire for same-document history navigation.
+- [x] Replaced only the test navigation primitive with `window.history.back()`, then retained the strict assertions that the profile closes, the entry is restored, and the original entry ID, amount, and kind remain unchanged. No assertion was removed or weakened.
+- [x] Run #100 PASS: 24 Playwright tests passed; ledger tests, Vite build, Playwright and Deno type-check all passed.
+- [x] Added Android install-prompt coverage: dispatches `beforeinstallprompt`, invokes the deferred prompt, accepts it, and verifies the install CTA disappears.
+- [x] Added iPhone guidance/installed-state coverage: verifies Safari + Add to Home Screen instructions, dismisses with Samajh gaya, and verifies standalone mode hides the install CTA.
+- [x] Run #101 PASS: 26 Playwright tests passed; ledger tests, Vite build, Playwright and Deno type-check all passed.
+- [ ] Real Android Chrome installation, iOS Safari Add to Home Screen, and real device upgrade from an older deployed service-worker cache remain phone/manual NOT TESTED. Simulated browser tests do not replace physical-device validation.
+- [ ] The remaining individual User PWA button inventory actions still need separate exercised tests; do not promote untested buttons to PASS.
+- No production/main/Supabase data changes or production deployment.
+- Run #100: https://github.com/adilshaikh39a20-code/khatabol/actions/runs/53253537183
+- Run #101: https://github.com/adilshaikh39a20-code/khatabol/actions/runs/53253569031
