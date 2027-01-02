@@ -1078,11 +1078,15 @@ test('Customer Bill screen, WhatsApp text, image and PDF use the full same ledge
   await page.addInitScript(() => {
     localStorage.setItem('khatapro-upi-id', 'shop@okaxis');
     localStorage.setItem('khatapro-upi-name', 'QA Shop');
-    (window as any).__shareCalls = [];
+    const previousShareCount = Number(sessionStorage.getItem('__bill-share-count') || '0');
+    (window as any).__shareCalls = Array.from({ length: previousShareCount }, () => ({}));
     (window as any).__printedHtml = '';
     (window as any).__printCalled = false;
     Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => true });
-    Object.defineProperty(navigator, 'share', { configurable: true, value: async (data: any) => { (window as any).__shareCalls.push(data); } });
+    Object.defineProperty(navigator, 'share', { configurable: true, value: async (data: any) => {
+      (window as any).__shareCalls.push(data);
+      sessionStorage.setItem('__bill-share-count', String((window as any).__shareCalls.length));
+    } });
     window.open = (() => ({ document: {
       write: (html: string) => { (window as any).__printedHtml = html; },
       close: () => {},
