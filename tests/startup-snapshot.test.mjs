@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ensureStartupSnapshot, exportRawLocalStorage } from '../src/startup-snapshot.mjs';
+import { loadPeople } from '../src/data-safety.mjs';
 
 function memoryIndexedDB({ failTransaction = false } = {}) {
   const records = new Map();
@@ -104,6 +105,11 @@ test('v112 to v111 rollback keeps new money and goods entries and photos readabl
   assert.equal(v111RollbackView[0].photo, photo);
   assert.equal(v111RollbackView[0].entries[1].photo, photo);
   assert.equal(v111RollbackView[0].entries[2].photo, photo);
+  const loadedByV111 = loadPeople(storage);
+  assert.equal(loadedByV111[0].entries.length, 3);
+  assert.equal(loadedByV111[0].entries[1].givenType, 'money');
+  assert.equal(loadedByV111[0].entries[2].givenType, 'goods');
+  assert.equal(loadedByV111[0].photo, photo);
   assert.deepEqual(JSON.parse(storage.getItem('khatapro-data')), updated);
 });
 
