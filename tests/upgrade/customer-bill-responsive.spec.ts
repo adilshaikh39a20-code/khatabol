@@ -411,7 +411,7 @@ test('Customer Bill due, clear and advance states show QR only for due', async (
     await expect(modal.locator('.customer-bill-status')).toContainText(item.status);
     await expect(modal.locator('.customer-bill-qr')).toHaveCount(item.qr ? 1 : 0);
     await expect(modal.locator('.customer-bill-row:not(.customer-bill-row-head)').last()).toContainText(item.row);
-    await page.keyboard.press('Escape');
-    await page.waitForTimeout(100);
+    await page.locator('.report-share-overlay').evaluate(el => el.dispatchEvent(new MouseEvent('click', { bubbles: true })));
+    await expect(modal).toHaveCount(0);
   }
 });
