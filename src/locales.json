@@ -692,7 +692,9 @@
     "Aapko": "You owe",
     "dene hain": "",
     "Aapka": "Your advance",
-    "advance jama hai": "is deposited"
+    "advance jama hai": "is deposited",
+    "Maal udhaar": "Goods on credit",
+    "Paise diye": "Money given"
   },
   "ur": {
     "0": "0",
@@ -1436,7 +1438,9 @@
     "Aapko": "آپ کو",
     "dene hain": "دینے ہیں",
     "Aapka": "آپ کی",
-    "advance jama hai": "پیشگی رقم جمع ہے"
+    "advance jama hai": "پیشگی رقم جمع ہے",
+    "Maal udhaar": "مال ادھار",
+    "Paise diye": "پیسے دیے"
   },
   "hi": {
     "0": "०",
@@ -2185,6 +2189,8 @@
     "Aapko": "आपको",
     "dene hain": "देने हैं",
     "Aapka": "आपका",
-    "advance jama hai": "अग्रिम जमा है"
+    "advance jama hai": "अग्रिम जमा है",
+    "Maal udhaar": "माल उधार",
+    "Paise diye": "पैसे दिए"
   }
 }
