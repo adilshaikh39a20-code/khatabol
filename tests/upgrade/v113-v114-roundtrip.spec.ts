@@ -19,13 +19,13 @@ async function readState(page){return page.evaluate(async()=>{
  return {local,media};
 });}
 async function waitWorker(page,cache){await page.waitForFunction(async()=>{const r=await navigator.serviceWorker.getRegistration('/');return !!r?.active&&r.active.state==='activated';},null,{timeout:30000});await page.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration('/');if(!r)throw Error('SW missing');await r.update();});await page.waitForFunction(async c=>{const keys=await caches.keys();const r=await navigator.serviceWorker.getRegistration('/');return keys.some(k=>k.includes(c))&&!!r?.active&&r.active.state==='activated';},cache,{timeout:30000});await page.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:30000});}
-test('v114 -> v114 -> v114 same-origin service-worker data and photo roundtrip',async({page})=>{
+test('v113 -> v114 -> v113 same-origin service-worker data and photo roundtrip',async({page})=>{
  await page.addInitScript(values=>{for(const [k,v] of Object.entries(values))localStorage.setItem(k,v);},fixture);
- await page.goto(origin);await waitWorker(page,'khatapro-v114');const baseline=await readState(page);
+ await page.goto(origin);await waitWorker(page,'khatapro-v113');const baseline=await readState(page);
  expect(baseline.local['khatapro-data']).toContain('Roundtrip Customer');expect(baseline.local['khatapro-data']).toContain('roundtrip-goods-1');expect(baseline.local['khatapro-cash']).toContain('1200');expect(baseline.local['khatapro-expenses']).toContain('expense-roundtrip-1');expect(baseline.local['khatapro-self-entries']).toContain('self-roundtrip-1');expect(baseline.local['khatapro-data']).toContain(photo);
  await expect(page.getByText('KhataPro',{exact:true}).first()).toBeVisible();
  await page.request.post(origin+'/__switch',{data:'v114'});await page.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration('/');await r?.update();});await page.reload();await waitWorker(page,'khatapro-v114');await expect(page.getByText('KhataPro',{exact:true}).first()).toBeVisible();
  const upgraded=await readState(page);expect(upgraded.local).toEqual(baseline.local);expect(upgraded.media?.mimeType).toBe('image/svg+xml');expect(upgraded.media?.hasData).toBe(true);
- await page.request.post(origin+'/__switch',{data:'v114'});await page.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration('/');await r?.update();});await page.reload();await waitWorker(page,'khatapro-v114');await expect(page.getByText('KhataPro',{exact:true}).first()).toBeVisible();
+ await page.request.post(origin+'/__switch',{data:'v113'});await page.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration('/');await r?.update();});await page.reload();await waitWorker(page,'khatapro-v113');await expect(page.getByText('KhataPro',{exact:true}).first()).toBeVisible();
  const rolledBack=await readState(page);expect(rolledBack.local).toEqual(baseline.local);expect(rolledBack.local['khatapro-data']).toContain(photo);expect(rolledBack.local['khatapro-data']).toContain('roundtrip-goods-1');
 });
