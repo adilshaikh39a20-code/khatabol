@@ -46,6 +46,7 @@ export function buildCustomerBillModel(person, billNumber, billDate) {
 
 export function formatCustomerBillText(model, labels = {}) {
   const money = (value) => '₹' + Math.abs(value).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const signedMoney = (value) => (value < 0 ? '−' : '') + money(value);
   const direction = (row) => row.direction === 'udhaar' ? (labels.udhaar || '+ Udhaar') : (labels.jama || '− Jama');
   const status = model.status === 'due'
     ? (labels.due || 'Baaki') + ' ' + money(model.finalBalance)
@@ -58,7 +59,7 @@ export function formatCustomerBillText(model, labels = {}) {
     (labels.date || 'Date') + ': ' + model.billDate,
     (labels.customer || 'Customer') + ': ' + model.customerName,
     model.customerPhone ? (labels.phone || 'Phone') + ': ' + model.customerPhone : '',
-    ...model.rows.map((row) => row.date + ' | ' + row.detail + ' | ' + direction(row) + ' ' + money(row.amount) + ' | ' + (labels.remaining || 'Remaining') + ' ' + money(row.runningBalance)),
+    ...model.rows.map((row) => row.date + ' | ' + row.detail + ' | ' + direction(row) + ' ' + money(row.amount) + ' | ' + (labels.remaining || 'Remaining') + ' ' + signedMoney(row.runningBalance)),
     (labels.totalUdhaar || 'Total Udhaar') + ': ' + money(model.totalUdhaar),
     (labels.totalJama || 'Total Jama') + ': ' + money(model.totalJama),
     status,
