@@ -82,7 +82,7 @@ for (const width of [320, 360, 412]) {
       const imageCount = await images.count();
       expect(imageCount).toBeGreaterThan(1);
       if (mode === 'after') {
-        expect(await modal.locator('.customer-bill-ledger h3').innerText()).toBe(customerName);
+        expect(await modal.locator('.customer-bill-ledger > h3').innerText()).toBe(customerName);
         const firstRowText = await modal.locator('.customer-bill-row:not(.customer-bill-row-head)').first().innerText();
         expect(firstRowText).toContain(longNote);
         expect(firstRowText).toContain('9,999,999');
