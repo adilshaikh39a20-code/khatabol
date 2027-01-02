@@ -184,7 +184,7 @@ for (const width of [320, 360, 412]) {
         fs.writeFileSync(pdfPath, pdfBytes);
         const extractedPdfText = execFileSync('pdftotext', ['-layout', pdfPath, '-'], { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 });
         fs.rmSync(pdfPath, { force: true });
-        const normalizedPdfText = extractedPdfText.replace(/-\\s+/g, '-').replace(/\\s+/g, ' ').trim();
+        const normalizedPdfText = extractedPdfText.replace(/-\s+/g, '-').replace(/\s+/g, ' ').trim();
         expect(normalizedPdfText).toContain(customerName);
         expect(normalizedPdfText).toContain(longNote);
         expect(normalizedPdfText).toContain('Entry reference 2 with full ledger detail.');
@@ -192,7 +192,7 @@ for (const width of [320, 360, 412]) {
         for (let entryNumber = 2; entryNumber <= 108; entryNumber++) {
           expect(normalizedPdfText, 'Actual PDF is missing entry ' + entryNumber).toContain('Entry reference ' + entryNumber + ' with full ledger detail.');
         }
-        expect((normalizedPdfText.match(/Entry reference \\d+ with full ledger detail\\./g) || []).length).toBe(107);
+        expect((normalizedPdfText.match(/Entry reference \d+ with full ledger detail\./g) || []).length).toBe(107);
         expect(normalizedPdfText).toContain(language === 'ur' ? '9,999,999' : '99,99,999');
         const pdfLayout = await popup.evaluate(() => {
           const cells = [...document.querySelectorAll('tbody td')];
