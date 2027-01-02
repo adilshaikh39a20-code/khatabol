@@ -306,6 +306,7 @@ export default function App(){
   const savedName=(localStorage.getItem('khatapro-upi-name')||upiName).trim()||'KhataPro';
   const businessPhone=(localStorage.getItem('khatapro-business-phone')||'').trim();
   const model=buildCustomerBillModel(p,'KP-'+today().replace(/-/g,'')+'-'+(p.id.replace(/[^a-z0-9]/gi,'').slice(-6)||'CUSTOM').toUpperCase()+'-'+crypto.getRandomValues(new Uint32Array(1))[0].toString(36).slice(-4).toUpperCase(),today(),{name:savedName,phone:businessPhone});
+  model.rows.forEach((row:any)=>{if(row.detailIsDefault)row.detail=row.detailType==='goods'?tr('Maal udhaar','Goods on credit'):row.detailType==='given'?tr('Paise diye','Money given'):tr('Liya','Received')});
   if(model.qrAmount>0&&(!savedId||!validUpi(savedId))){alert(tr('Pehle Settings mein valid UPI ID save karein.','Save a valid UPI ID in Settings first.','پہلے سیٹنگز میں درست UPI ID محفوظ کریں۔'));return}
   if(model.finalBalance<=0) {
    model.billNumber='KP-'+today().replace(/-/g,'')+'-'+(p.id.replace(/[^a-z0-9]/gi,'').slice(-6)||'CUSTOM').toUpperCase();
@@ -366,7 +367,6 @@ export default function App(){
    const money=(value:number)=>'₹'+Math.abs(value).toLocaleString(language==='ur'?'ur-PK':language==='hi'?'hi-IN':'en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
    const balanceText=(value:number)=>value<0?labels.advance+' '+money(value):money(value);
    const billStatus=model.status==='due'?labels.duePrefix+' '+money(model.finalBalance)+(labels.dueSuffix?' '+labels.dueSuffix:''):model.status==='advance'?labels.advancePrefix+' '+money(model.finalBalance)+' '+labels.advanceSuffix:labels.clear;
-   model.rows.forEach((row:any)=>{if(row.detailIsDefault)row.detail=row.detailType==='goods'?tr('Maal udhaar','Goods on credit'):row.detailType==='given'?tr('Paise diye','Money given'):tr('Liya','Received')});
    const dateFont='20px Arial',detailFont='20px Arial',amountFont='bold 20px Arial';
    const rowLayouts=model.rows.map((row:any)=>{
     const dateLines=wrapCanvasText(row.date,135,dateFont);
@@ -457,7 +457,7 @@ export default function App(){
   if(!customerBillModel)return;
   const escapeHtml=(value:any)=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]||char));
   const money=(value:number)=>'₹'+Math.abs(value).toLocaleString(language==='ur'?'ur-PK':language==='hi'?'hi-IN':'en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
-  const status=customerBillModel.status==='due'?tr('Aapko dene hain','You owe')+' '+money(customerBillModel.finalBalance):customerBillModel.status==='advance'?tr('Aapka advance jama hai','Your advance is deposited')+' '+money(customerBillModel.finalBalance):tr('Hisaab Clear','Account Clear');
+  const status=customerBillModel.status==='due'?tr('Aapko','You owe')+' '+money(customerBillModel.finalBalance)+' '+tr('dene hain',''):customerBillModel.status==='advance'?tr('Aapka','Your advance')+' '+money(customerBillModel.finalBalance)+' '+tr('advance jama hai','is deposited'):tr('Hisaab Clear','Account Clear');
   const labels=[tr('Date','Date'),tr('Detail','Detail'),tr('Amount','Amount'),tr('Baaki','Remaining')];
   const rows=customerBillModel.rows.map((row:any)=>'<tr><td data-label="'+escapeHtml(labels[0])+'">'+escapeHtml(row.date)+'</td><td data-label="'+escapeHtml(labels[1])+'">'+escapeHtml(row.detail)+'</td><td class="'+(row.direction==='udhaar'?'udhaar':'jama')+'" data-label="'+escapeHtml(labels[2])+'">'+escapeHtml((row.direction==='udhaar'?tr('Udhaar +','Credit +'):tr('Jama −','Paid −'))+' '+money(row.amount))+'</td><td data-label="'+escapeHtml(labels[3])+'">'+escapeHtml((row.runningBalance<0?tr('Advance','Advance')+' ':'')+money(row.runningBalance))+'</td></tr>').join('');
   const appFooter=tr('KhataPro free me use karein')+': ';
